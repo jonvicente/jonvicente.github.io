@@ -1,0 +1,2291 @@
+{
+ "regions": [
+  {
+   "id": 12114,
+   "ac": "PrCG",
+   "g": "frontal",
+   "title": "Primary motor cortex",
+   "name": "precentral gyrus",
+   "text": "Sends movement commands to the body. Different parts control different body areas, with a large share for the hands and face.",
+   "color": "#d9b44a",
+   "o": 814684,
+   "nv": 2426,
+   "nf": 4848
+  },
+  {
+   "id": 12115,
+   "ac": "SFG",
+   "g": "frontal",
+   "title": "Superior frontal gyrus",
+   "name": "superior frontal gyrus",
+   "text": "Takes part in working memory, planning and self-awareness. Its back part helps prepare movements.",
+   "color": "#d9b44a",
+   "o": 858328,
+   "nv": 2963,
+   "nf": 5924
+  },
+  {
+   "id": 12116,
+   "ac": "MFG",
+   "g": "frontal",
+   "title": "Middle frontal gyrus",
+   "name": "middle frontal gyrus",
+   "text": "Includes much of the dorsolateral prefrontal cortex, which supports working memory, attention and flexible thinking.",
+   "color": "#d9b44a",
+   "o": 911652,
+   "nv": 2743,
+   "nf": 5478
+  },
+  {
+   "id": 12118,
+   "ac": "IFGtr",
+   "g": "frontal",
+   "title": "Broca's area, front part",
+   "name": "inferior frontal gyrus, triangular part",
+   "text": "On the left side, helps with language, especially choosing words and meaning. On the right, it contributes to self-control.",
+   "color": "#d9b44a",
+   "o": 960980,
+   "nv": 1611,
+   "nf": 3218
+  },
+  {
+   "id": 12119,
+   "ac": "IFGop",
+   "g": "frontal",
+   "title": "Broca's area, back part",
+   "name": "inferior frontal gyrus, opercular part",
+   "text": "On the left side, helps plan speech. On the right, it contributes to stopping an action already under way.",
+   "color": "#d9b44a",
+   "o": 989956,
+   "nv": 1436,
+   "nf": 2868
+  },
+  {
+   "id": 12127,
+   "ac": "FrO",
+   "g": "frontal",
+   "title": "Frontal operculum",
+   "name": "frontal operculum",
+   "text": "Folds over the insula. Involved in controlling the mouth and tongue, and in taste.",
+   "color": "#d9b44a",
+   "o": 1146260,
+   "nv": 876,
+   "nf": 1748
+  },
+  {
+   "id": 12121,
+   "ac": "ReG",
+   "g": "frontal",
+   "title": "Gyrus rectus",
+   "name": "gyrus rectus (straight gyrus)",
+   "text": "A strip on the underside of the frontal lobe, next to the midline. It is part of the network for emotion and reward, but its exact role is not well understood.",
+   "color": "#d9b44a",
+   "o": 1015780,
+   "nv": 1165,
+   "nf": 2326
+  },
+  {
+   "id": 146034876,
+   "ac": "RoG",
+   "g": "frontal",
+   "title": "Rostral gyrus",
+   "name": "rostral gyrus",
+   "text": "Part of the medial prefrontal cortex, which helps us think about ourselves and other people.",
+   "color": "#d9b44a",
+   "o": 2411648,
+   "nv": 901,
+   "nf": 1798
+  },
+  {
+   "id": 146034884,
+   "ac": "FMG",
+   "g": "frontal",
+   "title": "Frontomarginal gyrus",
+   "name": "frontomarginal gyrus",
+   "text": "Sits at the very front of the brain, next to the frontal pole. It supports complex planning and decision-making.",
+   "color": "#d9b44a",
+   "o": 2427844,
+   "nv": 1171,
+   "nf": 2338
+  },
+  {
+   "id": 146034888,
+   "ac": "FP",
+   "g": "frontal",
+   "title": "Frontal pole",
+   "name": "frontal pole",
+   "text": "The front tip of the brain. Helps keep several goals in mind and think about the future.",
+   "color": "#d9b44a",
+   "o": 2448900,
+   "nv": 1378,
+   "nf": 2752
+  },
+  {
+   "id": 12122,
+   "ac": "MOrG",
+   "g": "frontal",
+   "title": "Medial orbital gyrus",
+   "name": "medial orbital gyrus",
+   "text": "Part of the orbitofrontal cortex, just above the eyes. Helps judge how rewarding something is.",
+   "color": "#d9b44a",
+   "o": 1036728,
+   "nv": 1205,
+   "nf": 2410
+  },
+  {
+   "id": 12123,
+   "ac": "AOrG",
+   "g": "frontal",
+   "title": "Anterior orbital gyrus",
+   "name": "anterior intermediate orbital gyrus",
+   "text": "Part of the orbitofrontal cortex. Helps compare options and their likely outcomes.",
+   "color": "#d9b44a",
+   "o": 1058420,
+   "nv": 1077,
+   "nf": 2150
+  },
+  {
+   "id": 12124,
+   "ac": "POrG",
+   "g": "frontal",
+   "title": "Posterior orbital gyrus",
+   "name": "posterior intermediate orbital gyrus",
+   "text": "Part of the orbitofrontal cortex. Receives smell, taste and body signals that feed into emotion.",
+   "color": "#d9b44a",
+   "o": 1077784,
+   "nv": 1187,
+   "nf": 2370
+  },
+  {
+   "id": 12125,
+   "ac": "LOrG",
+   "g": "frontal",
+   "title": "Lateral orbital gyrus",
+   "name": "lateral orbital gyrus",
+   "text": "Part of the orbitofrontal cortex. Helps update choices when an outcome is worse than expected.",
+   "color": "#d9b44a",
+   "o": 1099128,
+   "nv": 1374,
+   "nf": 2744
+  },
+  {
+   "id": 12126,
+   "ac": "PCLr",
+   "g": "frontal",
+   "title": "Paracentral lobule, front part",
+   "name": "paracentral lobule, rostral part",
+   "text": "Controls movement of the leg and foot.",
+   "color": "#d9b44a",
+   "o": 1123836,
+   "nv": 1247,
+   "nf": 2490
+  },
+  {
+   "id": 146034872,
+   "ac": "PaCG",
+   "g": "frontal",
+   "title": "Paracingulate gyrus",
+   "name": "paracingulate gyrus",
+   "text": "Runs alongside the anterior cingulate. Involved in understanding what others may be thinking, and in checking our own performance.",
+   "color": "#d9b44a",
+   "o": 2378156,
+   "nv": 1862,
+   "nf": 3720
+  },
+  {
+   "id": 13229,
+   "ac": "LOG",
+   "g": "frontal",
+   "title": "Lateral olfactory gyrus",
+   "name": "lateral olfactory gyrus",
+   "text": "A small area along the smell pathway to the cortex.",
+   "color": "#d9b44a",
+   "o": 2341416,
+   "nv": 356,
+   "nf": 708
+  },
+  {
+   "id": 12132,
+   "ac": "PoCG",
+   "g": "parietal",
+   "title": "Primary somatosensory cortex",
+   "name": "postcentral gyrus",
+   "text": "Receives touch, pressure, temperature and body position signals.",
+   "color": "#d98a4a",
+   "o": 1162004,
+   "nv": 2219,
+   "nf": 4438
+  },
+  {
+   "id": 12138,
+   "ac": "PCLc",
+   "g": "parietal",
+   "title": "Paracentral lobule, back part",
+   "name": "paracentral lobule, caudal part",
+   "text": "Receives touch and position signals from the leg and foot.",
+   "color": "#d98a4a",
+   "o": 1361164,
+   "nv": 1008,
+   "nf": 2012
+  },
+  {
+   "id": 12133,
+   "ac": "SPL",
+   "g": "parietal",
+   "title": "Superior parietal lobule",
+   "name": "supraparietal lobule",
+   "text": "Combines vision and body position to guide reaching, movement and attention in space.",
+   "color": "#d98a4a",
+   "o": 1201948,
+   "nv": 2199,
+   "nf": 4390
+  },
+  {
+   "id": 12135,
+   "ac": "SMG",
+   "g": "parietal",
+   "title": "Supramarginal gyrus",
+   "name": "supramarginal gyrus",
+   "text": "Helps link sounds to language and supports planned hand movements. Also involved in empathy.",
+   "color": "#d98a4a",
+   "o": 1241484,
+   "nv": 2152,
+   "nf": 4300
+  },
+  {
+   "id": 12136,
+   "ac": "AnG",
+   "g": "parietal",
+   "title": "Angular gyrus",
+   "name": "angular gyrus",
+   "text": "Brings together language, number, memory and meaning.",
+   "color": "#d98a4a",
+   "o": 1280196,
+   "nv": 2215,
+   "nf": 4426
+  },
+  {
+   "id": 12137,
+   "ac": "PrCun",
+   "g": "parietal",
+   "title": "Precuneus",
+   "name": "precuneus",
+   "text": "Involved in personal memories, mental imagery and self-reflection. Part of the default mode network, which is more active when the mind wanders.",
+   "color": "#d98a4a",
+   "o": 1320044,
+   "nv": 2287,
+   "nf": 4566
+  },
+  {
+   "id": 13230,
+   "ac": "PaO",
+   "g": "parietal",
+   "title": "Parietal operculum",
+   "name": "parietal operculum",
+   "text": "Contains the second touch area, which helps process touch and pain.",
+   "color": "#d98a4a",
+   "o": 2347800,
+   "nv": 1330,
+   "nf": 2656
+  },
+  {
+   "id": 12140,
+   "ac": "STG",
+   "g": "temporal",
+   "title": "Superior temporal gyrus",
+   "name": "superior temporal gyrus",
+   "text": "Processes sound and speech. On the left, its back part belongs to the language area known as Wernicke's area.",
+   "color": "#c9739c",
+   "o": 1379284,
+   "nv": 1989,
+   "nf": 3974
+  },
+  {
+   "id": 12141,
+   "ac": "MTG",
+   "g": "temporal",
+   "title": "Middle temporal gyrus",
+   "name": "middle temporal gyrus",
+   "text": "Helps store and retrieve the meaning of words and recognise moving things.",
+   "color": "#c9739c",
+   "o": 1415064,
+   "nv": 2568,
+   "nf": 5132
+  },
+  {
+   "id": 12142,
+   "ac": "ITG",
+   "g": "temporal",
+   "title": "Inferior temporal gyrus",
+   "name": "inferior temporal gyrus",
+   "text": "Helps recognise objects by sight.",
+   "color": "#c9739c",
+   "o": 1461264,
+   "nv": 2115,
+   "nf": 4234
+  },
+  {
+   "id": 12143,
+   "ac": "FuGt",
+   "g": "temporal",
+   "title": "Fusiform gyrus, temporal part",
+   "name": "occipitotemporal (fusiform) gyrus, temporal part",
+   "text": "Helps recognise faces, objects and written words.",
+   "color": "#c9739c",
+   "o": 1499360,
+   "nv": 1696,
+   "nf": 3388
+  },
+  {
+   "id": 146034892,
+   "ac": "PRG",
+   "g": "temporal",
+   "title": "Perirhinal gyrus",
+   "name": "perirhinal gyrus (rostral part of FuGt)",
+   "text": "Helps recognise whether an object is familiar. Passes information to the memory system.",
+   "color": "#c9739c",
+   "o": 2473680,
+   "nv": 1568,
+   "nf": 3140
+  },
+  {
+   "id": 12144,
+   "ac": "TTG",
+   "g": "temporal",
+   "title": "Primary auditory cortex",
+   "name": "transverse temporal gyrus (Heschl's gyrus)",
+   "text": "The first stop in the cortex for sound. Also called Heschl's gyrus.",
+   "color": "#c9739c",
+   "o": 1529864,
+   "nv": 994,
+   "nf": 1984
+  },
+  {
+   "id": 12145,
+   "ac": "PLT",
+   "g": "temporal",
+   "title": "Planum temporale",
+   "name": "planum temporale",
+   "text": "Processes complex sounds, including speech. Often larger on the left side.",
+   "color": "#c9739c",
+   "o": 1547732,
+   "nv": 1042,
+   "nf": 2080
+  },
+  {
+   "id": 12147,
+   "ac": "PLP",
+   "g": "temporal",
+   "title": "Planum polare",
+   "name": "planum polare",
+   "text": "Processes sound, including features of music and speech.",
+   "color": "#c9739c",
+   "o": 1590040,
+   "nv": 1130,
+   "nf": 2256
+  },
+  {
+   "id": 12146,
+   "ac": "TP",
+   "g": "temporal",
+   "title": "Temporal pole",
+   "name": "temporal pole",
+   "text": "Links what we know about people and things with emotion.",
+   "color": "#c9739c",
+   "o": 1566464,
+   "nv": 1311,
+   "nf": 2618
+  },
+  {
+   "id": 12149,
+   "ac": "OP",
+   "g": "occipital",
+   "title": "Occipital pole",
+   "name": "occipital pole",
+   "text": "Contains the part of the primary visual cortex that handles the centre of vision.",
+   "color": "#c45b4f",
+   "o": 1610356,
+   "nv": 1030,
+   "nf": 2056
+  },
+  {
+   "id": 12150,
+   "ac": "Cun",
+   "g": "occipital",
+   "title": "Cuneus",
+   "name": "cuneus",
+   "text": "Processes the lower half of what we see.",
+   "color": "#c45b4f",
+   "o": 1628872,
+   "nv": 1768,
+   "nf": 3540
+  },
+  {
+   "id": 12151,
+   "ac": "LiG",
+   "g": "occipital",
+   "title": "Lingual gyrus",
+   "name": "lingual gyrus",
+   "text": "Processes the upper half of what we see, and contributes to colour vision.",
+   "color": "#c45b4f",
+   "o": 1660720,
+   "nv": 2122,
+   "nf": 4250
+  },
+  {
+   "id": 12152,
+   "ac": "FuGo",
+   "g": "occipital",
+   "title": "Fusiform gyrus, occipital part",
+   "name": "occipitotemporal (fusiform) gyrus, occipital part",
+   "text": "Processes shape and colour on the way to recognising objects.",
+   "color": "#c45b4f",
+   "o": 1698952,
+   "nv": 1035,
+   "nf": 2066
+  },
+  {
+   "id": 12153,
+   "ac": "IOG",
+   "g": "occipital",
+   "title": "Inferior occipital gyrus",
+   "name": "inferior occipital gyrus",
+   "text": "An early visual area involved in recognising shapes and faces.",
+   "color": "#c45b4f",
+   "o": 1717560,
+   "nv": 1964,
+   "nf": 3926
+  },
+  {
+   "id": 12154,
+   "ac": "SOG",
+   "g": "occipital",
+   "title": "Superior occipital gyrus",
+   "name": "superior occipital gyrus",
+   "text": "An early visual area that helps process location and movement.",
+   "color": "#c45b4f",
+   "o": 1752900,
+   "nv": 2030,
+   "nf": 4056
+  },
+  {
+   "id": 12157,
+   "ac": "CgGr",
+   "g": "limbic",
+   "title": "Anterior cingulate cortex",
+   "name": "cingulate gyrus, rostral (anterior) part",
+   "text": "Helps detect conflict and errors, and links emotion, pain and motivation to action.",
+   "color": "#8f78b8",
+   "o": 1789416,
+   "nv": 1598,
+   "nf": 3192
+  },
+  {
+   "id": 12158,
+   "ac": "CgGc",
+   "g": "limbic",
+   "title": "Posterior cingulate cortex",
+   "name": "cingulate gyrus, caudal (posterior) part",
+   "text": "A hub of the default mode network, which is active during memory and inward-focused thought.",
+   "color": "#8f78b8",
+   "o": 1818156,
+   "nv": 1728,
+   "nf": 3452
+  },
+  {
+   "id": 12160,
+   "ac": "SCG",
+   "g": "limbic",
+   "title": "Subcallosal (subgenual) cingulate",
+   "name": "subcallosal gyrus (parolfactory gyrus)",
+   "text": "Involved in sadness and in how emotion affects the body.",
+   "color": "#8f78b8",
+   "o": 1857528,
+   "nv": 603,
+   "nf": 1202
+  },
+  {
+   "id": 12159,
+   "ac": "IsCPH",
+   "g": "limbic",
+   "title": "Cingulo-parahippocampal isthmus",
+   "name": "cingulo-parahippocampal isthmus",
+   "text": "Connects the cingulate cortex with the memory areas of the temporal lobe.",
+   "color": "#8f78b8",
+   "o": 1849236,
+   "nv": 462,
+   "nf": 920
+  },
+  {
+   "id": 12178,
+   "ac": "SIG",
+   "g": "limbic",
+   "title": "Front insula",
+   "name": "short insular gyri",
+   "text": "Helps us notice how the body feels, and flags what is important. Includes body signals that shape emotion.",
+   "color": "#8f78b8",
+   "o": 1968388,
+   "nv": 1444,
+   "nf": 2884
+  },
+  {
+   "id": 12177,
+   "ac": "LIG",
+   "g": "limbic",
+   "title": "Back insula",
+   "name": "long insular gyri",
+   "text": "Receives signals about pain, temperature and the state of the body.",
+   "color": "#8f78b8",
+   "o": 1948792,
+   "nv": 1090,
+   "nf": 2176
+  },
+  {
+   "id": 12179,
+   "ac": "LI",
+   "g": "limbic",
+   "title": "Limen insula",
+   "name": "limen insula",
+   "text": "The border where the insula meets the smell-related cortex.",
+   "color": "#8f78b8",
+   "o": 1994356,
+   "nv": 227,
+   "nf": 450
+  },
+  {
+   "id": 10329,
+   "ac": "FI",
+   "g": "limbic",
+   "title": "Frontal agranular insula",
+   "name": "frontal agranular insular cortex (area FI)",
+   "text": "A part of the insula next to the frontal lobe. Involved in emotion and social feeling.",
+   "color": "#8f78b8",
+   "o": 15916,
+   "nv": 165,
+   "nf": 326
+  },
+  {
+   "id": 10330,
+   "ac": "TI",
+   "g": "limbic",
+   "title": "Temporal agranular insula",
+   "name": "temporal agranular insular cortex (area TI)",
+   "text": "A part of the insula next to the temporal lobe. It links smell, emotion and body signals.",
+   "color": "#8f78b8",
+   "o": 18864,
+   "nv": 344,
+   "nf": 684
+  },
+  {
+   "id": 12163,
+   "ac": "APH",
+   "g": "limbic",
+   "title": "Entorhinal area",
+   "name": "anterior parahippocampal gyrus",
+   "text": "The front of the parahippocampal gyrus. It is the main gateway between the cortex and the hippocampus, and matters for memory and navigation.",
+   "color": "#8f78b8",
+   "o": 1868360,
+   "nv": 1006,
+   "nf": 2008
+  },
+  {
+   "id": 12164,
+   "ac": "PPH",
+   "g": "limbic",
+   "title": "Posterior parahippocampal gyrus",
+   "name": "posterior parahippocampal gyrus",
+   "text": "Helps recognise places and scenes.",
+   "color": "#8f78b8",
+   "o": 1886444,
+   "nv": 865,
+   "nf": 1726
+  },
+  {
+   "id": 12166,
+   "ac": "AG",
+   "g": "limbic",
+   "title": "Ambient gyrus",
+   "name": "ambiens gyrus",
+   "text": "A small area near the amygdala and entorhinal cortex, linked to smell and memory.",
+   "color": "#8f78b8",
+   "o": 1901992,
+   "nv": 370,
+   "nf": 736
+  },
+  {
+   "id": 12171,
+   "ac": "HiH",
+   "g": "deep",
+   "title": "Hippocampus, head",
+   "name": "head of hippocampus",
+   "text": "The front of the hippocampus, which forms new memories. This part is closely linked to emotion.",
+   "color": "#7fa35c",
+   "o": 1908628,
+   "nv": 851,
+   "nf": 1698
+  },
+  {
+   "id": 12173,
+   "ac": "HiB",
+   "g": "deep",
+   "title": "Hippocampus, body",
+   "name": "body of hippocampus",
+   "text": "The middle of the hippocampus, which forms new memories of events and places.",
+   "color": "#7fa35c",
+   "o": 1923924,
+   "nv": 685,
+   "nf": 1366
+  },
+  {
+   "id": 12174,
+   "ac": "HiT",
+   "g": "deep",
+   "title": "Hippocampus, tail",
+   "name": "tail of hippocampus",
+   "text": "The back of the hippocampus. Linked to detailed memory and finding our way.",
+   "color": "#7fa35c",
+   "o": 1936232,
+   "nv": 699,
+   "nf": 1394
+  },
+  {
+   "id": 10361,
+   "ac": "AMY",
+   "g": "deep",
+   "title": "Amygdala, remaining areas",
+   "name": "amygdaloid complex",
+   "text": "Parts of the amygdala that the atlas does not label separately. The amygdala helps detect what matters emotionally, including threat.",
+   "color": "#7fa35c",
+   "o": 155644,
+   "nv": 479,
+   "nf": 950
+  },
+  {
+   "id": 10362,
+   "ac": "AAA",
+   "g": "deep",
+   "title": "Amygdala, anterior area",
+   "name": "anterior amygdaloid area",
+   "text": "The front edge of the amygdala, where it meets the smell-related cortex.",
+   "color": "#7fa35c",
+   "o": 164220,
+   "nv": 266,
+   "nf": 528
+  },
+  {
+   "id": 10363,
+   "ac": "CEN",
+   "g": "deep",
+   "title": "Amygdala, central group",
+   "name": "central nuclear group",
+   "text": "The main output of the amygdala. Triggers body responses to threat, such as a faster heartbeat.",
+   "color": "#7fa35c",
+   "o": 168984,
+   "nv": 221,
+   "nf": 438
+  },
+  {
+   "id": 10367,
+   "ac": "La",
+   "g": "deep",
+   "title": "Amygdala, lateral nucleus",
+   "name": "lateral nucleus",
+   "text": "The main entry point of the amygdala. Helps learn what signals danger.",
+   "color": "#7fa35c",
+   "o": 172940,
+   "nv": 520,
+   "nf": 1036
+  },
+  {
+   "id": 10368,
+   "ac": "BL",
+   "g": "deep",
+   "title": "Amygdala, basolateral nucleus",
+   "name": "basolateral nucleus (basal nucleus)",
+   "text": "Links feelings with experience and exchanges signals with the frontal cortex.",
+   "color": "#7fa35c",
+   "o": 182276,
+   "nv": 482,
+   "nf": 960
+  },
+  {
+   "id": 10369,
+   "ac": "BM",
+   "g": "deep",
+   "title": "Amygdala, basomedial nucleus",
+   "name": "basomedial nucleus (accessory basal nucleus)",
+   "text": "Connects other amygdala nuclei with the hypothalamus and hippocampus.",
+   "color": "#7fa35c",
+   "o": 190928,
+   "nv": 295,
+   "nf": 586
+  },
+  {
+   "id": 10374,
+   "ac": "CoA",
+   "g": "deep",
+   "title": "Amygdala, anterior cortical nucleus",
+   "name": "anterior cortical nucleus",
+   "text": "A part of the amygdala that receives smell signals.",
+   "color": "#7fa35c",
+   "o": 196216,
+   "nv": 328,
+   "nf": 652
+  },
+  {
+   "id": 10375,
+   "ac": "CoP",
+   "g": "deep",
+   "title": "Amygdala, posterior cortical nucleus",
+   "name": "posterior cortical nucleus",
+   "text": "A part of the amygdala linked to smell and social signals.",
+   "color": "#7fa35c",
+   "o": 202096,
+   "nv": 219,
+   "nf": 434
+  },
+  {
+   "id": 10376,
+   "ac": "Me",
+   "g": "deep",
+   "title": "Amygdala, medial nucleus",
+   "name": "medial nucleus",
+   "text": "Linked to smell, hormones and social behaviour.",
+   "color": "#7fa35c",
+   "o": 206016,
+   "nv": 191,
+   "nf": 378
+  },
+  {
+   "id": 10377,
+   "ac": "AHA",
+   "g": "deep",
+   "title": "Amygdalohippocampal area",
+   "name": "amygdalohippocampal area",
+   "text": "Where the amygdala meets the hippocampus.",
+   "color": "#7fa35c",
+   "o": 209432,
+   "nv": 202,
+   "nf": 400
+  },
+  {
+   "id": 10384,
+   "ac": "BNST",
+   "g": "deep",
+   "title": "Bed nucleus of the stria terminalis",
+   "name": "bed nucleus of stria terminalis",
+   "text": "Works with the amygdala. Involved in longer-lasting anxiety and the stress response.",
+   "color": "#7fa35c",
+   "o": 213044,
+   "nv": 438,
+   "nf": 880
+  },
+  {
+   "id": 10335,
+   "ac": "CaH",
+   "g": "deep",
+   "title": "Caudate, head",
+   "name": "head of caudate",
+   "text": "Part of the striatum. Works with the frontal lobe on goals, learning and habits.",
+   "color": "#7fa35c",
+   "o": 25032,
+   "nv": 1123,
+   "nf": 2242
+  },
+  {
+   "id": 10336,
+   "ac": "CaB",
+   "g": "deep",
+   "title": "Caudate, body",
+   "name": "body of caudate",
+   "text": "Part of the striatum. Supports learning, planning and eye movements.",
+   "color": "#7fa35c",
+   "o": 45224,
+   "nv": 785,
+   "nf": 1566
+  },
+  {
+   "id": 10337,
+   "ac": "CaT",
+   "g": "deep",
+   "title": "Caudate, tail",
+   "name": "tail of caudate",
+   "text": "Part of the striatum. Linked to visual learning and habits.",
+   "color": "#7fa35c",
+   "o": 59332,
+   "nv": 409,
+   "nf": 814
+  },
+  {
+   "id": 10338,
+   "ac": "Pu",
+   "g": "deep",
+   "title": "Putamen",
+   "name": "putamen",
+   "text": "Part of the striatum. Helps control movement and form habits.",
+   "color": "#7fa35c",
+   "o": 66672,
+   "nv": 1431,
+   "nf": 2858
+  },
+  {
+   "id": 146034754,
+   "ac": "PuPV",
+   "g": "deep",
+   "title": "Putamen, posteroventral part",
+   "name": "posteroventral putamen",
+   "text": "The lower back part of the putamen.",
+   "color": "#7fa35c",
+   "o": 2371716,
+   "nv": 359,
+   "nf": 714
+  },
+  {
+   "id": 10339,
+   "ac": "NAC",
+   "g": "deep",
+   "title": "Nucleus accumbens",
+   "name": "nucleus accumbens",
+   "text": "A key part of the reward system. Involved in motivation, pleasure and learning from reward.",
+   "color": "#7fa35c",
+   "o": 92408,
+   "nv": 547,
+   "nf": 1090
+  },
+  {
+   "id": 10343,
+   "ac": "GPe",
+   "g": "deep",
+   "title": "Globus pallidus, outer part",
+   "name": "external segment of globus pallidus",
+   "text": "Helps regulate movement within the basal ganglia.",
+   "color": "#7fa35c",
+   "o": 102232,
+   "nv": 633,
+   "nf": 1262
+  },
+  {
+   "id": 10344,
+   "ac": "GPi",
+   "g": "deep",
+   "title": "Globus pallidus, inner part",
+   "name": "internal segment of globus pallidus",
+   "text": "A main output of the basal ganglia. Acts as a brake on movement.",
+   "color": "#7fa35c",
+   "o": 113604,
+   "nv": 513,
+   "nf": 1022
+  },
+  {
+   "id": 10346,
+   "ac": "Cla",
+   "g": "deep",
+   "title": "Claustrum",
+   "name": "claustrum",
+   "text": "A thin sheet connected to most of the cortex. Its role is still debated.",
+   "color": "#7fa35c",
+   "o": 122816,
+   "nv": 794,
+   "nf": 1586
+  },
+  {
+   "id": 10349,
+   "ac": "BF",
+   "g": "deep",
+   "title": "Basal forebrain",
+   "name": "basal forebrain",
+   "text": "Releases acetylcholine, which supports attention, wakefulness and memory.",
+   "color": "#7fa35c",
+   "o": 137096,
+   "nv": 600,
+   "nf": 1196
+  },
+  {
+   "id": 10350,
+   "ac": "SEP",
+   "g": "deep",
+   "title": "Septal nuclei",
+   "name": "septal nuclei",
+   "text": "Connect the hippocampus and hypothalamus. Involved in memory rhythms and motivation.",
+   "color": "#7fa35c",
+   "o": 147872,
+   "nv": 433,
+   "nf": 862
+  },
+  {
+   "id": 10307,
+   "ac": "OB",
+   "g": "deep",
+   "title": "Olfactory bulb",
+   "name": "olfactory bulb",
+   "text": "The first stop for smell signals coming from the nose.",
+   "color": "#7fa35c",
+   "o": 0,
+   "nv": 256,
+   "nf": 508
+  },
+  {
+   "id": 10308,
+   "ac": "AON",
+   "g": "deep",
+   "title": "Anterior olfactory nucleus",
+   "name": "anterior olfactory nucleus",
+   "text": "An early relay on the smell pathway.",
+   "color": "#7fa35c",
+   "o": 4584,
+   "nv": 299,
+   "nf": 594
+  },
+  {
+   "id": 10311,
+   "ac": "Pir",
+   "g": "deep",
+   "title": "Piriform cortex",
+   "name": "piriform cortex",
+   "text": "The main cortical area for smell.",
+   "color": "#7fa35c",
+   "o": 9944,
+   "nv": 333,
+   "nf": 662
+  },
+  {
+   "id": 10468,
+   "ac": "HTHpo",
+   "g": "hypothalamus",
+   "title": "Hypothalamus, preoptic region",
+   "name": "preoptic region of HTH",
+   "text": "Acts as the body's thermostat: it senses temperature and triggers sweating or shivering. Also involved in sleep.",
+   "color": "#d07a9a",
+   "o": 374740,
+   "nv": 298,
+   "nf": 592
+  },
+  {
+   "id": 10473,
+   "ac": "HTHso",
+   "g": "hypothalamus",
+   "title": "Hypothalamus, supraoptic region",
+   "name": "supraoptic region of HTH",
+   "text": "Contains the body clock and cells that make hormones controlling water balance and stress.",
+   "color": "#d07a9a",
+   "o": 380080,
+   "nv": 342,
+   "nf": 680
+  },
+  {
+   "id": 10483,
+   "ac": "HTHtub",
+   "g": "hypothalamus",
+   "title": "Hypothalamus, tuberal region",
+   "name": "tuberal region of HTH",
+   "text": "Helps control appetite, metabolism and hormone release.",
+   "color": "#d07a9a",
+   "o": 386212,
+   "nv": 482,
+   "nf": 964
+  },
+  {
+   "id": 10495,
+   "ac": "HTHma",
+   "g": "hypothalamus",
+   "title": "Hypothalamus, mammillary region",
+   "name": "mammillary region of HTH",
+   "text": "Contains the mammillary bodies, which are part of a memory circuit.",
+   "color": "#d07a9a",
+   "o": 394888,
+   "nv": 444,
+   "nf": 880
+  },
+  {
+   "id": 10467,
+   "ac": "HTH",
+   "g": "hypothalamus",
+   "title": "Hypothalamus, remaining areas",
+   "name": "hypothalamus",
+   "text": "Parts of the hypothalamus that the atlas does not label separately. It keeps temperature, hunger, thirst, sleep and hormones in balance.",
+   "color": "#d07a9a",
+   "o": 371056,
+   "nv": 206,
+   "nf": 408
+  },
+  {
+   "id": 10390,
+   "ac": "THM",
+   "g": "thalamus",
+   "title": "Thalamus, remaining areas",
+   "name": "thalamus",
+   "text": "Parts of the thalamus that the atlas does not label separately. The thalamus relays and filters signals to the cortex.",
+   "color": "#a8639a",
+   "o": 220952,
+   "nv": 1034,
+   "nf": 2094
+  },
+  {
+   "id": 10392,
+   "ac": "ANC",
+   "g": "thalamus",
+   "title": "Thalamus, anterior nuclei",
+   "name": "anterior nuclear complex of thalamus",
+   "text": "Part of a memory circuit that links the hippocampus and the cingulate cortex.",
+   "color": "#a8639a",
+   "o": 239720,
+   "nv": 341,
+   "nf": 678
+  },
+  {
+   "id": 10396,
+   "ac": "LD",
+   "g": "thalamus",
+   "title": "Thalamus, lateral dorsal nucleus",
+   "name": "lateral dorsal nucleus of thalamus",
+   "text": "Linked to memory and sense of direction.",
+   "color": "#a8639a",
+   "o": 245836,
+   "nv": 285,
+   "nf": 566
+  },
+  {
+   "id": 10398,
+   "ac": "MD",
+   "g": "thalamus",
+   "title": "Thalamus, mediodorsal nucleus",
+   "name": "mediodorsal nucleus of thalamus",
+   "text": "The main partner of the prefrontal cortex. Supports attention, planning and memory.",
+   "color": "#a8639a",
+   "o": 250944,
+   "nv": 684,
+   "nf": 1364
+  },
+  {
+   "id": 10403,
+   "ac": "Re",
+   "g": "thalamus",
+   "title": "Thalamus, reuniens nucleus",
+   "name": "reuniens nucleus (medioventral nucleus) of thalamus",
+   "text": "Links the hippocampus with the medial prefrontal cortex.",
+   "color": "#a8639a",
+   "o": 263232,
+   "nv": 281,
+   "nf": 558
+  },
+  {
+   "id": 10408,
+   "ac": "LP",
+   "g": "thalamus",
+   "title": "Thalamus, lateral posterior nucleus",
+   "name": "lateral posterior nucleus of thalamus",
+   "text": "Works with the parietal lobe on vision and attention.",
+   "color": "#a8639a",
+   "o": 268268,
+   "nv": 465,
+   "nf": 926
+  },
+  {
+   "id": 10409,
+   "ac": "Pul",
+   "g": "thalamus",
+   "title": "Thalamus, pulvinar",
+   "name": "pulvinar of thalamus",
+   "text": "The largest nucleus in the human thalamus. Helps direct visual attention.",
+   "color": "#a8639a",
+   "o": 276616,
+   "nv": 815,
+   "nf": 1626
+  },
+  {
+   "id": 10417,
+   "ac": "VA",
+   "g": "thalamus",
+   "title": "Thalamus, ventral anterior nucleus",
+   "name": "ventral anterior nucleus of thalamus",
+   "text": "Relays signals from the basal ganglia to the areas that plan movement.",
+   "color": "#a8639a",
+   "o": 291264,
+   "nv": 672,
+   "nf": 1344
+  },
+  {
+   "id": 10420,
+   "ac": "VL",
+   "g": "thalamus",
+   "title": "Thalamus, ventral lateral nucleus",
+   "name": "ventral lateral nucleus of thalamus",
+   "text": "Relays signals from the cerebellum and basal ganglia to the motor cortex.",
+   "color": "#a8639a",
+   "o": 303360,
+   "nv": 650,
+   "nf": 1296
+  },
+  {
+   "id": 10424,
+   "ac": "VPL",
+   "g": "thalamus",
+   "title": "Thalamus, ventral posterolateral nucleus",
+   "name": "ventral posterior lateral nucleus",
+   "text": "Relays touch, pain and temperature from the body.",
+   "color": "#a8639a",
+   "o": 315036,
+   "nv": 551,
+   "nf": 1098
+  },
+  {
+   "id": 10425,
+   "ac": "VPM",
+   "g": "thalamus",
+   "title": "Thalamus, ventral posteromedial nucleus",
+   "name": "ventral posterior medial nucleus",
+   "text": "Relays touch, pain and temperature from the face.",
+   "color": "#a8639a",
+   "o": 324932,
+   "nv": 276,
+   "nf": 548
+  },
+  {
+   "id": 10430,
+   "ac": "DLG",
+   "g": "thalamus",
+   "title": "Lateral geniculate nucleus",
+   "name": "dorsal lateral geniculate nucleus",
+   "text": "Relays signals from the eyes to the visual cortex.",
+   "color": "#a8639a",
+   "o": 329876,
+   "nv": 298,
+   "nf": 592
+  },
+  {
+   "id": 10434,
+   "ac": "MG",
+   "g": "thalamus",
+   "title": "Medial geniculate nucleus",
+   "name": "medial geniculate nuclei",
+   "text": "Relays sound signals to the auditory cortex.",
+   "color": "#a8639a",
+   "o": 335216,
+   "nv": 255,
+   "nf": 506
+  },
+  {
+   "id": 10449,
+   "ac": "CM",
+   "g": "thalamus",
+   "title": "Thalamus, centromedian nucleus",
+   "name": "centromedian nucleus of thalamus",
+   "text": "Connects with the basal ganglia. Involved in alertness and movement.",
+   "color": "#a8639a",
+   "o": 339784,
+   "nv": 372,
+   "nf": 740
+  },
+  {
+   "id": 10450,
+   "ac": "Pf",
+   "g": "thalamus",
+   "title": "Thalamus, parafascicular nucleus",
+   "name": "parafascicular nucleus of thalamus",
+   "text": "Connects with the basal ganglia. Involved in attention and alertness.",
+   "color": "#a8639a",
+   "o": 346456,
+   "nv": 249,
+   "nf": 494
+  },
+  {
+   "id": 13045,
+   "ac": "MiN",
+   "g": "thalamus",
+   "title": "Thalamus, midline nuclei",
+   "name": "midline nuclear complex",
+   "text": "Small nuclei linked to arousal, emotion and memory.",
+   "color": "#a8639a",
+   "o": 2333860,
+   "nv": 421,
+   "nf": 838
+  },
+  {
+   "id": 10452,
+   "ac": "HN",
+   "g": "thalamus",
+   "title": "Habenula",
+   "name": "habenular nuclei",
+   "text": "Signals disappointment, such as when an expected reward does not arrive. Influences dopamine and serotonin.",
+   "color": "#a8639a",
+   "o": 350916,
+   "nv": 220,
+   "nf": 436
+  },
+  {
+   "id": 10460,
+   "ac": "Pin",
+   "g": "thalamus",
+   "title": "Pineal gland",
+   "name": "pineal body",
+   "text": "Releases melatonin at night, which helps time sleep.",
+   "color": "#a8639a",
+   "o": 354852,
+   "nv": 205,
+   "nf": 406
+  },
+  {
+   "id": 10463,
+   "ac": "ZI",
+   "g": "thalamus",
+   "title": "Zona incerta",
+   "name": "zona incerta",
+   "text": "A thin area below the thalamus. Involved in movement and in processing sensation.",
+   "color": "#a8639a",
+   "o": 358520,
+   "nv": 386,
+   "nf": 768
+  },
+  {
+   "id": 10466,
+   "ac": "STH",
+   "g": "thalamus",
+   "title": "Subthalamic nucleus",
+   "name": "subthalamic nucleus",
+   "text": "Helps stop or slow actions. A target for deep brain stimulation in Parkinson's disease.",
+   "color": "#a8639a",
+   "o": 365444,
+   "nv": 313,
+   "nf": 622
+  },
+  {
+   "id": 12181,
+   "ac": "PTR",
+   "g": "brainstem",
+   "title": "Pretectal region",
+   "name": "pretectal region",
+   "text": "Controls how the pupils react to light.",
+   "color": "#4f97ad",
+   "o": 1998420,
+   "nv": 322,
+   "nf": 640
+  },
+  {
+   "id": 12195,
+   "ac": "MTg",
+   "g": "brainstem",
+   "title": "Midbrain tegmentum",
+   "name": "midbrain tegmentum",
+   "text": "Includes dopamine cells involved in motivation, and areas that help control pain and alertness.",
+   "color": "#4f97ad",
+   "o": 2004192,
+   "nv": 982,
+   "nf": 1960
+  },
+  {
+   "id": 12247,
+   "ac": "RN",
+   "g": "brainstem",
+   "title": "Red nucleus",
+   "name": "red nucleus",
+   "text": "Helps coordinate movement, working with the cerebellum.",
+   "color": "#4f97ad",
+   "o": 2021844,
+   "nv": 465,
+   "nf": 926
+  },
+  {
+   "id": 12251,
+   "ac": "SN",
+   "g": "brainstem",
+   "title": "Substantia nigra",
+   "name": "substantia nigra",
+   "text": "Makes dopamine, which is needed for smooth movement. These cells are lost in Parkinson's disease.",
+   "color": "#4f97ad",
+   "o": 2030192,
+   "nv": 407,
+   "nf": 810
+  },
+  {
+   "id": 12292,
+   "ac": "SC",
+   "g": "brainstem",
+   "title": "Superior colliculus",
+   "name": "superior colliculus",
+   "text": "Turns the eyes and head towards something that catches our attention.",
+   "color": "#4f97ad",
+   "o": 2037496,
+   "nv": 403,
+   "nf": 802
+  },
+  {
+   "id": 12305,
+   "ac": "IC",
+   "g": "brainstem",
+   "title": "Inferior colliculus",
+   "name": "inferior colliculus",
+   "text": "A major relay for sound.",
+   "color": "#4f97ad",
+   "o": 2044728,
+   "nv": 417,
+   "nf": 830
+  },
+  {
+   "id": 12405,
+   "ac": "PnBa",
+   "g": "brainstem",
+   "title": "Pons, front part",
+   "name": "basilar part of pons",
+   "text": "Relays signals from the cortex to the cerebellum.",
+   "color": "#4f97ad",
+   "o": 2225404,
+   "nv": 1434,
+   "nf": 2864
+  },
+  {
+   "id": 12416,
+   "ac": "PnTg",
+   "g": "brainstem",
+   "title": "Pons, back part",
+   "name": "pontine tegmentum",
+   "text": "Involved in breathing, sleep, facial movement and alertness. Includes the main source of noradrenaline, which is released under stress.",
+   "color": "#4f97ad",
+   "o": 2251192,
+   "nv": 972,
+   "nf": 1940
+  },
+  {
+   "id": 12535,
+   "ac": "MoPy",
+   "g": "brainstem",
+   "title": "Medulla, pyramids",
+   "name": "pyramidal part of medulla oblongata",
+   "text": "Carries movement commands from the cortex to the spinal cord. Most fibres cross sides here.",
+   "color": "#4f97ad",
+   "o": 2268664,
+   "nv": 327,
+   "nf": 650
+  },
+  {
+   "id": 12538,
+   "ac": "MoTg",
+   "g": "brainstem",
+   "title": "Medulla, back part",
+   "name": "tegmentum of medulla oblongata",
+   "text": "Controls vital functions such as breathing, heart rate and blood pressure.",
+   "color": "#4f97ad",
+   "o": 2274528,
+   "nv": 951,
+   "nf": 1898
+  },
+  {
+   "id": 12600,
+   "ac": "IO",
+   "g": "brainstem",
+   "title": "Inferior olive",
+   "name": "inferior olive",
+   "text": "Sends signals to the cerebellum that help us learn movements.",
+   "color": "#4f97ad",
+   "o": 2291624,
+   "nv": 360,
+   "nf": 716
+  },
+  {
+   "id": 12390,
+   "ac": "CBL",
+   "g": "cerebellum",
+   "title": "Cerebellum, outer hemisphere",
+   "name": "lateral hemisphere of cerebellum",
+   "text": "Fine-tunes movement and also takes part in thinking and language.",
+   "color": "#5b8bc0",
+   "o": 2117348,
+   "nv": 6009,
+   "nf": 12000
+  },
+  {
+   "id": 12384,
+   "ac": "CBPV",
+   "g": "cerebellum",
+   "title": "Cerebellum, middle zone",
+   "name": "paravermis of cerebellum",
+   "text": "Helps control the arms and legs.",
+   "color": "#5b8bc0",
+   "o": 2077452,
+   "nv": 2215,
+   "nf": 4434
+  },
+  {
+   "id": 10658,
+   "ac": "CBV",
+   "g": "cerebellum",
+   "title": "Cerebellum, vermis",
+   "name": "cerebellar vermis",
+   "text": "The midline of the cerebellum. Controls posture and balance, and is linked to emotion.",
+   "color": "#5b8bc0",
+   "o": 666228,
+   "nv": 1380,
+   "nf": 2756
+  },
+  {
+   "id": 10660,
+   "ac": "CbDN",
+   "g": "cerebellum",
+   "title": "Deep cerebellar nuclei",
+   "name": "cerebellar deep nuclei",
+   "text": "The main output of the cerebellum.",
+   "color": "#5b8bc0",
+   "o": 691044,
+   "nv": 667,
+   "nf": 1330
+  },
+  {
+   "id": 10557,
+   "ac": "FWM",
+   "g": "tracts",
+   "title": "Cerebral white matter",
+   "name": "white matter of forebrain",
+   "text": "Bundles of fibres that connect areas of the brain with each other.",
+   "color": "#c9c5bd",
+   "o": 402832,
+   "nv": 7250,
+   "nf": 14594
+  },
+  {
+   "id": 10561,
+   "ac": "cc",
+   "g": "tracts",
+   "title": "Corpus callosum",
+   "name": "corpus callosum",
+   "text": "The largest bridge of fibres between the two halves of the brain.",
+   "color": "#c9c5bd",
+   "o": 540352,
+   "nv": 1798,
+   "nf": 3592
+  },
+  {
+   "id": 10559,
+   "ac": "ac",
+   "g": "tracts",
+   "title": "Anterior commissure",
+   "name": "anterior commissure",
+   "text": "A small bridge between the two halves, mainly linking the temporal lobes and smell areas.",
+   "color": "#c9c5bd",
+   "o": 533896,
+   "nv": 360,
+   "nf": 716
+  },
+  {
+   "id": 10576,
+   "ac": "fx",
+   "g": "tracts",
+   "title": "Fornix",
+   "name": "fornix",
+   "text": "The main output pathway of the hippocampus. Important for memory.",
+   "color": "#c9c5bd",
+   "o": 572692,
+   "nv": 513,
+   "nf": 1018
+  },
+  {
+   "id": 10586,
+   "ac": "mtt",
+   "g": "tracts",
+   "title": "Mammillothalamic tract",
+   "name": "mammillothalamic tract",
+   "text": "Links the hypothalamus to the thalamus as part of a memory circuit.",
+   "color": "#c9c5bd",
+   "o": 581880,
+   "nv": 206,
+   "nf": 408
+  },
+  {
+   "id": 12073,
+   "ac": "olt",
+   "g": "tracts",
+   "title": "Olfactory tract",
+   "name": "olfactory tract",
+   "text": "Carries smell signals from the olfactory bulb to the brain.",
+   "color": "#c9c5bd",
+   "o": 810836,
+   "nv": 215,
+   "nf": 426
+  },
+  {
+   "id": 266441621,
+   "ac": "or",
+   "g": "tracts",
+   "title": "Optic radiation",
+   "name": "optic radiation",
+   "text": "Carries visual signals from the thalamus to the visual cortex.",
+   "color": "#c9c5bd",
+   "o": 2501928,
+   "nv": 958,
+   "nf": 1912
+  },
+  {
+   "id": 10589,
+   "ac": "ot",
+   "g": "tracts",
+   "title": "Optic tract",
+   "name": "optic tract",
+   "text": "Carries signals from the eyes to the thalamus.",
+   "color": "#c9c5bd",
+   "o": 585564,
+   "nv": 351,
+   "nf": 698
+  },
+  {
+   "id": 12330,
+   "ac": "cpd",
+   "g": "tracts",
+   "title": "Cerebral peduncle",
+   "name": "cerebral peduncle (crus cerebri)",
+   "text": "Carries movement signals from the cortex down to the brainstem and spinal cord.",
+   "color": "#c9c5bd",
+   "o": 2052212,
+   "nv": 744,
+   "nf": 1484
+  },
+  {
+   "id": 12354,
+   "ac": "scp",
+   "g": "tracts",
+   "title": "Superior cerebellar peduncle",
+   "name": "superior cerebellar peduncle (brachium conjunctivum)",
+   "text": "The main output pathway of the cerebellum.",
+   "color": "#c9c5bd",
+   "o": 2065580,
+   "nv": 391,
+   "nf": 778
+  },
+  {
+   "id": 12768,
+   "ac": "mcp",
+   "g": "tracts",
+   "title": "Middle cerebellar peduncle",
+   "name": "middle cerebellar peduncle",
+   "text": "The main input pathway from the pons to the cerebellum.",
+   "color": "#c9c5bd",
+   "o": 2304052,
+   "nv": 746,
+   "nf": 1488
+  },
+  {
+   "id": 12741,
+   "ac": "icp",
+   "g": "tracts",
+   "title": "Inferior cerebellar peduncle",
+   "name": "inferior cerebellar peduncle",
+   "text": "Carries balance and body position signals to the cerebellum.",
+   "color": "#c9c5bd",
+   "o": 2298080,
+   "nv": 333,
+   "nf": 662
+  },
+  {
+   "id": 10668,
+   "ac": "HWM",
+   "g": "tracts",
+   "title": "Hindbrain white matter",
+   "name": "white matter of hindbrain",
+   "text": "Bundles of fibres in the cerebellum and lower brainstem.",
+   "color": "#c9c5bd",
+   "o": 703028,
+   "nv": 5968,
+   "nf": 12000
+  },
+  {
+   "id": 10597,
+   "ac": "aLV",
+   "g": "ventricles",
+   "title": "Lateral ventricle, front horn",
+   "name": "anterior horn of lateral ventricle",
+   "text": "A space filled with cerebrospinal fluid, which cushions the brain and clears waste.",
+   "color": "#7d95a5",
+   "o": 591860,
+   "nv": 1314,
+   "nf": 2624
+  },
+  {
+   "id": 10598,
+   "ac": "bLV",
+   "g": "ventricles",
+   "title": "Lateral ventricle, body",
+   "name": "body of lateral ventricle",
+   "text": "A space filled with cerebrospinal fluid, which cushions the brain and clears waste.",
+   "color": "#7d95a5",
+   "o": 615488,
+   "nv": 1173,
+   "nf": 2342
+  },
+  {
+   "id": 266441657,
+   "ac": "xLV",
+   "g": "ventricles",
+   "title": "Lateral ventricle, atrium",
+   "name": "atrium of lateral ventricle",
+   "text": "The junction where the parts of the lateral ventricle meet. Filled with cerebrospinal fluid.",
+   "color": "#7d95a5",
+   "o": 2519148,
+   "nv": 898,
+   "nf": 1792
+  },
+  {
+   "id": 10599,
+   "ac": "pLV",
+   "g": "ventricles",
+   "title": "Lateral ventricle, back horn",
+   "name": "posterior horn of lateral ventricle",
+   "text": "A space filled with cerebrospinal fluid that reaches into the occipital lobe.",
+   "color": "#7d95a5",
+   "o": 636580,
+   "nv": 396,
+   "nf": 788
+  },
+  {
+   "id": 10600,
+   "ac": "iLV",
+   "g": "ventricles",
+   "title": "Lateral ventricle, lower horn",
+   "name": "inferior horn of lateral ventricle",
+   "text": "A space filled with cerebrospinal fluid that reaches into the temporal lobe.",
+   "color": "#7d95a5",
+   "o": 643684,
+   "nv": 688,
+   "nf": 1372
+  },
+  {
+   "id": 10602,
+   "ac": "3V",
+   "g": "ventricles",
+   "title": "Third ventricle",
+   "name": "third ventricle",
+   "text": "A narrow space filled with cerebrospinal fluid, between the two halves of the thalamus.",
+   "color": "#7d95a5",
+   "o": 656044,
+   "nv": 567,
+   "nf": 1130
+  },
+  {
+   "id": 12369,
+   "ac": "Aq",
+   "g": "ventricles",
+   "title": "Cerebral aqueduct",
+   "name": "cerebral aqueduct",
+   "text": "The narrow channel that joins the third and fourth ventricles.",
+   "color": "#7d95a5",
+   "o": 2072596,
+   "nv": 271,
+   "nf": 538
+  },
+  {
+   "id": 12805,
+   "ac": "4V",
+   "g": "ventricles",
+   "title": "Fourth ventricle",
+   "name": "fourth ventricle",
+   "text": "A space filled with cerebrospinal fluid, between the brainstem and the cerebellum.",
+   "color": "#7d95a5",
+   "o": 2317456,
+   "nv": 762,
+   "nf": 1520
+  },
+  {
+   "id": 12826,
+   "ac": "cec",
+   "g": "ventricles",
+   "title": "Central canal",
+   "name": "central canal of medulla oblongata",
+   "text": "A thin channel that continues from the fourth ventricle towards the spinal cord.",
+   "color": "#7d95a5",
+   "o": 2331148,
+   "nv": 152,
+   "nf": 300
+  }
+ ],
+ "notes": [
+  {
+   "topic": "depression",
+   "regions": [
+    "HiH",
+    "HiB",
+    "HiT"
+   ],
+   "text": "On average, the hippocampus is slightly smaller in people with depression, mainly in those with repeated episodes.",
+   "refs": [
+    "schmaal16"
+   ]
+  },
+  {
+   "topic": "depression",
+   "regions": [
+    "MOrG",
+    "AOrG",
+    "POrG",
+    "LOrG"
+   ],
+   "text": "On average, the orbitofrontal cortex is slightly thinner in adults with depression.",
+   "refs": [
+    "schmaal17"
+   ]
+  },
+  {
+   "topic": "depression",
+   "regions": [
+    "CgGr",
+    "CgGc"
+   ],
+   "text": "On average, the anterior and posterior cingulate are slightly thinner in adults with depression.",
+   "refs": [
+    "schmaal17"
+   ]
+  },
+  {
+   "topic": "depression",
+   "regions": [
+    "SIG",
+    "LIG"
+   ],
+   "text": "On average, the insula is slightly thinner in adults with depression.",
+   "refs": [
+    "schmaal17"
+   ]
+  },
+  {
+   "topic": "depression",
+   "regions": [
+    "STG",
+    "MTG",
+    "ITG",
+    "FuGt",
+    "PRG",
+    "TP",
+    "TTG",
+    "PLT",
+    "PLP"
+   ],
+   "text": "On average, the cortex of the temporal lobe is slightly thinner in adults with depression.",
+   "refs": [
+    "schmaal17"
+   ]
+  },
+  {
+   "topic": "depression",
+   "regions": [
+    "CgGc",
+    "PrCun"
+   ],
+   "text": "Connections within the default mode network, which includes this region, are stronger on average in people with depression.",
+   "refs": [
+    "kaiser15"
+   ]
+  },
+  {
+   "topic": "depression",
+   "regions": [
+    "SCG"
+   ],
+   "text": "Tested as a target for deep brain stimulation in severe depression. A small early study looked promising, but a later controlled trial found no significant benefit over sham stimulation.",
+   "refs": [
+    "mayberg05",
+    "holtz17"
+   ]
+  },
+  {
+   "topic": "depression",
+   "regions": [
+    "HN"
+   ],
+   "text": "The outer part of the habenula has been linked to major depression and to how the brain handles negative experiences.",
+   "refs": [
+    "hu20"
+   ]
+  },
+  {
+   "topic": "anxiety",
+   "regions": [
+    "AMY",
+    "AAA",
+    "CEN",
+    "La",
+    "BL",
+    "BM",
+    "CoA",
+    "CoP",
+    "Me",
+    "AHA"
+   ],
+   "text": "More active, on average, when people with an anxiety disorder or PTSD process negative emotion. Seen more often in social anxiety and specific phobia than in PTSD.",
+   "refs": [
+    "etkin07"
+   ]
+  },
+  {
+   "topic": "anxiety",
+   "regions": [
+    "SIG",
+    "LIG"
+   ],
+   "text": "More active, on average, when people with an anxiety disorder or PTSD process negative emotion. Seen more often in social anxiety and specific phobia than in PTSD.",
+   "refs": [
+    "etkin07"
+   ]
+  },
+  {
+   "topic": "ptsd",
+   "regions": [
+    "HiH",
+    "HiB",
+    "HiT"
+   ],
+   "text": "On average, smaller in people with PTSD than in people who also went through trauma but did not develop PTSD.",
+   "refs": [
+    "logue18"
+   ]
+  },
+  {
+   "topic": "ptsd",
+   "regions": [
+    "CgGr"
+   ],
+   "text": "Less active, on average, when people with PTSD process negative emotion.",
+   "refs": [
+    "etkin07"
+   ]
+  },
+  {
+   "topic": "schizophrenia",
+   "regions": [
+    "HiH",
+    "HiB",
+    "HiT",
+    "AMY",
+    "AAA",
+    "CEN",
+    "La",
+    "BL",
+    "BM",
+    "CoA",
+    "CoP",
+    "Me",
+    "AHA",
+    "THM",
+    "ANC",
+    "LD",
+    "MD",
+    "Re",
+    "LP",
+    "Pul",
+    "VA",
+    "VL",
+    "VPL",
+    "VPM",
+    "CM",
+    "Pf",
+    "MiN",
+    "DLG",
+    "MG",
+    "NAC"
+   ],
+   "text": "On average, this structure is smaller in people with schizophrenia.",
+   "refs": [
+    "vanerp16"
+   ]
+  },
+  {
+   "topic": "schizophrenia",
+   "regions": [
+    "GPe",
+    "GPi"
+   ],
+   "text": "On average, the globus pallidus is larger in people with schizophrenia.",
+   "refs": [
+    "vanerp16"
+   ]
+  },
+  {
+   "topic": "schizophrenia",
+   "regions": [
+    "CBL",
+    "CBPV",
+    "CBV"
+   ],
+   "text": "On average, the cerebellum has less grey matter in people with schizophrenia.",
+   "refs": [
+    "moberget18"
+   ]
+  },
+  {
+   "topic": "ocd",
+   "regions": [
+    "HiH",
+    "HiB",
+    "HiT"
+   ],
+   "text": "On average, slightly smaller in adults with obsessive-compulsive disorder. The difference was larger in people taking medication.",
+   "refs": [
+    "boedhoe17"
+   ]
+  },
+  {
+   "topic": "ocd",
+   "regions": [
+    "GPe",
+    "GPi"
+   ],
+   "text": "On average, slightly larger in adults with obsessive-compulsive disorder. The difference was larger in people taking medication.",
+   "refs": [
+    "boedhoe17"
+   ]
+  },
+  {
+   "topic": "ocd",
+   "regions": [
+    "THM",
+    "ANC",
+    "LD",
+    "MD",
+    "Re",
+    "LP",
+    "Pul",
+    "VA",
+    "VL",
+    "VPL",
+    "VPM",
+    "CM",
+    "Pf",
+    "MiN",
+    "DLG",
+    "MG"
+   ],
+   "text": "On average, the thalamus is larger in children with obsessive-compulsive disorder who are not taking medication.",
+   "refs": [
+    "boedhoe17"
+   ]
+  },
+  {
+   "topic": "adhd",
+   "regions": [
+    "NAC",
+    "AMY",
+    "AAA",
+    "CEN",
+    "La",
+    "BL",
+    "BM",
+    "CoA",
+    "CoP",
+    "Me",
+    "AHA",
+    "CaH",
+    "CaB",
+    "CaT",
+    "HiH",
+    "HiB",
+    "HiT",
+    "Pu",
+    "PuPV"
+   ],
+   "text": "On average, this structure is slightly smaller in people with ADHD. The differences were clearer in children and not significant in adults.",
+   "refs": [
+    "hoogman17"
+   ]
+  },
+  {
+   "topic": "stress",
+   "regions": [
+    "SFG",
+    "MFG",
+    "IFGtr",
+    "IFGop",
+    "MOrG",
+    "AOrG",
+    "POrG",
+    "LOrG"
+   ],
+   "text": "The prefrontal cortex is very sensitive to stress. Even mild stress that we cannot control can quickly weaken its abilities.",
+   "refs": [
+    "arnsten09"
+   ]
+  },
+  {
+   "topic": "nature",
+   "regions": [
+    "AMY",
+    "AAA",
+    "CEN",
+    "La",
+    "BL",
+    "BM",
+    "CoA",
+    "CoP",
+    "Me",
+    "AHA"
+   ],
+   "text": "In one study, people living in cities had a stronger amygdala response to social stress. In another, amygdala activity fell after a one-hour walk in a forest, but not after a walk along a busy street.",
+   "refs": [
+    "lederbogen11",
+    "sudimac22"
+   ]
+  },
+  {
+   "topic": "nature",
+   "regions": [
+    "CgGr"
+   ],
+   "text": "In one study, growing up in a city was linked to a different response to social stress in the front of the anterior cingulate.",
+   "refs": [
+    "lederbogen11"
+   ]
+  },
+  {
+   "topic": "nature",
+   "regions": [
+    "SCG"
+   ],
+   "text": "In one study, a 90-minute walk in nature reduced repetitive negative thinking and activity in this area. A walk in the city did not.",
+   "refs": [
+    "bratman15"
+   ]
+  },
+  {
+   "topic": "heat",
+   "regions": [
+    "HTHpo"
+   ],
+   "text": "Part of the core brain network that keeps body temperature stable.",
+   "refs": [
+    "morrison19"
+   ]
+  },
+  {
+   "topic": "heat",
+   "regions": [
+    "PrCun",
+    "CgGc"
+   ],
+   "text": "In healthy volunteers, one hour at 50 °C changed activity in this area and weakened its connections with several other regions.",
+   "refs": [
+    "sun13",
+    "han18"
+   ]
+  },
+  {
+   "topic": "heat",
+   "regions": [
+    "SFG",
+    "MFG"
+   ],
+   "text": "In healthy men, one hour at 50 °C changed how activity was coordinated in this area, on the left side.",
+   "refs": [
+    "han18"
+   ]
+  },
+  {
+   "topic": "heat",
+   "regions": [
+    "IFGop"
+   ],
+   "text": "In healthy men, one hour at 50 °C reduced how well activity was coordinated in this area, on the left side.",
+   "refs": [
+    "han18"
+   ]
+  },
+  {
+   "topic": "heat",
+   "regions": [
+    "MOrG"
+   ],
+   "text": "In healthy volunteers, one hour at 50 °C weakened the connection between this area and the posterior cingulate and precuneus.",
+   "refs": [
+    "sun13"
+   ]
+  },
+  {
+   "topic": "across",
+   "regions": [
+    "CgGr",
+    "SIG",
+    "LIG"
+   ],
+   "text": "Less grey matter in this area was found across six groups of conditions: schizophrenia, bipolar disorder, depression, addiction, obsessive-compulsive disorder and anxiety.",
+   "refs": [
+    "goodkind15"
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "heat",
+   "title": "Heat",
+   "text": "How the brain controls body temperature, and what happens when people get very hot. These are small lab studies, not studies of mental illness."
+  },
+  {
+   "id": "nature",
+   "title": "Cities and nature",
+   "text": "Small studies on how the places where we live and walk may affect the brain."
+  },
+  {
+   "id": "stress",
+   "title": "Stress",
+   "text": "How stress affects the part of the brain we use to plan and focus."
+  },
+  {
+   "id": "depression",
+   "title": "Depression",
+   "text": "Regions that differ, on average, between people with and without depression."
+  },
+  {
+   "id": "anxiety",
+   "title": "Anxiety",
+   "text": "Regions that respond more strongly to negative emotion in anxiety disorders."
+  },
+  {
+   "id": "ptsd",
+   "title": "PTSD",
+   "text": "Regions that differ, on average, in post-traumatic stress disorder."
+  },
+  {
+   "id": "schizophrenia",
+   "title": "Schizophrenia",
+   "text": "Regions that differ, on average, in size."
+  },
+  {
+   "id": "ocd",
+   "title": "OCD",
+   "text": "Regions that differ, on average, in obsessive-compulsive disorder."
+  },
+  {
+   "id": "adhd",
+   "title": "ADHD",
+   "text": "Regions that differ, on average, in size, mostly in children."
+  },
+  {
+   "id": "across",
+   "title": "Across conditions",
+   "text": "Regions with less grey matter across several mental health conditions."
+  }
+ ],
+ "refs": {
+  "schmaal16": {
+   "label": "Schmaal et al., 2016, Molecular Psychiatry",
+   "doi": "10.1038/mp.2015.69"
+  },
+  "schmaal17": {
+   "label": "Schmaal et al., 2017, Molecular Psychiatry",
+   "doi": "10.1038/mp.2016.60"
+  },
+  "kaiser15": {
+   "label": "Kaiser et al., 2015, JAMA Psychiatry",
+   "doi": "10.1001/jamapsychiatry.2015.0071"
+  },
+  "mayberg05": {
+   "label": "Mayberg et al., 2005, Neuron",
+   "doi": "10.1016/j.neuron.2005.02.014"
+  },
+  "holtz17": {
+   "label": "Holtzheimer et al., 2017, Lancet Psychiatry",
+   "doi": "10.1016/S2215-0366(17)30371-1"
+  },
+  "hu20": {
+   "label": "Hu et al., 2020, Nature Reviews Neuroscience",
+   "doi": "10.1038/s41583-020-0292-4"
+  },
+  "etkin07": {
+   "label": "Etkin & Wager, 2007, American Journal of Psychiatry",
+   "doi": "10.1176/appi.ajp.2007.07030504"
+  },
+  "logue18": {
+   "label": "Logue et al., 2018, Biological Psychiatry",
+   "doi": "10.1016/j.biopsych.2017.09.006"
+  },
+  "vanerp16": {
+   "label": "van Erp et al., 2016, Molecular Psychiatry",
+   "doi": "10.1038/mp.2015.63"
+  },
+  "moberget18": {
+   "label": "Moberget et al., 2018, Molecular Psychiatry",
+   "doi": "10.1038/mp.2017.106"
+  },
+  "boedhoe17": {
+   "label": "Boedhoe et al., 2017, American Journal of Psychiatry",
+   "doi": "10.1176/appi.ajp.2016.16020201"
+  },
+  "hoogman17": {
+   "label": "Hoogman et al., 2017, Lancet Psychiatry",
+   "doi": "10.1016/S2215-0366(17)30049-4"
+  },
+  "arnsten09": {
+   "label": "Arnsten, 2009, Nature Reviews Neuroscience",
+   "doi": "10.1038/nrn2648"
+  },
+  "lederbogen11": {
+   "label": "Lederbogen et al., 2011, Nature",
+   "doi": "10.1038/nature10190"
+  },
+  "sudimac22": {
+   "label": "Sudimac et al., 2022, Molecular Psychiatry",
+   "doi": "10.1038/s41380-022-01720-6"
+  },
+  "bratman15": {
+   "label": "Bratman et al., 2015, PNAS",
+   "doi": "10.1073/pnas.1510459112"
+  },
+  "morrison19": {
+   "label": "Morrison & Nakamura, 2019, Annual Review of Physiology",
+   "doi": "10.1146/annurev-physiol-020518-114546"
+  },
+  "sun13": {
+   "label": "Sun et al., 2013, PLoS ONE",
+   "doi": "10.1371/journal.pone.0061157"
+  },
+  "han18": {
+   "label": "Han et al., 2018, Behavioural Brain Research",
+   "doi": "10.1016/j.bbr.2017.12.011"
+  },
+  "goodkind15": {
+   "label": "Goodkind et al., 2015, JAMA Psychiatry",
+   "doi": "10.1001/jamapsychiatry.2014.2206"
+  }
+ },
+ "groups": [
+  {
+   "id": "frontal",
+   "title": "Frontal lobe"
+  },
+  {
+   "id": "parietal",
+   "title": "Parietal lobe"
+  },
+  {
+   "id": "temporal",
+   "title": "Temporal lobe"
+  },
+  {
+   "id": "occipital",
+   "title": "Occipital lobe"
+  },
+  {
+   "id": "limbic",
+   "title": "Cingulate, insula and parahippocampal"
+  },
+  {
+   "id": "deep",
+   "title": "Deep structures"
+  },
+  {
+   "id": "thalamus",
+   "title": "Thalamus and nearby"
+  },
+  {
+   "id": "hypothalamus",
+   "title": "Hypothalamus"
+  },
+  {
+   "id": "brainstem",
+   "title": "Brainstem"
+  },
+  {
+   "id": "cerebellum",
+   "title": "Cerebellum"
+  },
+  {
+   "id": "tracts",
+   "title": "White matter"
+  },
+  {
+   "id": "ventricles",
+   "title": "Fluid spaces"
+  }
+ ]
+}

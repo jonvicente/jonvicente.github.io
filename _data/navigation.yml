@@ -16,6 +16,9 @@ main:
   - title: "#SciComm"
     url: /sci-comm/
 
+  - title: "Brain App"
+    url: /brain-app/
+
   - title: "ISPM"
     url: https://www.ispm.unibe.ch/about_us/staff/dos_santos_ferreira_jonathan_vicente/index_eng.html
     
