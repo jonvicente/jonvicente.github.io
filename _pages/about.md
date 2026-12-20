@@ -43,6 +43,7 @@ Since July 2024, I have been a PhD student in Ana M Vicedo-Cabrera's research gr
 <style>
 .brain-widget { display:block; width:100%; height:520px; margin:0 0 10px; border:1px solid #dfe2e4; }
 @media (max-width:600px) { .brain-widget { height:640px; } }
+@media (min-width:57.8125em) { article.page { padding-right:70px; } }
 </style>
 <iframe class="brain-widget" src="/brain-app/?embed=1" title="Climate, mental health and the brain: interactive 3D app" loading="lazy"></iframe>
 
