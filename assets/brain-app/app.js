@@ -3,7 +3,7 @@ import * as T from './three.bundle.js';
 
 const $ = id => document.getElementById(id);
 const base = new URL('.', import.meta.url);
-const START_TOPIC = 'heat';                          // topic shown when the app opens
+const START_TOPIC = null;                            // null = whole brain; or a topic id, such as 'heat'
 const ACCENT = 0xd9481f, GREY = 0xc9cccd;
 const CORTEX = new Set(['frontal', 'parietal', 'temporal', 'occipital', 'limbic']);
 const layerOf = r => CORTEX.has(r.g) || r.g === 'cerebellum' ? 'cortex'
@@ -312,7 +312,7 @@ async function build3D() {
 
 /* ---------- start ---------- */
 async function start() {
-  const res = await fetch(new URL('data.json?v=2', base));
+  const res = await fetch(new URL('data.json?v=3', base));
   if (!res.ok) throw new Error('data.json ' + res.status);
   data = await res.json();
   data.regions.forEach(r => byCode.set(r.ac, r));
