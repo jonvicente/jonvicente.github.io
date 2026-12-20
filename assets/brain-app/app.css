@@ -6,6 +6,7 @@
 .ba-stage canvas { display:block; width:100%; height:100%; cursor:grab; touch-action:none; }
 .ba-stage canvas:active { cursor:grabbing; }
 .ba-tip { position:absolute; left:0; top:0; padding:.3rem .6rem; background:#fff; border:1px solid var(--line); border-radius:4px; font-size:13px; pointer-events:none; white-space:nowrap; }
+.ba-key { position:absolute; top:12px; left:16px; right:16px; margin:0; font-size:13px; line-height:1.5; color:var(--ink); pointer-events:none; }
 .ba-status { position:absolute; inset:45% 1rem auto; margin:0; text-align:center; color:var(--soft); }
 .ba-tools { position:absolute; left:1rem; right:1rem; bottom:1rem; display:flex; flex-wrap:wrap; gap:.4rem; justify-content:center; pointer-events:none; }
 .ba button { font:inherit; color:inherit; cursor:pointer; }
@@ -20,7 +21,11 @@
 .ba-panel p { margin:0 0 12px; font-size:14px; }
 .ba-panel a { color:var(--link); }
 .ba-panel input { width:100%; margin:0 0 .8rem; padding:7px 10px; font:inherit; border:1px solid #b5bbbf; border-radius:4px; box-shadow:none; box-sizing:border-box; }
-#ba-topic-info { margin-top:.9rem; }
+#ba-topic-info:not(:empty) { margin-top:18px; padding-top:2px; border-top:1px solid var(--line); }
+#ba-topic-info h2 { margin-top:14px; }
+#ba-topic-info h3 { margin:16px 0 4px; font-size:14px; }
+#ba-topic-info .ba-group { margin-top:14px; }
+#ba-topic-info .ba-back { margin:8px 0 0; }
 .ba-group { margin:0; border-top:1px solid var(--line); }
 .ba-group summary, .ba-about summary { padding:7px 0; font-size:14px; cursor:pointer; }
 .ba-regions { list-style:none; margin:0 0 .6rem; padding:0; }

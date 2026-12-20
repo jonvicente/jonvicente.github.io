@@ -10,7 +10,7 @@ const layerOf = r => CORTEX.has(r.g) || r.g === 'cerebellum' ? 'cortex'
   : r.g === 'tracts' || r.g === 'ventricles' ? r.g : 'deep';
 
 const layers = { cortex: true, deep: true, tracts: false, ventricles: false };
-let leftOnly = false, selected = null, topic = null, data, draw = () => {}, focusView = () => {};
+let leftOnly = false, selected = null, topic = null, via = null, data, draw = () => {}, focusView = () => {};
 const byCode = new Map(), meshes = [];
 
 const el = (tag, props = {}, ...kids) => {
@@ -50,19 +50,88 @@ function topicCodes(id) {
   return new Set(data.notes.filter(n => n.topic === id).flatMap(n => n.regions));
 }
 
-function setTopic(id) {
-  topic = topic === id ? null : id;
-  for (const b of $('ba-topics').children) b.setAttribute('aria-pressed', b.dataset.topic === topic);
+const topicOf = id => data.topics.find(t => t.id === id);
+const pressed = (b, on) => b.setAttribute('aria-pressed', on);
+
+function chip(id, onclick) {
+  const b = el('button', { type: 'button', textContent: topicOf(id).title });
+  b.dataset.topic = id;
+  pressed(b, false);
+  b.onclick = onclick;
+  return b;
+}
+
+/* Regions to colour: those studied for the topic itself, or for a linked mental health condition. */
+const litCodes = () => topicCodes(via || topic);
+
+function setTopic(id, link) {
+  topic = topic === id && !link ? null : id;
+  const t = topic && topicOf(topic);
+  via = link || (t && !topicCodes(topic).size && t.via && t.via[0]) || null;
+  for (const b of document.querySelectorAll('.ba-topics [data-topic]')) pressed(b, b.dataset.topic === topic);
   const box = $('ba-topic-info');
   box.replaceChildren();
-  if (topic) {
-    const codes = topicCodes(topic);
-    const all = el('button', { type: 'button', className: 'ba-back', textContent: 'Show the whole brain' });
-    all.onclick = () => { setTopic(topic); $('ba-topics').querySelector('button').focus(); };
-    box.append(el('p', { textContent: data.topics.find(t => t.id === topic).text }), all,
-      el('ul', { className: 'ba-regions' }, ...data.regions.filter(r => codes.has(r.ac)).map(regionButton)));
-  }
+  if (t) showTopic(t, box);
   paint();
+}
+
+/* One sentence saying what the red regions mean. Also shown on top of the brain. */
+function redText() {
+  if (!topic || !litCodes().size) return '';
+  const t = topicOf(via || topic);
+  if (t.brain) return t.brain;
+  if (t.id === 'stress') return 'In red: regions that are sensitive to stress, whatever the cause.';
+  if (t.id === 'nature') return 'In red: regions studied in relation to cities and nature.';
+  if (t.id === 'across') return 'In red: regions linked to several mental health conditions.';
+  const name = /^[A-Z]{2}/.test(t.title) ? t.title : t.title.toLowerCase();
+  return `In red: regions linked to ${name}${via ? ' in other studies, whatever the cause' : ''}.`;
+}
+
+function showTopic(t, box) {
+  const direct = topicCodes(t.id).size > 0, codes = litCodes();
+  box.append(el('h2', { textContent: t.title }), el('p', { textContent: t.text }));
+  for (const f of t.findings || []) {
+    box.append(el('div', { className: 'ba-note' }, el('p', { textContent: f.text }), refLinks(f.refs)));
+  }
+  if (t.group === 'climate') {
+    box.append(el('h3', { textContent: 'On the brain' }));
+    if (via) {
+      box.append(el('p', { textContent: (direct ? '' : 'These studies did not look at the brain itself. ') + redText() }));
+    } else {
+      box.append(el('p', { textContent: direct ? t.brain : 'These studies did not look at the brain, so no regions are marked.' }));
+    }
+    if (t.via.length > (direct ? 0 : 1)) {
+      const row = el('div', { className: 'ba-topics', role: 'group' });
+      row.setAttribute('aria-label', 'Regions to show');
+      if (direct) {
+        const b = el('button', { type: 'button', textContent: 'Studied directly' });
+        pressed(b, !via);
+        b.onclick = () => { setTopic(null); setTopic(t.id); };
+        row.append(b);
+      }
+      for (const v of t.via) {
+        const b = chip(v, () => setTopic(t.id, v));
+        b.removeAttribute('data-topic');
+        pressed(b, via === v);
+        row.append(b);
+      }
+      box.append(row);
+    }
+  } else {
+    const linked = data.topics.filter(c => (c.via || []).includes(t.id));
+    if (linked.length) {
+      box.append(el('h3', { textContent: 'Weather and climate linked to it' }),
+        el('div', { className: 'ba-topics' }, ...linked.map(c => chip(c.id, () => setTopic(c.id, t.id)))));
+    }
+  }
+  const all = el('button', { type: 'button', className: 'ba-back', textContent: 'Show the whole brain' });
+  all.onclick = () => { setTopic(null); document.querySelector('.ba-topics button').focus(); };
+  if (codes.size) {
+    const rs = data.regions.filter(r => codes.has(r.ac));
+    box.append(el('details', { className: 'ba-group', open: rs.length <= 8 },
+      el('summary', { textContent: `Regions in red (${rs.length})` }),
+      el('ul', { className: 'ba-regions' }, ...rs.map(regionButton))), all);
+  }
 }
 
 function refLinks(keys) {
@@ -88,10 +157,10 @@ function select(code, scroll) {
       el('p', { className: 'ba-official', textContent: `Atlas name: ${r.name} (${r.ac})` }),
       el('p', { textContent: r.text }), el('h2', { textContent: 'What research has found' }));
     const notes = data.notes.filter(n => n.regions.includes(code))
-      .sort((a, b) => (b.topic === topic) - (a.topic === topic));
+      .sort((a, b) => [topic, via].includes(b.topic) - [topic, via].includes(a.topic));
     for (const n of notes) {
       box.append(el('div', { className: 'ba-note' },
-        el('h3', { textContent: data.topics.find(t => t.id === n.topic).title }),
+        el('h3', { textContent: topicOf(n.topic).title }),
         el('p', { textContent: n.text }), refLinks(n.refs)));
     }
     box.append(el('p', { className: 'ba-small', textContent: notes.length
@@ -109,7 +178,8 @@ function select(code, scroll) {
 /* ---------- 3D colours and visibility ---------- */
 function paint() {
   if (!data) return;
-  const marked = selected ? new Set([selected]) : topic ? topicCodes(topic) : null;
+  $('ba-key').textContent = selected ? '' : redText();
+  const marked = selected ? new Set([selected]) : topic && litCodes().size ? litCodes() : null;
   const inside = marked && [...marked].some(c => layerOf(byCode.get(c)) !== 'cortex');
   for (const m of meshes) {
     const r = m.userData.r, on = marked && marked.has(r.ac), mat = m.material, layer = layerOf(r);
@@ -242,16 +312,12 @@ async function build3D() {
 
 /* ---------- start ---------- */
 async function start() {
-  const res = await fetch(new URL('data.json', base));
+  const res = await fetch(new URL('data.json?v=2', base));
   if (!res.ok) throw new Error('data.json ' + res.status);
   data = await res.json();
   data.regions.forEach(r => byCode.set(r.ac, r));
   for (const t of data.topics) {
-    const b = el('button', { type: 'button', textContent: t.title });
-    b.dataset.topic = t.id;
-    b.setAttribute('aria-pressed', 'false');
-    b.onclick = () => setTopic(t.id);
-    $('ba-topics').append(b);
+    $(t.group === 'climate' ? 'ba-climate' : 'ba-mind').append(chip(t.id, () => setTopic(t.id)));
   }
   $('ba-search').oninput = renderList;
   renderList();

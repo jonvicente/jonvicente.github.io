@@ -1,16 +1,17 @@
 ---
 title: "Brain App"
-excerpt: "Explore the human brain in 3D: what each region does, and what research says about mental health, stress and heat."
+excerpt: "Explore the human brain in 3D, and what research says about weather, climate change and mental health."
 permalink: /brain-app/
 layout: default
 author_profile: false
 ---
-<link rel="stylesheet" href="/assets/brain-app/app.css">
+<link rel="stylesheet" href="/assets/brain-app/app.css?v=2">
 
 <main class="ba" id="brain-app">
   <div class="ba-stage" id="ba-stage">
     <canvas id="ba-canvas" aria-label="3D model of the human brain. Every region is also in the list."></canvas>
     <div class="ba-tip" id="ba-tip" hidden></div>
+    <p class="ba-key" id="ba-key"></p>
     <p class="ba-status" id="ba-status" role="status">Loading the brain…</p>
     <div class="ba-tools" role="group" aria-label="What to show">
       <button type="button" data-layer="cortex" aria-pressed="true">Surface</button>
@@ -24,10 +25,12 @@ author_profile: false
 
   <div class="ba-panel" id="ba-panel">
     <section id="ba-home">
-      <h1>Explore the human brain</h1>
-      <p>Drag to turn the brain and select a region to see what it does. Or pick a topic to see which regions researchers have linked to it.</p>
-      <h2 id="ba-topics-title">Topics</h2>
-      <div class="ba-topics" id="ba-topics" role="group" aria-labelledby="ba-topics-title"></div>
+      <h1>Climate, mental health and the brain</h1>
+      <p>See how weather and climate can affect mental health, and which brain regions are involved. Drag to turn the brain, and select a region to learn what it does.</p>
+      <h2 id="ba-climate-title">Weather and climate</h2>
+      <div class="ba-topics" id="ba-climate" role="group" aria-labelledby="ba-climate-title"></div>
+      <h2 id="ba-mind-title">Mental health</h2>
+      <div class="ba-topics" id="ba-mind" role="group" aria-labelledby="ba-mind-title"></div>
       <div id="ba-topic-info" aria-live="polite"></div>
       <h2><label for="ba-search">Find a region</label></h2>
       <input type="search" id="ba-search" placeholder="Try hippocampus or Broca" autocomplete="off">
@@ -35,6 +38,7 @@ author_profile: false
       <details class="ba-about">
         <summary>About this app</summary>
         <p>This app is for learning. It cannot diagnose anyone. Most differences in mental health studies are small averages across large groups, and many people with a condition do not show them.</p>
+        <p>Studies of weather and mental health mostly show links between the two. They do not always prove that one causes the other, and most people who live through extreme weather do not develop a mental illness. If you are struggling, talk to someone you trust or to a health professional.</p>
         <p>Region shapes and names: Ding, S.-L., Royall, J. J., Sunkin, S. M., Facer, B. A. C., Lesnar, P., Bernard, A., Ng, L., &amp; Lein, E. S. (2020). <a href="https://community.brain-map.org/t/allen-human-reference-atlas-3d-2020-new/405">Allen Human Reference Atlas – 3D, 2020</a>, version 1.0.0. RRID:SCR_017764. © 2019 Allen Institute for Brain Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: shapes were smoothed, simplified and recoloured, and the left half was mirrored to make the right half.</p>
         <p>The region names come from <a href="https://doi.org/10.1002/cne.24080">Ding et al., 2016</a>. The short titles and descriptions were written for this app from general neuroanatomy. Sources are listed with each research note.</p>
       </details>
@@ -43,4 +47,4 @@ author_profile: false
   </div>
 </main>
 
-<script type="module" src="/assets/brain-app/app.js"></script>
+<script type="module" src="/assets/brain-app/app.js?v=2"></script>

@@ -2102,58 +2102,273 @@
    "refs": [
     "goodkind15"
    ]
+  },
+  {
+   "topic": "air",
+   "regions": [
+    "SFG",
+    "MFG",
+    "PrCun",
+    "STG",
+    "MTG",
+    "ITG"
+   ],
+   "text": "In a review, most studies found that people exposed to more air pollution had a thinner cortex, mainly in prefrontal, temporal and precuneus areas.",
+   "refs": [
+    "yuan24"
+   ]
   }
  ],
  "topics": [
   {
    "id": "heat",
    "title": "Heat",
-   "text": "How the brain controls body temperature, and what happens when people get very hot. These are small lab studies, not studies of mental illness."
+   "text": "Hot weather is linked to more people needing care for their mental health.",
+   "via": [
+    "schizophrenia",
+    "anxiety"
+   ],
+   "findings": [
+    {
+     "text": "In a review of studies, hospital visits and admissions for mental illness were about 10% higher during heatwaves than at other times.",
+     "refs": [
+      "thompson23"
+     ]
+    },
+    {
+     "text": "In Bern, Switzerland, hospital admissions for mental illness rose by 4% for every 10 °C rise in daily temperature. The rise was larger for schizophrenia, at 10%.",
+     "refs": [
+      "bundo21"
+     ]
+    },
+    {
+     "text": "In Bangladesh, warmer weather in the previous two months was linked to more anxiety.",
+     "refs": [
+      "wahid23"
+     ]
+    }
+   ],
+   "brain": "In red: regions involved in controlling body temperature, or that changed in small lab studies of healthy people exposed to heat.",
+   "group": "climate"
   },
   {
-   "id": "nature",
-   "title": "Cities and nature",
-   "text": "Small studies on how the places where we live and walk may affect the brain."
+   "id": "floods",
+   "title": "Floods",
+   "text": "The effects of a flood on mental health can last for years.",
+   "via": [
+    "ptsd",
+    "depression",
+    "anxiety"
+   ],
+   "findings": [
+    {
+     "text": "In a review of studies, the odds of PTSD were about three times as high in people who had been through a flood. The odds of depression and anxiety were more than twice as high.",
+     "refs": [
+      "yakubu26"
+     ]
+    },
+    {
+     "text": "In Bangladesh, people who had been through a flood in the past year had higher odds of depression and anxiety.",
+     "refs": [
+      "wahid23"
+     ]
+    }
+   ],
+   "group": "climate"
   },
   {
-   "id": "stress",
-   "title": "Stress",
-   "text": "How stress affects the part of the brain we use to plan and focus."
+   "id": "storms",
+   "title": "Storms",
+   "text": "Hurricanes and typhoons can be traumatic, and stronger storms tend to leave more people with PTSD.",
+   "via": [
+    "ptsd",
+    "depression"
+   ],
+   "findings": [
+    {
+     "text": "Across 39 studies, about 18% of people who survived a hurricane or typhoon had PTSD.",
+     "refs": [
+      "wang19"
+     ]
+    },
+    {
+     "text": "In the United States, hurricanes and floods were linked to more depression and post-traumatic stress. No clear link was found for anxiety.",
+     "refs": [
+      "miller25"
+     ]
+    }
+   ],
+   "group": "climate"
+  },
+  {
+   "id": "wildfires",
+   "title": "Wildfires",
+   "text": "Losing a home, or fearing for your life, can affect mental health long after the fire is out.",
+   "via": [
+    "ptsd",
+    "depression",
+    "anxiety"
+   ],
+   "findings": [
+    {
+     "text": "A review of 63 studies found higher rates of PTSD, depression and anxiety after wildfires, in adults and in children. Some effects lasted for years.",
+     "refs": [
+      "to21"
+     ]
+    },
+    {
+     "text": "Six months after a deadly fire in California, people directly exposed to it were at higher risk, mainly of PTSD and depression.",
+     "refs": [
+      "silveira21"
+     ]
+    }
+   ],
+   "group": "climate"
+  },
+  {
+   "id": "drought",
+   "title": "Drought",
+   "text": "Drought builds slowly. It often affects people through lost income and having to move.",
+   "via": [
+    "stress"
+   ],
+   "findings": [
+    {
+     "text": "Vulnerable people living through drought described worry, hopelessness and isolation.",
+     "refs": [
+      "varshney23"
+     ]
+    },
+    {
+     "text": "A review found the strongest support for effects through money problems and migration.",
+     "refs": [
+      "vins15"
+     ]
+    },
+    {
+     "text": "In rural Australia, longer drought was linked to more distress in women aged 40 to 54, but not in older women or in men.",
+     "refs": [
+      "hanigan18"
+     ]
+    }
+   ],
+   "group": "climate"
+  },
+  {
+   "id": "air",
+   "title": "Air pollution",
+   "text": "Burning fossil fuels and wildfires both pollute the air. Pollution may also affect mental health.",
+   "via": [
+    "depression"
+   ],
+   "findings": [
+    {
+     "text": "In a review, the odds of depression were about 10% higher for each extra 10 µg/m³ of fine particles (PM2.5) over the long term.",
+     "refs": [
+      "braithwaite19"
+     ]
+    },
+    {
+     "text": "In children, brain imaging studies of air pollution do not agree with each other, so it is too early for firm conclusions.",
+     "refs": [
+      "morrel25"
+     ]
+    }
+   ],
+   "brain": "In red: regions where several brain imaging studies found a thinner cortex in people exposed to more air pollution.",
+   "group": "climate"
+  },
+  {
+   "id": "winter",
+   "title": "Dark winters",
+   "text": "Some people become depressed every winter, when days are short. This is called seasonal affective disorder. It depends on daylight and season, not on climate change.",
+   "via": [
+    "depression"
+   ],
+   "findings": [
+    {
+     "text": "It is more common further from the equator. Across 24 studies using a questionnaire, about 5% of people were affected.",
+     "refs": [
+      "kim25"
+     ]
+    }
+   ],
+   "group": "climate"
+  },
+  {
+   "id": "worry",
+   "title": "Climate worry",
+   "text": "Worrying about climate change is common and understandable. It is not a mental illness.",
+   "via": [],
+   "findings": [
+    {
+     "text": "In a survey of young people in many countries, 59% were very or extremely worried about climate change. More than 45% said it affected their daily life.",
+     "refs": [
+      "hickman21"
+     ]
+    },
+    {
+     "text": "In the United Kingdom, climate worry was linked to poorer mental health in young adults, but much less so once loneliness, money worries and other stresses were counted.",
+     "refs": [
+      "ogunbode25"
+     ]
+    }
+   ],
+   "group": "climate"
   },
   {
    "id": "depression",
    "title": "Depression",
-   "text": "Regions that differ, on average, between people with and without depression."
+   "text": "Regions that differ, on average, between people with and without depression.",
+   "group": "mind"
   },
   {
    "id": "anxiety",
    "title": "Anxiety",
-   "text": "Regions that respond more strongly to negative emotion in anxiety disorders."
+   "text": "Regions that respond more strongly to negative emotion in anxiety disorders.",
+   "group": "mind"
   },
   {
    "id": "ptsd",
    "title": "PTSD",
-   "text": "Regions that differ, on average, in post-traumatic stress disorder."
+   "text": "Regions that differ, on average, in post-traumatic stress disorder.",
+   "group": "mind"
   },
   {
    "id": "schizophrenia",
    "title": "Schizophrenia",
-   "text": "Regions that differ, on average, in size."
+   "text": "Regions that differ, on average, in size.",
+   "group": "mind"
   },
   {
    "id": "ocd",
    "title": "OCD",
-   "text": "Regions that differ, on average, in obsessive-compulsive disorder."
+   "text": "Regions that differ, on average, in obsessive-compulsive disorder.",
+   "group": "mind"
   },
   {
    "id": "adhd",
    "title": "ADHD",
-   "text": "Regions that differ, on average, in size, mostly in children."
+   "text": "Regions that differ, on average, in size, mostly in children.",
+   "group": "mind"
   },
   {
    "id": "across",
    "title": "Across conditions",
-   "text": "Regions with less grey matter across several mental health conditions."
+   "text": "Regions with less grey matter across several mental health conditions.",
+   "group": "mind"
+  },
+  {
+   "id": "stress",
+   "title": "Stress",
+   "text": "How stress affects the part of the brain we use to plan and focus.",
+   "group": "mind"
+  },
+  {
+   "id": "nature",
+   "title": "Cities and nature",
+   "text": "Small studies on how the places where we live and walk may affect the brain.",
+   "group": "mind"
   }
  ],
  "refs": {
@@ -2236,6 +2451,74 @@
   "goodkind15": {
    "label": "Goodkind et al., 2015, JAMA Psychiatry",
    "doi": "10.1001/jamapsychiatry.2014.2206"
+  },
+  "thompson23": {
+   "label": "Thompson et al., 2023, Lancet Planetary Health",
+   "doi": "10.1016/S2542-5196(23)00104-3"
+  },
+  "bundo21": {
+   "label": "Bundo et al., 2021, PLoS ONE",
+   "doi": "10.1371/journal.pone.0258302"
+  },
+  "wahid23": {
+   "label": "Wahid et al., 2023, Lancet Planetary Health",
+   "doi": "10.1016/S2542-5196(22)00315-1"
+  },
+  "yakubu26": {
+   "label": "Yakubu et al., 2026, Environmental Research",
+   "doi": "10.1016/j.envres.2026.124063"
+  },
+  "wang19": {
+   "label": "Wang et al., 2019, Disaster Medicine and Public Health Preparedness",
+   "doi": "10.1017/dmp.2019.26"
+  },
+  "miller25": {
+   "label": "Miller et al., 2025, Disaster Medicine and Public Health Preparedness",
+   "doi": "10.1017/dmp.2024.327"
+  },
+  "to21": {
+   "label": "To et al., 2021, Behavioral Sciences",
+   "doi": "10.3390/bs11090126"
+  },
+  "silveira21": {
+   "label": "Silveira et al., 2021, Int. J. Environmental Research and Public Health",
+   "doi": "10.3390/ijerph18041487"
+  },
+  "varshney23": {
+   "label": "Varshney et al., 2023, Global Mental Health",
+   "doi": "10.1017/gmh.2023.13"
+  },
+  "vins15": {
+   "label": "Vins et al., 2015, Int. J. Environmental Research and Public Health",
+   "doi": "10.3390/ijerph121013251"
+  },
+  "hanigan18": {
+   "label": "Hanigan et al., 2018, EcoHealth",
+   "doi": "10.1007/s10393-018-1339-0"
+  },
+  "braithwaite19": {
+   "label": "Braithwaite et al., 2019, Environmental Health Perspectives",
+   "doi": "10.1289/EHP4595"
+  },
+  "yuan24": {
+   "label": "Yuan et al., 2024, Neuroscience",
+   "doi": "10.1016/j.neuroscience.2024.08.040"
+  },
+  "morrel25": {
+   "label": "Morrel et al., 2025, Environmental Research",
+   "doi": "10.1016/j.envres.2025.121368"
+  },
+  "kim25": {
+   "label": "Kim et al., 2025, Journal of Affective Disorders",
+   "doi": "10.1016/j.jad.2025.119807"
+  },
+  "hickman21": {
+   "label": "Hickman et al., 2021, Lancet Planetary Health",
+   "doi": "10.1016/S2542-5196(21)00278-3"
+  },
+  "ogunbode25": {
+   "label": "Ogunbode et al., 2025, Annals of the New York Academy of Sciences",
+   "doi": "10.1111/nyas.70057"
   }
  },
  "groups": [
