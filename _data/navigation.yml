@@ -4,12 +4,6 @@ main:
   - title: "About me"
     url: /about-me/
     
-  - title: "#CC&H"
-    url: /cc_health/
-    
-  - title: "Climate Clock"
-    url: /climate-clock/    
-    
   - title: "Brain App"
     url: /brain-app/
 
