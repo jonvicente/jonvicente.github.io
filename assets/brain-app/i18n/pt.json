@@ -1,0 +1,777 @@
+{
+"ui": {
+"language": "Idioma",
+"canvas": "Modelo 3D do cérebro humano. Todas as regiões também estão na lista.",
+"loading": "Carregando o cérebro…",
+"tools": "O que mostrar",
+"cortex": "Superfície",
+"deep": "Estruturas profundas",
+"tracts": "Substância branca",
+"ventricles": "Espaços de líquido",
+"half": "Só a metade esquerda",
+"reset": "Redefinir vista",
+"title": "Clima, saúde mental e o cérebro",
+"intro": "Veja como o tempo e o clima podem afetar a saúde mental e quais regiões do cérebro estão envolvidas. Arraste para girar o cérebro e selecione uma região para saber o que ela faz.",
+"climate": "Tempo e clima",
+"mind": "Saúde mental",
+"find": "Encontrar uma região",
+"search": "Experimente hipocampo ou Broca",
+"about": "Sobre este app",
+"authors": "Autores",
+"author": "autor",
+"coauthor": "coautora",
+"cite": "Como citar",
+"ai": "Uso de IA",
+"aiText": "Os textos e o código deste app foram redigidos com a ajuda de inteligência artificial (Claude, da Anthropic). Os autores são responsáveis pelo conteúdo. As traduções também foram feitas com IA.",
+"note": "Atenção",
+"note1": "Este app serve para aprender. Ele não pode diagnosticar ninguém. A maioria das diferenças nos estudos de saúde mental são pequenas médias em grandes grupos, e muitas pessoas com um transtorno não as apresentam.",
+"note2": "Os estudos sobre tempo e saúde mental mostram, na maioria, associações entre os dois. Nem sempre provam que um causa o outro, e a maioria das pessoas que passam por eventos climáticos extremos não desenvolve uma doença mental. Se você está passando por dificuldades, converse com alguém de confiança ou com um profissional de saúde.",
+"sources": "Fontes",
+"sources1": "Formas e nomes das regiões: Ding, S.-L., Royall, J. J., Sunkin, S. M., Facer, B. A. C., Lesnar, P., Bernard, A., Ng, L., &amp; Lein, E. S. (2020). <a href=\"https://community.brain-map.org/t/allen-human-reference-atlas-3d-2020-new/405\">Allen Human Reference Atlas – 3D, 2020</a>, versão 1.0.0. RRID:SCR_017764. © 2019 Allen Institute for Brain Science, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Alterações: as formas foram suavizadas, simplificadas e recoloridas, e a metade esquerda foi espelhada para formar a metade direita.",
+"sources2": "Os nomes das regiões vêm de <a href=\"https://doi.org/10.1002/cne.24080\">Ding et al., 2016</a> e são mostrados em inglês. Os títulos curtos e as descrições foram escritos para este app com base em neuroanatomia geral. As fontes estão listadas em cada nota de pesquisa.",
+"noMatch": "Nenhuma região corresponde. Tente uma palavra mais curta.",
+"onBrain": "No cérebro",
+"notStudied": "Estes estudos não examinaram o cérebro em si.",
+"noRegions": "Estes estudos não examinaram o cérebro, por isso nenhuma região está marcada.",
+"regionsToShow": "Regiões a mostrar",
+"direct": "Estudadas diretamente",
+"linkedClimate": "Tempo e clima associados",
+"whole": "Mostrar o cérebro inteiro",
+"inRed": "Regiões em vermelho ({n})",
+"back": "Voltar a todas as regiões",
+"atlas": "Nome no atlas: {name} ({code})",
+"research": "O que a pesquisa encontrou",
+"averages": "Estas são médias entre grupos. Não dizem nada sobre uma pessoa específica.",
+"noNotes": "Este app ainda não tem notas de pesquisa para esta região.",
+"no3d": "Não foi possível carregar o cérebro 3D neste navegador. Você ainda pode usar a lista de regiões.",
+"noApp": "Não foi possível carregar o app. Recarregue a página.",
+"redStress": "Em vermelho: regiões sensíveis ao estresse, seja qual for a causa.",
+"redNature": "Em vermelho: regiões estudadas em relação às cidades e à natureza.",
+"redAcross": "Em vermelho: regiões associadas a vários transtornos mentais.",
+"redLinked": "Em vermelho: regiões associadas {name}.",
+"redVia": "Em vermelho: regiões associadas {name} em outros estudos, seja qual for a causa."
+},
+"groups": {
+"frontal": "Lobo frontal",
+"parietal": "Lobo parietal",
+"temporal": "Lobo temporal",
+"occipital": "Lobo occipital",
+"limbic": "Cíngulo, ínsula e para-hipocampo",
+"deep": "Estruturas profundas",
+"thalamus": "Tálamo e arredores",
+"hypothalamus": "Hipotálamo",
+"brainstem": "Tronco encefálico",
+"cerebellum": "Cerebelo",
+"tracts": "Substância branca",
+"ventricles": "Espaços de líquido"
+},
+"regions": {
+"PrCG": [
+"Córtex motor primário",
+"Envia comandos de movimento para o corpo. Partes diferentes controlam áreas diferentes do corpo, com uma grande parte dedicada às mãos e ao rosto."
+],
+"SFG": [
+"Giro frontal superior",
+"Participa da memória de trabalho, do planejamento e da autoconsciência. Sua parte de trás ajuda a preparar movimentos."
+],
+"MFG": [
+"Giro frontal médio",
+"Inclui grande parte do córtex pré-frontal dorsolateral, que apoia a memória de trabalho, a atenção e o pensamento flexível."
+],
+"IFGtr": [
+"Área de Broca, parte da frente",
+"No lado esquerdo, ajuda na linguagem, especialmente na escolha das palavras e do significado. À direita, contribui para o autocontrole."
+],
+"IFGop": [
+"Área de Broca, parte de trás",
+"No lado esquerdo, ajuda a planejar a fala. À direita, contribui para interromper uma ação já em andamento."
+],
+"FrO": [
+"Opérculo frontal",
+"Dobra-se sobre a ínsula. Participa do controle da boca e da língua, e do paladar."
+],
+"ReG": [
+"Giro reto",
+"Uma faixa na face inferior do lobo frontal, junto à linha média. Faz parte da rede da emoção e da recompensa, mas seu papel exato não é bem conhecido."
+],
+"RoG": [
+"Giro rostral",
+"Parte do córtex pré-frontal medial, que nos ajuda a pensar sobre nós mesmos e sobre outras pessoas."
+],
+"FMG": [
+"Giro frontomarginal",
+"Fica bem na frente do cérebro, ao lado do polo frontal. Apoia o planejamento complexo e a tomada de decisões."
+],
+"FP": [
+"Polo frontal",
+"A ponta da frente do cérebro. Ajuda a manter vários objetivos em mente e a pensar no futuro."
+],
+"MOrG": [
+"Giro orbital medial",
+"Parte do córtex orbitofrontal, logo acima dos olhos. Ajuda a avaliar o quanto algo é recompensador."
+],
+"AOrG": [
+"Giro orbital anterior",
+"Parte do córtex orbitofrontal. Ajuda a comparar opções e seus prováveis resultados."
+],
+"POrG": [
+"Giro orbital posterior",
+"Parte do córtex orbitofrontal. Recebe sinais de olfato, paladar e do corpo que alimentam a emoção."
+],
+"LOrG": [
+"Giro orbital lateral",
+"Parte do córtex orbitofrontal. Ajuda a ajustar escolhas quando um resultado é pior do que o esperado."
+],
+"PCLr": [
+"Lóbulo paracentral, parte da frente",
+"Controla o movimento da perna e do pé."
+],
+"PaCG": [
+"Giro paracingulado",
+"Corre ao lado do cíngulo anterior. Participa da compreensão do que os outros podem estar pensando e da verificação do nosso próprio desempenho."
+],
+"LOG": [
+"Giro olfatório lateral",
+"Uma pequena área ao longo da via do olfato até o córtex."
+],
+"PoCG": [
+"Córtex somatossensorial primário",
+"Recebe sinais de tato, pressão, temperatura e posição do corpo."
+],
+"PCLc": [
+"Lóbulo paracentral, parte de trás",
+"Recebe sinais de tato e posição da perna e do pé."
+],
+"SPL": [
+"Lóbulo parietal superior",
+"Combina a visão e a posição do corpo para guiar o alcance, o movimento e a atenção no espaço."
+],
+"SMG": [
+"Giro supramarginal",
+"Ajuda a ligar sons à linguagem e apoia movimentos planejados das mãos. Também participa da empatia."
+],
+"AnG": [
+"Giro angular",
+"Reúne linguagem, números, memória e significado."
+],
+"PrCun": [
+"Pré-cúneo",
+"Participa das memórias pessoais, da imaginação mental e da autorreflexão. Faz parte da rede de modo padrão, que fica mais ativa quando a mente divaga."
+],
+"PaO": [
+"Opérculo parietal",
+"Contém a segunda área do tato, que ajuda a processar o tato e a dor."
+],
+"STG": [
+"Giro temporal superior",
+"Processa sons e fala. À esquerda, sua parte de trás pertence à área da linguagem conhecida como área de Wernicke."
+],
+"MTG": [
+"Giro temporal médio",
+"Ajuda a armazenar e recuperar o significado das palavras e a reconhecer coisas em movimento."
+],
+"ITG": [
+"Giro temporal inferior",
+"Ajuda a reconhecer objetos pela visão."
+],
+"FuGt": [
+"Giro fusiforme, parte temporal",
+"Ajuda a reconhecer rostos, objetos e palavras escritas."
+],
+"PRG": [
+"Giro perirrinal",
+"Ajuda a reconhecer se um objeto é familiar. Passa informações ao sistema de memória."
+],
+"TTG": [
+"Córtex auditivo primário",
+"A primeira parada do som no córtex. Também chamado de giro de Heschl."
+],
+"PLT": [
+"Plano temporal",
+"Processa sons complexos, incluindo a fala. Costuma ser maior no lado esquerdo."
+],
+"PLP": [
+"Plano polar",
+"Processa sons, incluindo características da música e da fala."
+],
+"TP": [
+"Polo temporal",
+"Liga o que sabemos sobre pessoas e coisas à emoção."
+],
+"OP": [
+"Polo occipital",
+"Contém a parte do córtex visual primário que cuida do centro da visão."
+],
+"Cun": [
+"Cúneo",
+"Processa a metade de baixo do que vemos."
+],
+"LiG": [
+"Giro lingual",
+"Processa a metade de cima do que vemos e contribui para a visão das cores."
+],
+"FuGo": [
+"Giro fusiforme, parte occipital",
+"Processa forma e cor no caminho para reconhecer objetos."
+],
+"IOG": [
+"Giro occipital inferior",
+"Uma área visual inicial que participa do reconhecimento de formas e rostos."
+],
+"SOG": [
+"Giro occipital superior",
+"Uma área visual inicial que ajuda a processar localização e movimento."
+],
+"CgGr": [
+"Córtex cingulado anterior",
+"Ajuda a detectar conflitos e erros e liga emoção, dor e motivação à ação."
+],
+"CgGc": [
+"Córtex cingulado posterior",
+"Um centro da rede de modo padrão, ativa durante a memória e o pensamento voltado para dentro."
+],
+"SCG": [
+"Cíngulo subcaloso (subgenual)",
+"Participa da tristeza e de como a emoção afeta o corpo."
+],
+"IsCPH": [
+"Istmo cíngulo-para-hipocampal",
+"Liga o córtex cingulado às áreas de memória do lobo temporal."
+],
+"SIG": [
+"Ínsula anterior",
+"Ajuda a perceber como o corpo se sente e sinaliza o que é importante. Inclui sinais do corpo que moldam a emoção."
+],
+"LIG": [
+"Ínsula posterior",
+"Recebe sinais sobre dor, temperatura e o estado do corpo."
+],
+"LI": [
+"Límen da ínsula",
+"A borda onde a ínsula encontra o córtex ligado ao olfato."
+],
+"FI": [
+"Ínsula agranular frontal",
+"Uma parte da ínsula junto ao lobo frontal. Participa da emoção e do sentimento social."
+],
+"TI": [
+"Ínsula agranular temporal",
+"Uma parte da ínsula junto ao lobo temporal. Liga olfato, emoção e sinais do corpo."
+],
+"APH": [
+"Área entorrinal",
+"A frente do giro para-hipocampal. É a principal porta de entrada entre o córtex e o hipocampo, e é importante para a memória e a orientação."
+],
+"PPH": [
+"Giro para-hipocampal posterior",
+"Ajuda a reconhecer lugares e cenas."
+],
+"AG": [
+"Giro ambiens",
+"Uma pequena área perto da amígdala e do córtex entorrinal, ligada ao olfato e à memória."
+],
+"HiH": [
+"Hipocampo, cabeça",
+"A frente do hipocampo, que forma novas memórias. Esta parte está muito ligada à emoção."
+],
+"HiB": [
+"Hipocampo, corpo",
+"O meio do hipocampo, que forma novas memórias de eventos e lugares."
+],
+"HiT": [
+"Hipocampo, cauda",
+"A parte de trás do hipocampo. Ligada à memória detalhada e a encontrar o caminho."
+],
+"AMY": [
+"Amígdala, demais áreas",
+"Partes da amígdala que o atlas não rotula separadamente. A amígdala ajuda a detectar o que importa emocionalmente, incluindo ameaças."
+],
+"AAA": [
+"Amígdala, área anterior",
+"A borda da frente da amígdala, onde ela encontra o córtex ligado ao olfato."
+],
+"CEN": [
+"Amígdala, grupo central",
+"A principal saída da amígdala. Desencadeia respostas do corpo à ameaça, como o coração acelerado."
+],
+"La": [
+"Amígdala, núcleo lateral",
+"A principal porta de entrada da amígdala. Ajuda a aprender o que sinaliza perigo."
+],
+"BL": [
+"Amígdala, núcleo basolateral",
+"Liga sentimentos à experiência e troca sinais com o córtex frontal."
+],
+"BM": [
+"Amígdala, núcleo basomedial",
+"Liga outros núcleos da amígdala ao hipotálamo e ao hipocampo."
+],
+"CoA": [
+"Amígdala, núcleo cortical anterior",
+"Uma parte da amígdala que recebe sinais do olfato."
+],
+"CoP": [
+"Amígdala, núcleo cortical posterior",
+"Uma parte da amígdala ligada ao olfato e a sinais sociais."
+],
+"Me": [
+"Amígdala, núcleo medial",
+"Ligada ao olfato, aos hormônios e ao comportamento social."
+],
+"AHA": [
+"Área amígdalo-hipocampal",
+"Onde a amígdala encontra o hipocampo."
+],
+"BNST": [
+"Núcleo do leito da estria terminal",
+"Trabalha com a amígdala. Participa da ansiedade mais duradoura e da resposta ao estresse."
+],
+"CaH": [
+"Caudado, cabeça",
+"Parte do estriado. Trabalha com o lobo frontal em objetivos, aprendizagem e hábitos."
+],
+"CaB": [
+"Caudado, corpo",
+"Parte do estriado. Apoia a aprendizagem, o planejamento e os movimentos dos olhos."
+],
+"CaT": [
+"Caudado, cauda",
+"Parte do estriado. Ligado à aprendizagem visual e aos hábitos."
+],
+"Pu": [
+"Putâmen",
+"Parte do estriado. Ajuda a controlar o movimento e a formar hábitos."
+],
+"PuPV": [
+"Putâmen, parte posteroventral",
+"A parte de trás e de baixo do putâmen."
+],
+"NAC": [
+"Núcleo accumbens",
+"Uma parte-chave do sistema de recompensa. Participa da motivação, do prazer e da aprendizagem pela recompensa."
+],
+"GPe": [
+"Globo pálido, parte externa",
+"Ajuda a regular o movimento dentro dos núcleos da base."
+],
+"GPi": [
+"Globo pálido, parte interna",
+"Uma das principais saídas dos núcleos da base. Funciona como um freio do movimento."
+],
+"Cla": [
+"Claustro",
+"Uma lâmina fina conectada à maior parte do córtex. Seu papel ainda é debatido."
+],
+"BF": [
+"Prosencéfalo basal",
+"Libera acetilcolina, que apoia a atenção, a vigília e a memória."
+],
+"SEP": [
+"Núcleos septais",
+"Ligam o hipocampo ao hipotálamo. Participam dos ritmos da memória e da motivação."
+],
+"OB": [
+"Bulbo olfatório",
+"A primeira parada dos sinais de olfato que vêm do nariz."
+],
+"AON": [
+"Núcleo olfatório anterior",
+"Uma estação inicial na via do olfato."
+],
+"Pir": [
+"Córtex piriforme",
+"A principal área cortical do olfato."
+],
+"HTHpo": [
+"Hipotálamo, região pré-óptica",
+"Funciona como o termostato do corpo: sente a temperatura e desencadeia suor ou tremor. Também participa do sono."
+],
+"HTHso": [
+"Hipotálamo, região supraóptica",
+"Contém o relógio do corpo e células que produzem hormônios que controlam o equilíbrio de água e o estresse."
+],
+"HTHtub": [
+"Hipotálamo, região tuberal",
+"Ajuda a controlar o apetite, o metabolismo e a liberação de hormônios."
+],
+"HTHma": [
+"Hipotálamo, região mamilar",
+"Contém os corpos mamilares, que fazem parte de um circuito da memória."
+],
+"HTH": [
+"Hipotálamo, demais áreas",
+"Partes do hipotálamo que o atlas não rotula separadamente. Ele mantém em equilíbrio a temperatura, a fome, a sede, o sono e os hormônios."
+],
+"THM": [
+"Tálamo, demais áreas",
+"Partes do tálamo que o atlas não rotula separadamente. O tálamo retransmite e filtra sinais para o córtex."
+],
+"ANC": [
+"Tálamo, núcleos anteriores",
+"Parte de um circuito da memória que liga o hipocampo ao córtex cingulado."
+],
+"LD": [
+"Tálamo, núcleo lateral dorsal",
+"Ligado à memória e ao senso de direção."
+],
+"MD": [
+"Tálamo, núcleo mediodorsal",
+"O principal parceiro do córtex pré-frontal. Apoia a atenção, o planejamento e a memória."
+],
+"Re": [
+"Tálamo, núcleo reuniens",
+"Liga o hipocampo ao córtex pré-frontal medial."
+],
+"LP": [
+"Tálamo, núcleo lateral posterior",
+"Trabalha com o lobo parietal na visão e na atenção."
+],
+"Pul": [
+"Tálamo, pulvinar",
+"O maior núcleo do tálamo humano. Ajuda a dirigir a atenção visual."
+],
+"VA": [
+"Tálamo, núcleo ventral anterior",
+"Retransmite sinais dos núcleos da base para as áreas que planejam o movimento."
+],
+"VL": [
+"Tálamo, núcleo ventral lateral",
+"Retransmite sinais do cerebelo e dos núcleos da base para o córtex motor."
+],
+"VPL": [
+"Tálamo, núcleo ventral posterolateral",
+"Retransmite tato, dor e temperatura vindos do corpo."
+],
+"VPM": [
+"Tálamo, núcleo ventral posteromedial",
+"Retransmite tato, dor e temperatura vindos do rosto."
+],
+"DLG": [
+"Núcleo geniculado lateral",
+"Retransmite sinais dos olhos para o córtex visual."
+],
+"MG": [
+"Núcleo geniculado medial",
+"Retransmite sinais de som para o córtex auditivo."
+],
+"CM": [
+"Tálamo, núcleo centromediano",
+"Conecta-se aos núcleos da base. Participa do estado de alerta e do movimento."
+],
+"Pf": [
+"Tálamo, núcleo parafascicular",
+"Conecta-se aos núcleos da base. Participa da atenção e do estado de alerta."
+],
+"MiN": [
+"Tálamo, núcleos da linha média",
+"Pequenos núcleos ligados à excitação, à emoção e à memória."
+],
+"HN": [
+"Habênula",
+"Sinaliza decepção, como quando uma recompensa esperada não chega. Influencia a dopamina e a serotonina."
+],
+"Pin": [
+"Glândula pineal",
+"Libera melatonina à noite, o que ajuda a marcar o horário do sono."
+],
+"ZI": [
+"Zona incerta",
+"Uma área fina abaixo do tálamo. Participa do movimento e do processamento das sensações."
+],
+"STH": [
+"Núcleo subtalâmico",
+"Ajuda a parar ou desacelerar ações. Um alvo da estimulação cerebral profunda na doença de Parkinson."
+],
+"PTR": [
+"Região pré-tectal",
+"Controla como as pupilas reagem à luz."
+],
+"MTg": [
+"Tegmento do mesencéfalo",
+"Inclui células de dopamina ligadas à motivação e áreas que ajudam a controlar a dor e o estado de alerta."
+],
+"RN": [
+"Núcleo rubro",
+"Ajuda a coordenar o movimento, trabalhando com o cerebelo."
+],
+"SN": [
+"Substância negra",
+"Produz dopamina, necessária para movimentos suaves. Estas células são perdidas na doença de Parkinson."
+],
+"SC": [
+"Colículo superior",
+"Vira os olhos e a cabeça na direção de algo que chama a nossa atenção."
+],
+"IC": [
+"Colículo inferior",
+"Uma importante estação de retransmissão do som."
+],
+"PnBa": [
+"Ponte, parte da frente",
+"Retransmite sinais do córtex para o cerebelo."
+],
+"PnTg": [
+"Ponte, parte de trás",
+"Participa da respiração, do sono, dos movimentos do rosto e do estado de alerta. Inclui a principal fonte de noradrenalina, liberada sob estresse."
+],
+"MoPy": [
+"Bulbo, pirâmides",
+"Leva comandos de movimento do córtex até a medula espinhal. A maioria das fibras troca de lado aqui."
+],
+"MoTg": [
+"Bulbo, parte de trás",
+"Controla funções vitais como a respiração, a frequência cardíaca e a pressão arterial."
+],
+"IO": [
+"Oliva inferior",
+"Envia sinais ao cerebelo que nos ajudam a aprender movimentos."
+],
+"CBL": [
+"Cerebelo, hemisfério externo",
+"Ajusta finamente o movimento e também participa do pensamento e da linguagem."
+],
+"CBPV": [
+"Cerebelo, zona intermediária",
+"Ajuda a controlar os braços e as pernas."
+],
+"CBV": [
+"Cerebelo, vérmis",
+"A linha média do cerebelo. Controla a postura e o equilíbrio, e está ligado à emoção."
+],
+"CbDN": [
+"Núcleos profundos do cerebelo",
+"A principal saída do cerebelo."
+],
+"FWM": [
+"Substância branca cerebral",
+"Feixes de fibras que conectam áreas do cérebro entre si."
+],
+"cc": [
+"Corpo caloso",
+"A maior ponte de fibras entre as duas metades do cérebro."
+],
+"ac": [
+"Comissura anterior",
+"Uma pequena ponte entre as duas metades, que liga principalmente os lobos temporais e as áreas do olfato."
+],
+"fx": [
+"Fórnice",
+"A principal via de saída do hipocampo. Importante para a memória."
+],
+"mtt": [
+"Trato mamilotalâmico",
+"Liga o hipotálamo ao tálamo como parte de um circuito da memória."
+],
+"olt": [
+"Trato olfatório",
+"Leva sinais de olfato do bulbo olfatório ao cérebro."
+],
+"or": [
+"Radiação óptica",
+"Leva sinais visuais do tálamo ao córtex visual."
+],
+"ot": [
+"Trato óptico",
+"Leva sinais dos olhos ao tálamo."
+],
+"cpd": [
+"Pedúnculo cerebral",
+"Leva sinais de movimento do córtex até o tronco encefálico e a medula espinhal."
+],
+"scp": [
+"Pedúnculo cerebelar superior",
+"A principal via de saída do cerebelo."
+],
+"mcp": [
+"Pedúnculo cerebelar médio",
+"A principal via de entrada da ponte para o cerebelo."
+],
+"icp": [
+"Pedúnculo cerebelar inferior",
+"Leva sinais de equilíbrio e posição do corpo ao cerebelo."
+],
+"HWM": [
+"Substância branca do rombencéfalo",
+"Feixes de fibras no cerebelo e na parte baixa do tronco encefálico."
+],
+"aLV": [
+"Ventrículo lateral, corno anterior",
+"Um espaço cheio de líquido cefalorraquidiano, que amortece o cérebro e remove resíduos."
+],
+"bLV": [
+"Ventrículo lateral, corpo",
+"Um espaço cheio de líquido cefalorraquidiano, que amortece o cérebro e remove resíduos."
+],
+"xLV": [
+"Ventrículo lateral, átrio",
+"A junção onde as partes do ventrículo lateral se encontram. Cheio de líquido cefalorraquidiano."
+],
+"pLV": [
+"Ventrículo lateral, corno posterior",
+"Um espaço cheio de líquido cefalorraquidiano que entra no lobo occipital."
+],
+"iLV": [
+"Ventrículo lateral, corno inferior",
+"Um espaço cheio de líquido cefalorraquidiano que entra no lobo temporal."
+],
+"3V": [
+"Terceiro ventrículo",
+"Um espaço estreito cheio de líquido cefalorraquidiano, entre as duas metades do tálamo."
+],
+"Aq": [
+"Aqueduto cerebral",
+"O canal estreito que une o terceiro e o quarto ventrículos."
+],
+"4V": [
+"Quarto ventrículo",
+"Um espaço cheio de líquido cefalorraquidiano, entre o tronco encefálico e o cerebelo."
+],
+"cec": [
+"Canal central",
+"Um canal fino que continua do quarto ventrículo em direção à medula espinhal."
+]
+},
+"notes": [
+"Em média, o hipocampo é um pouco menor em pessoas com depressão, principalmente naquelas com episódios repetidos.",
+"Em média, o córtex orbitofrontal é um pouco mais fino em adultos com depressão.",
+"Em média, o cíngulo anterior e o posterior são um pouco mais finos em adultos com depressão.",
+"Em média, a ínsula é um pouco mais fina em adultos com depressão.",
+"Em média, o córtex do lobo temporal é um pouco mais fino em adultos com depressão.",
+"As conexões dentro da rede de modo padrão, que inclui esta região, são em média mais fortes em pessoas com depressão.",
+"Testada como alvo da estimulação cerebral profunda na depressão grave. Um pequeno estudo inicial parecia promissor, mas um ensaio controlado posterior não encontrou benefício significativo em relação à estimulação simulada.",
+"A parte externa da habênula foi associada à depressão maior e à forma como o cérebro lida com experiências negativas.",
+"Mais ativa, em média, quando pessoas com um transtorno de ansiedade ou TEPT processam emoções negativas. Observado com mais frequência na ansiedade social e na fobia específica do que no TEPT.",
+"Mais ativa, em média, quando pessoas com um transtorno de ansiedade ou TEPT processam emoções negativas. Observado com mais frequência na ansiedade social e na fobia específica do que no TEPT.",
+"Em média, menor em pessoas com TEPT do que em pessoas que também passaram por um trauma, mas não desenvolveram TEPT.",
+"Menos ativa, em média, quando pessoas com TEPT processam emoções negativas.",
+"Em média, esta estrutura é menor em pessoas com esquizofrenia.",
+"Em média, o globo pálido é maior em pessoas com esquizofrenia.",
+"Em média, o cerebelo tem menos substância cinzenta em pessoas com esquizofrenia.",
+"Em média, um pouco menor em adultos com transtorno obsessivo-compulsivo. A diferença foi maior em pessoas que tomavam medicação.",
+"Em média, um pouco maior em adultos com transtorno obsessivo-compulsivo. A diferença foi maior em pessoas que tomavam medicação.",
+"Em média, o tálamo é maior em crianças com transtorno obsessivo-compulsivo que não tomam medicação.",
+"Em média, esta estrutura é um pouco menor em pessoas com TDAH. As diferenças foram mais claras em crianças e não significativas em adultos.",
+"O córtex pré-frontal é muito sensível ao estresse. Mesmo um estresse leve que não conseguimos controlar pode enfraquecer rapidamente suas capacidades.",
+"Em um estudo, pessoas que moravam em cidades tiveram uma resposta mais forte da amígdala ao estresse social. Em outro, a atividade da amígdala diminuiu após uma caminhada de uma hora numa floresta, mas não após uma caminhada por uma rua movimentada.",
+"Em um estudo, crescer numa cidade foi associado a uma resposta diferente ao estresse social na parte da frente do cíngulo anterior.",
+"Em um estudo, uma caminhada de 90 minutos na natureza reduziu o pensamento negativo repetitivo e a atividade nesta área. Uma caminhada na cidade não teve esse efeito.",
+"Parte da rede central do cérebro que mantém a temperatura do corpo estável.",
+"Em voluntários saudáveis, uma hora a 50 °C alterou a atividade nesta área e enfraqueceu suas conexões com várias outras regiões.",
+"Em homens saudáveis, uma hora a 50 °C alterou a coordenação da atividade nesta área, no lado esquerdo.",
+"Em homens saudáveis, uma hora a 50 °C reduziu a coordenação da atividade nesta área, no lado esquerdo.",
+"Em voluntários saudáveis, uma hora a 50 °C enfraqueceu a conexão entre esta área e o cíngulo posterior e o pré-cúneo.",
+"Menos substância cinzenta nesta área foi encontrada em seis grupos de transtornos: esquizofrenia, transtorno bipolar, depressão, dependência, transtorno obsessivo-compulsivo e ansiedade.",
+"Numa revisão, a maioria dos estudos encontrou um córtex mais fino em pessoas expostas a mais poluição do ar, principalmente nas áreas pré-frontais, temporais e no pré-cúneo."
+],
+"topics": {
+"heat": {
+"title": "Calor",
+"text": "O tempo quente está associado a mais pessoas precisando de cuidados de saúde mental.",
+"brain": "Em vermelho: regiões envolvidas no controle da temperatura do corpo, ou que mudaram em pequenos estudos de laboratório com pessoas saudáveis expostas ao calor.",
+"findings": [
+"Numa revisão de estudos, as visitas e internações hospitalares por doença mental foram cerca de 10% maiores durante ondas de calor do que em outros períodos.",
+"Em Berna, na Suíça, as internações hospitalares por doença mental aumentaram 4% a cada 10 °C de aumento na temperatura diária. O aumento foi maior para a esquizofrenia, de 10%.",
+"Em Bangladesh, um tempo mais quente nos dois meses anteriores foi associado a mais ansiedade."
+]
+},
+"floods": {
+"title": "Enchentes",
+"text": "Os efeitos de uma enchente sobre a saúde mental podem durar anos.",
+"findings": [
+"Numa revisão de estudos, a chance de TEPT era cerca de três vezes maior em pessoas que passaram por uma enchente. A chance de depressão e ansiedade era mais que o dobro.",
+"Em Bangladesh, pessoas que passaram por uma enchente no último ano tinham mais chance de depressão e ansiedade."
+]
+},
+"storms": {
+"title": "Tempestades",
+"text": "Furacões e tufões podem ser traumáticos, e tempestades mais fortes tendem a deixar mais pessoas com TEPT.",
+"findings": [
+"Em 39 estudos, cerca de 18% das pessoas que sobreviveram a um furacão ou tufão tinham TEPT.",
+"Nos Estados Unidos, furacões e enchentes foram associados a mais depressão e estresse pós-traumático. Não se encontrou uma associação clara com a ansiedade."
+]
+},
+"wildfires": {
+"title": "Incêndios florestais",
+"text": "Perder a casa, ou temer pela própria vida, pode afetar a saúde mental muito depois de o fogo se apagar.",
+"findings": [
+"Uma revisão de 63 estudos encontrou taxas mais altas de TEPT, depressão e ansiedade após incêndios florestais, em adultos e em crianças. Alguns efeitos duraram anos.",
+"Seis meses após um incêndio mortal na Califórnia, as pessoas diretamente expostas a ele tinham maior risco, principalmente de TEPT e depressão."
+]
+},
+"drought": {
+"title": "Seca",
+"text": "A seca se instala devagar. Muitas vezes afeta as pessoas pela perda de renda e pela necessidade de se mudar.",
+"findings": [
+"Pessoas vulneráveis que viviam uma seca relataram preocupação, desesperança e isolamento.",
+"Uma revisão encontrou o maior respaldo para efeitos por meio de problemas financeiros e da migração.",
+"Na Austrália rural, secas mais longas foram associadas a mais sofrimento em mulheres de 40 a 54 anos, mas não em mulheres mais velhas nem em homens."
+]
+},
+"air": {
+"title": "Poluição do ar",
+"text": "A queima de combustíveis fósseis e os incêndios florestais poluem o ar. A poluição também pode afetar a saúde mental.",
+"brain": "Em vermelho: regiões em que vários estudos de imagem cerebral encontraram um córtex mais fino em pessoas expostas a mais poluição do ar.",
+"findings": [
+"Numa revisão, a chance de depressão era cerca de 10% maior para cada 10 µg/m³ a mais de partículas finas (PM2,5) a longo prazo.",
+"Em crianças, os estudos de imagem cerebral sobre a poluição do ar não concordam entre si, por isso ainda é cedo para conclusões firmes."
+]
+},
+"winter": {
+"title": "Invernos escuros",
+"text": "Algumas pessoas ficam deprimidas todo inverno, quando os dias são curtos. Isso se chama transtorno afetivo sazonal. Depende da luz do dia e da estação, não das mudanças climáticas.",
+"findings": [
+"É mais comum longe da linha do equador. Em 24 estudos que usaram um questionário, cerca de 5% das pessoas eram afetadas."
+]
+},
+"worry": {
+"title": "Preocupação com o clima",
+"text": "Preocupar-se com as mudanças climáticas é comum e compreensível. Não é uma doença mental.",
+"findings": [
+"Numa pesquisa com jovens de muitos países, 59% estavam muito ou extremamente preocupados com as mudanças climáticas. Mais de 45% disseram que isso afetava seu dia a dia.",
+"No Reino Unido, a preocupação com o clima foi associada a pior saúde mental em jovens adultos, mas muito menos quando se levaram em conta a solidão, as preocupações financeiras e outros estresses."
+]
+},
+"depression": {
+"title": "Depressão",
+"text": "Regiões que diferem, em média, entre pessoas com e sem depressão.",
+"of": "à depressão"
+},
+"anxiety": {
+"title": "Ansiedade",
+"text": "Regiões que respondem com mais força a emoções negativas nos transtornos de ansiedade.",
+"of": "à ansiedade"
+},
+"ptsd": {
+"title": "TEPT",
+"text": "Regiões que diferem, em média, no transtorno de estresse pós-traumático (TEPT).",
+"of": "ao TEPT"
+},
+"schizophrenia": {
+"title": "Esquizofrenia",
+"text": "Regiões que diferem, em média, em tamanho.",
+"of": "à esquizofrenia"
+},
+"ocd": {
+"title": "TOC",
+"text": "Regiões que diferem, em média, no transtorno obsessivo-compulsivo (TOC).",
+"of": "ao TOC"
+},
+"adhd": {
+"title": "TDAH",
+"text": "Regiões que diferem, em média, em tamanho, sobretudo em crianças (transtorno de déficit de atenção e hiperatividade).",
+"of": "ao TDAH"
+},
+"across": {
+"title": "Entre transtornos",
+"text": "Regiões com menos substância cinzenta em vários transtornos mentais."
+},
+"stress": {
+"title": "Estresse",
+"text": "Como o estresse afeta a parte do cérebro que usamos para planejar e nos concentrar."
+},
+"nature": {
+"title": "Cidades e natureza",
+"text": "Pequenos estudos sobre como os lugares onde vivemos e caminhamos podem afetar o cérebro."
+}
+}
+}

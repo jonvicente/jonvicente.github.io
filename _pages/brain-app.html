@@ -6,54 +6,62 @@ layout: default
 author_profile: false
 ---
 <script>if (/[?&]embed/.test(location.search)) document.documentElement.className += ' ba-embed';</script>
-<link rel="stylesheet" href="/assets/brain-app/app.css?v=5">
+<link rel="stylesheet" href="/assets/brain-app/app.css?v=6">
 
 <main class="ba" id="brain-app">
   <div class="ba-stage" id="ba-stage">
-    <canvas id="ba-canvas" aria-label="3D model of the human brain. Every region is also in the list."></canvas>
+    <canvas id="ba-canvas" data-i18n-aria="canvas" aria-label="3D model of the human brain. Every region is also in the list."></canvas>
     <div class="ba-tip" id="ba-tip" hidden></div>
     <p class="ba-key" id="ba-key"></p>
-    <p class="ba-status" id="ba-status" role="status">Loading the brain…</p>
-    <div class="ba-tools" role="group" aria-label="What to show">
-      <button type="button" data-layer="cortex" aria-pressed="true">Surface</button>
-      <button type="button" data-layer="deep" aria-pressed="true">Deep structures</button>
-      <button type="button" data-layer="tracts" aria-pressed="false">White matter</button>
-      <button type="button" data-layer="ventricles" aria-pressed="false">Fluid spaces</button>
-      <button type="button" id="ba-half" aria-pressed="false">Left half only</button>
-      <button type="button" id="ba-reset">Reset view</button>
+    <p class="ba-status" id="ba-status" role="status" data-i18n="loading">Loading the brain…</p>
+    <div class="ba-tools" role="group" data-i18n-aria="tools" aria-label="What to show">
+      <button type="button" data-layer="cortex" aria-pressed="true" data-i18n="cortex">Surface</button>
+      <button type="button" data-layer="deep" aria-pressed="true" data-i18n="deep">Deep structures</button>
+      <button type="button" data-layer="tracts" aria-pressed="false" data-i18n="tracts">White matter</button>
+      <button type="button" data-layer="ventricles" aria-pressed="false" data-i18n="ventricles">Fluid spaces</button>
+      <button type="button" id="ba-half" aria-pressed="false" data-i18n="half">Left half only</button>
+      <button type="button" id="ba-reset" data-i18n="reset">Reset view</button>
     </div>
   </div>
 
   <div class="ba-panel" id="ba-panel">
+    <div class="ba-lang"><label for="ba-lang" data-i18n="language">Language</label>
+      <select id="ba-lang">
+        <option value="en" lang="en">English</option>
+        <option value="pt" lang="pt">Português</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="sw" lang="sw">Kiswahili</option>
+      </select></div>
     <section id="ba-home">
-      <h1>Climate, mental health and the brain</h1>
-      <p>See how weather and climate can affect mental health, and which brain regions are involved. Drag to turn the brain, and select a region to learn what it does.</p>
-      <h2 id="ba-climate-title">Weather and climate</h2>
+      <h1 data-i18n="title">Climate, mental health and the brain</h1>
+      <p data-i18n="intro">See how weather and climate can affect mental health, and which brain regions are involved. Drag to turn the brain, and select a region to learn what it does.</p>
+      <h2 id="ba-climate-title" data-i18n="climate">Weather and climate</h2>
       <div class="ba-topics" id="ba-climate" role="group" aria-labelledby="ba-climate-title"></div>
-      <h2 id="ba-mind-title">Mental health</h2>
+      <h2 id="ba-mind-title" data-i18n="mind">Mental health</h2>
       <div class="ba-topics" id="ba-mind" role="group" aria-labelledby="ba-mind-title"></div>
       <div id="ba-topic-info" aria-live="polite"></div>
-      <h2><label for="ba-search">Find a region</label></h2>
-      <input type="search" id="ba-search" placeholder="Try hippocampus or Broca" autocomplete="off">
+      <h2><label for="ba-search" data-i18n="find">Find a region</label></h2>
+      <input type="search" id="ba-search" data-i18n-ph="search" placeholder="Try hippocampus or Broca" autocomplete="off">
       <div id="ba-list"></div>
       <details class="ba-about">
-        <summary>About this app</summary>
-        <h3>Authors</h3>
-        <p>Jonathan Vicente dos Santos Ferreira (author)<br>Lucy Temple (co-author)</p>
-        <h3>How to cite</h3>
+        <summary data-i18n="about">About this app</summary>
+        <h3 data-i18n="authors">Authors</h3>
+        <p>Jonathan Vicente dos Santos Ferreira (<span data-i18n="author">author</span>)<br>Lucy Temple (<span data-i18n="coauthor">co-author</span>)</p>
+        <h3 data-i18n="cite">How to cite</h3>
         <p>Ferreira, J. V. S., &amp; Temple, L. (2026). <em>Climate, mental health and the brain</em> (Version 1.0.0) [Web application]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25458443">https://doi.org/10.5281/zenodo.25458443</a></p>
-        <h3>Use of AI</h3>
-        <p>The texts and code of this app were drafted with the help of artificial intelligence (Claude, by Anthropic). The authors are responsible for the content.</p>
-        <h3>Please note</h3>
-        <p>This app is for learning. It cannot diagnose anyone. Most differences in mental health studies are small averages across large groups, and many people with a condition do not show them.</p>
-        <p>Studies of weather and mental health mostly show links between the two. They do not always prove that one causes the other, and most people who live through extreme weather do not develop a mental illness. If you are struggling, talk to someone you trust or to a health professional.</p>
-        <h3>Sources</h3>
-        <p>Region shapes and names: Ding, S.-L., Royall, J. J., Sunkin, S. M., Facer, B. A. C., Lesnar, P., Bernard, A., Ng, L., &amp; Lein, E. S. (2020). <a href="https://community.brain-map.org/t/allen-human-reference-atlas-3d-2020-new/405">Allen Human Reference Atlas – 3D, 2020</a>, version 1.0.0. RRID:SCR_017764. © 2019 Allen Institute for Brain Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: shapes were smoothed, simplified and recoloured, and the left half was mirrored to make the right half.</p>
-        <p>The region names come from <a href="https://doi.org/10.1002/cne.24080">Ding et al., 2016</a>. The short titles and descriptions were written for this app from general neuroanatomy. Sources are listed with each research note.</p>
+        <h3 data-i18n="ai">Use of AI</h3>
+        <p data-i18n="aiText">The texts and code of this app were drafted with the help of artificial intelligence (Claude, by Anthropic). The authors are responsible for the content.</p>
+        <h3 data-i18n="note">Please note</h3>
+        <p data-i18n="note1">This app is for learning. It cannot diagnose anyone. Most differences in mental health studies are small averages across large groups, and many people with a condition do not show them.</p>
+        <p data-i18n="note2">Studies of weather and mental health mostly show links between the two. They do not always prove that one causes the other, and most people who live through extreme weather do not develop a mental illness. If you are struggling, talk to someone you trust or to a health professional.</p>
+        <h3 data-i18n="sources">Sources</h3>
+        <p data-i18n-html="sources1">Region shapes and names: Ding, S.-L., Royall, J. J., Sunkin, S. M., Facer, B. A. C., Lesnar, P., Bernard, A., Ng, L., &amp; Lein, E. S. (2020). <a href="https://community.brain-map.org/t/allen-human-reference-atlas-3d-2020-new/405">Allen Human Reference Atlas – 3D, 2020</a>, version 1.0.0. RRID:SCR_017764. © 2019 Allen Institute for Brain Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: shapes were smoothed, simplified and recoloured, and the left half was mirrored to make the right half.</p>
+        <p data-i18n-html="sources2">The region names come from <a href="https://doi.org/10.1002/cne.24080">Ding et al., 2016</a>. The short titles and descriptions were written for this app from general neuroanatomy. Sources are listed with each research note.</p>
       </details>
     </section>
     <section id="ba-region" hidden aria-live="polite"></section>
   </div>
 </main>
 
-<script type="module" src="/assets/brain-app/app.js?v=5"></script>
+<script type="module" src="/assets/brain-app/app.js?v=6"></script>

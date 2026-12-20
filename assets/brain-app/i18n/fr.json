@@ -1,0 +1,777 @@
+{
+"ui": {
+"language": "Langue",
+"canvas": "Modèle 3D du cerveau humain. Toutes les régions figurent aussi dans la liste.",
+"loading": "Chargement du cerveau…",
+"tools": "Que montrer",
+"cortex": "Surface",
+"deep": "Structures profondes",
+"tracts": "Substance blanche",
+"ventricles": "Espaces liquidiens",
+"half": "Moitié gauche seulement",
+"reset": "Réinitialiser la vue",
+"title": "Climat, santé mentale et cerveau",
+"intro": "Découvrez comment la météo et le climat peuvent influencer la santé mentale, et quelles régions du cerveau sont concernées. Faites glisser pour tourner le cerveau et sélectionnez une région pour savoir ce qu’elle fait.",
+"climate": "Météo et climat",
+"mind": "Santé mentale",
+"find": "Trouver une région",
+"search": "Essayez hippocampe ou Broca",
+"about": "À propos de cette app",
+"authors": "Auteurs",
+"author": "auteur",
+"coauthor": "coautrice",
+"cite": "Comment citer",
+"ai": "Utilisation de l’IA",
+"aiText": "Les textes et le code de cette app ont été rédigés avec l’aide de l’intelligence artificielle (Claude, d’Anthropic). Les auteurs sont responsables du contenu. Les traductions ont aussi été faites avec l’IA.",
+"note": "À noter",
+"note1": "Cette app sert à apprendre. Elle ne peut poser aucun diagnostic. La plupart des différences observées dans les études en santé mentale sont de petites moyennes sur de grands groupes, et beaucoup de personnes atteintes d’un trouble ne les présentent pas.",
+"note2": "Les études sur la météo et la santé mentale montrent surtout des liens entre les deux. Elles ne prouvent pas toujours que l’un cause l’autre, et la plupart des personnes qui vivent des événements météorologiques extrêmes ne développent pas de maladie mentale. Si vous traversez une période difficile, parlez-en à une personne de confiance ou à un professionnel de santé.",
+"sources": "Sources",
+"sources1": "Formes et noms des régions : Ding, S.-L., Royall, J. J., Sunkin, S. M., Facer, B. A. C., Lesnar, P., Bernard, A., Ng, L., &amp; Lein, E. S. (2020). <a href=\"https://community.brain-map.org/t/allen-human-reference-atlas-3d-2020-new/405\">Allen Human Reference Atlas – 3D, 2020</a>, version 1.0.0. RRID:SCR_017764. © 2019 Allen Institute for Brain Science, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. Modifications : les formes ont été lissées, simplifiées et recolorées, et la moitié gauche a été reproduite en miroir pour créer la moitié droite.",
+"sources2": "Les noms des régions proviennent de <a href=\"https://doi.org/10.1002/cne.24080\">Ding et al., 2016</a> et sont affichés en anglais. Les titres courts et les descriptions ont été rédigés pour cette app à partir de la neuroanatomie générale. Les sources sont indiquées avec chaque note de recherche.",
+"noMatch": "Aucune région ne correspond. Essayez un mot plus court.",
+"onBrain": "Dans le cerveau",
+"notStudied": "Ces études n’ont pas examiné le cerveau lui-même.",
+"noRegions": "Ces études n’ont pas examiné le cerveau, donc aucune région n’est marquée.",
+"regionsToShow": "Régions à montrer",
+"direct": "Étudiées directement",
+"linkedClimate": "Météo et climat liés",
+"whole": "Montrer le cerveau entier",
+"inRed": "Régions en rouge ({n})",
+"back": "Retour à toutes les régions",
+"atlas": "Nom dans l’atlas : {name} ({code})",
+"research": "Ce que la recherche a montré",
+"averages": "Ce sont des moyennes entre groupes. Elles ne disent rien sur une personne en particulier.",
+"noNotes": "Cette app n’a pas encore de notes de recherche pour cette région.",
+"no3d": "Le cerveau en 3D n’a pas pu se charger dans ce navigateur. Vous pouvez toujours utiliser la liste des régions.",
+"noApp": "L’app n’a pas pu se charger. Veuillez recharger la page.",
+"redStress": "En rouge : régions sensibles au stress, quelle qu’en soit la cause.",
+"redNature": "En rouge : régions étudiées en lien avec la ville et la nature.",
+"redAcross": "En rouge : régions liées à plusieurs troubles mentaux.",
+"redLinked": "En rouge : régions liées {name}.",
+"redVia": "En rouge : régions liées {name} dans d’autres études, quelle qu’en soit la cause."
+},
+"groups": {
+"frontal": "Lobe frontal",
+"parietal": "Lobe pariétal",
+"temporal": "Lobe temporal",
+"occipital": "Lobe occipital",
+"limbic": "Cingulum, insula et parahippocampe",
+"deep": "Structures profondes",
+"thalamus": "Thalamus et alentours",
+"hypothalamus": "Hypothalamus",
+"brainstem": "Tronc cérébral",
+"cerebellum": "Cervelet",
+"tracts": "Substance blanche",
+"ventricles": "Espaces liquidiens"
+},
+"regions": {
+"PrCG": [
+"Cortex moteur primaire",
+"Envoie les commandes de mouvement au corps. Différentes parties contrôlent différentes zones du corps, avec une large place pour les mains et le visage."
+],
+"SFG": [
+"Gyrus frontal supérieur",
+"Participe à la mémoire de travail, à la planification et à la conscience de soi. Sa partie arrière aide à préparer les mouvements."
+],
+"MFG": [
+"Gyrus frontal moyen",
+"Comprend une grande partie du cortex préfrontal dorsolatéral, qui soutient la mémoire de travail, l’attention et la pensée flexible."
+],
+"IFGtr": [
+"Aire de Broca, partie avant",
+"Du côté gauche, aide au langage, surtout au choix des mots et du sens. À droite, elle contribue au contrôle de soi."
+],
+"IFGop": [
+"Aire de Broca, partie arrière",
+"Du côté gauche, aide à planifier la parole. À droite, elle contribue à arrêter une action déjà en cours."
+],
+"FrO": [
+"Opercule frontal",
+"Se replie sur l’insula. Participe au contrôle de la bouche et de la langue, et au goût."
+],
+"ReG": [
+"Gyrus droit",
+"Une bande sur la face inférieure du lobe frontal, près de la ligne médiane. Elle fait partie du réseau de l’émotion et de la récompense, mais son rôle exact est mal connu."
+],
+"RoG": [
+"Gyrus rostral",
+"Partie du cortex préfrontal médian, qui nous aide à penser à nous-mêmes et aux autres."
+],
+"FMG": [
+"Gyrus frontomarginal",
+"Se trouve tout à l’avant du cerveau, à côté du pôle frontal. Il soutient la planification complexe et la prise de décision."
+],
+"FP": [
+"Pôle frontal",
+"La pointe avant du cerveau. Aide à garder plusieurs objectifs en tête et à penser à l’avenir."
+],
+"MOrG": [
+"Gyrus orbitaire médian",
+"Partie du cortex orbitofrontal, juste au-dessus des yeux. Aide à juger à quel point quelque chose est gratifiant."
+],
+"AOrG": [
+"Gyrus orbitaire antérieur",
+"Partie du cortex orbitofrontal. Aide à comparer des options et leurs résultats probables."
+],
+"POrG": [
+"Gyrus orbitaire postérieur",
+"Partie du cortex orbitofrontal. Reçoit des signaux d’odeur, de goût et du corps qui nourrissent l’émotion."
+],
+"LOrG": [
+"Gyrus orbitaire latéral",
+"Partie du cortex orbitofrontal. Aide à ajuster ses choix quand un résultat est moins bon que prévu."
+],
+"PCLr": [
+"Lobule paracentral, partie avant",
+"Contrôle le mouvement de la jambe et du pied."
+],
+"PaCG": [
+"Gyrus paracingulaire",
+"Longe le cingulum antérieur. Participe à la compréhension de ce que les autres peuvent penser et au contrôle de nos propres performances."
+],
+"LOG": [
+"Gyrus olfactif latéral",
+"Une petite zone le long de la voie de l’odorat vers le cortex."
+],
+"PoCG": [
+"Cortex somatosensoriel primaire",
+"Reçoit les signaux de toucher, de pression, de température et de position du corps."
+],
+"PCLc": [
+"Lobule paracentral, partie arrière",
+"Reçoit les signaux de toucher et de position de la jambe et du pied."
+],
+"SPL": [
+"Lobule pariétal supérieur",
+"Associe la vision et la position du corps pour guider les gestes, le mouvement et l’attention dans l’espace."
+],
+"SMG": [
+"Gyrus supramarginal",
+"Aide à relier les sons au langage et soutient les gestes planifiés de la main. Participe aussi à l’empathie."
+],
+"AnG": [
+"Gyrus angulaire",
+"Réunit langage, nombres, mémoire et sens."
+],
+"PrCun": [
+"Précunéus",
+"Participe aux souvenirs personnels, à l’imagerie mentale et à la réflexion sur soi. Fait partie du réseau du mode par défaut, plus actif quand l’esprit vagabonde."
+],
+"PaO": [
+"Opercule pariétal",
+"Contient la deuxième aire du toucher, qui aide à traiter le toucher et la douleur."
+],
+"STG": [
+"Gyrus temporal supérieur",
+"Traite les sons et la parole. À gauche, sa partie arrière appartient à l’aire du langage appelée aire de Wernicke."
+],
+"MTG": [
+"Gyrus temporal moyen",
+"Aide à stocker et retrouver le sens des mots et à reconnaître les choses en mouvement."
+],
+"ITG": [
+"Gyrus temporal inférieur",
+"Aide à reconnaître les objets par la vue."
+],
+"FuGt": [
+"Gyrus fusiforme, partie temporale",
+"Aide à reconnaître les visages, les objets et les mots écrits."
+],
+"PRG": [
+"Gyrus périrhinal",
+"Aide à reconnaître si un objet est familier. Transmet des informations au système de la mémoire."
+],
+"TTG": [
+"Cortex auditif primaire",
+"Le premier arrêt du son dans le cortex. Aussi appelé gyrus de Heschl."
+],
+"PLT": [
+"Planum temporale",
+"Traite les sons complexes, dont la parole. Souvent plus grand du côté gauche."
+],
+"PLP": [
+"Planum polare",
+"Traite les sons, dont certaines caractéristiques de la musique et de la parole."
+],
+"TP": [
+"Pôle temporal",
+"Relie ce que nous savons des personnes et des choses à l’émotion."
+],
+"OP": [
+"Pôle occipital",
+"Contient la partie du cortex visuel primaire qui traite le centre de la vision."
+],
+"Cun": [
+"Cunéus",
+"Traite la moitié inférieure de ce que nous voyons."
+],
+"LiG": [
+"Gyrus lingual",
+"Traite la moitié supérieure de ce que nous voyons et contribue à la vision des couleurs."
+],
+"FuGo": [
+"Gyrus fusiforme, partie occipitale",
+"Traite la forme et la couleur en vue de reconnaître les objets."
+],
+"IOG": [
+"Gyrus occipital inférieur",
+"Une aire visuelle précoce qui participe à la reconnaissance des formes et des visages."
+],
+"SOG": [
+"Gyrus occipital supérieur",
+"Une aire visuelle précoce qui aide à traiter la position et le mouvement."
+],
+"CgGr": [
+"Cortex cingulaire antérieur",
+"Aide à détecter les conflits et les erreurs, et relie l’émotion, la douleur et la motivation à l’action."
+],
+"CgGc": [
+"Cortex cingulaire postérieur",
+"Un carrefour du réseau du mode par défaut, actif pendant le souvenir et la pensée tournée vers soi."
+],
+"SCG": [
+"Cingulum subcalleux (subgénual)",
+"Participe à la tristesse et à la manière dont l’émotion agit sur le corps."
+],
+"IsCPH": [
+"Isthme cingulo-parahippocampique",
+"Relie le cortex cingulaire aux aires de la mémoire du lobe temporal."
+],
+"SIG": [
+"Insula antérieure",
+"Nous aide à percevoir comment le corps se sent et signale ce qui est important. Comprend des signaux du corps qui façonnent l’émotion."
+],
+"LIG": [
+"Insula postérieure",
+"Reçoit des signaux sur la douleur, la température et l’état du corps."
+],
+"LI": [
+"Limen de l’insula",
+"La limite où l’insula rejoint le cortex lié à l’odorat."
+],
+"FI": [
+"Insula agranulaire frontale",
+"Une partie de l’insula proche du lobe frontal. Participe à l’émotion et aux sentiments sociaux."
+],
+"TI": [
+"Insula agranulaire temporale",
+"Une partie de l’insula proche du lobe temporal. Elle relie l’odorat, l’émotion et les signaux du corps."
+],
+"APH": [
+"Aire entorhinale",
+"L’avant du gyrus parahippocampique. C’est la principale porte entre le cortex et l’hippocampe, importante pour la mémoire et l’orientation."
+],
+"PPH": [
+"Gyrus parahippocampique postérieur",
+"Aide à reconnaître les lieux et les scènes."
+],
+"AG": [
+"Gyrus ambiens",
+"Une petite zone près de l’amygdale et du cortex entorhinal, liée à l’odorat et à la mémoire."
+],
+"HiH": [
+"Hippocampe, tête",
+"L’avant de l’hippocampe, qui forme de nouveaux souvenirs. Cette partie est étroitement liée à l’émotion."
+],
+"HiB": [
+"Hippocampe, corps",
+"Le milieu de l’hippocampe, qui forme de nouveaux souvenirs d’événements et de lieux."
+],
+"HiT": [
+"Hippocampe, queue",
+"L’arrière de l’hippocampe. Lié à la mémoire détaillée et au fait de trouver son chemin."
+],
+"AMY": [
+"Amygdale, autres zones",
+"Parties de l’amygdale que l’atlas ne nomme pas séparément. L’amygdale aide à détecter ce qui compte sur le plan émotionnel, y compris les menaces."
+],
+"AAA": [
+"Amygdale, aire antérieure",
+"Le bord avant de l’amygdale, là où elle rejoint le cortex lié à l’odorat."
+],
+"CEN": [
+"Amygdale, groupe central",
+"La principale sortie de l’amygdale. Déclenche les réactions du corps face à une menace, comme un cœur qui bat plus vite."
+],
+"La": [
+"Amygdale, noyau latéral",
+"La principale entrée de l’amygdale. Aide à apprendre ce qui signale un danger."
+],
+"BL": [
+"Amygdale, noyau basolatéral",
+"Relie les émotions à l’expérience et échange des signaux avec le cortex frontal."
+],
+"BM": [
+"Amygdale, noyau basomédian",
+"Relie d’autres noyaux de l’amygdale à l’hypothalamus et à l’hippocampe."
+],
+"CoA": [
+"Amygdale, noyau cortical antérieur",
+"Une partie de l’amygdale qui reçoit des signaux olfactifs."
+],
+"CoP": [
+"Amygdale, noyau cortical postérieur",
+"Une partie de l’amygdale liée à l’odorat et aux signaux sociaux."
+],
+"Me": [
+"Amygdale, noyau médian",
+"Lié à l’odorat, aux hormones et au comportement social."
+],
+"AHA": [
+"Aire amygdalo-hippocampique",
+"Là où l’amygdale rejoint l’hippocampe."
+],
+"BNST": [
+"Noyau du lit de la strie terminale",
+"Travaille avec l’amygdale. Participe à l’anxiété durable et à la réponse au stress."
+],
+"CaH": [
+"Noyau caudé, tête",
+"Partie du striatum. Travaille avec le lobe frontal sur les objectifs, l’apprentissage et les habitudes."
+],
+"CaB": [
+"Noyau caudé, corps",
+"Partie du striatum. Soutient l’apprentissage, la planification et les mouvements des yeux."
+],
+"CaT": [
+"Noyau caudé, queue",
+"Partie du striatum. Lié à l’apprentissage visuel et aux habitudes."
+],
+"Pu": [
+"Putamen",
+"Partie du striatum. Aide à contrôler le mouvement et à former des habitudes."
+],
+"PuPV": [
+"Putamen, partie postéro-ventrale",
+"La partie inférieure arrière du putamen."
+],
+"NAC": [
+"Noyau accumbens",
+"Un élément clé du système de récompense. Participe à la motivation, au plaisir et à l’apprentissage par la récompense."
+],
+"GPe": [
+"Globus pallidus, partie externe",
+"Aide à réguler le mouvement au sein des ganglions de la base."
+],
+"GPi": [
+"Globus pallidus, partie interne",
+"Une sortie principale des ganglions de la base. Agit comme un frein sur le mouvement."
+],
+"Cla": [
+"Claustrum",
+"Une fine lame reliée à la plus grande partie du cortex. Son rôle est encore débattu."
+],
+"BF": [
+"Télencéphale basal",
+"Libère de l’acétylcholine, qui soutient l’attention, l’éveil et la mémoire."
+],
+"SEP": [
+"Noyaux septaux",
+"Relient l’hippocampe et l’hypothalamus. Participent aux rythmes de la mémoire et à la motivation."
+],
+"OB": [
+"Bulbe olfactif",
+"Le premier arrêt des signaux olfactifs venant du nez."
+],
+"AON": [
+"Noyau olfactif antérieur",
+"Un relais précoce sur la voie de l’odorat."
+],
+"Pir": [
+"Cortex piriforme",
+"La principale aire corticale de l’odorat."
+],
+"HTHpo": [
+"Hypothalamus, région préoptique",
+"Joue le rôle de thermostat du corps : il perçoit la température et déclenche la transpiration ou les frissons. Participe aussi au sommeil."
+],
+"HTHso": [
+"Hypothalamus, région supraoptique",
+"Contient l’horloge du corps et des cellules qui fabriquent des hormones réglant l’équilibre de l’eau et le stress."
+],
+"HTHtub": [
+"Hypothalamus, région tubérale",
+"Aide à contrôler l’appétit, le métabolisme et la libération d’hormones."
+],
+"HTHma": [
+"Hypothalamus, région mamillaire",
+"Contient les corps mamillaires, qui font partie d’un circuit de la mémoire."
+],
+"HTH": [
+"Hypothalamus, autres zones",
+"Parties de l’hypothalamus que l’atlas ne nomme pas séparément. Il maintient en équilibre la température, la faim, la soif, le sommeil et les hormones."
+],
+"THM": [
+"Thalamus, autres zones",
+"Parties du thalamus que l’atlas ne nomme pas séparément. Le thalamus relaie et filtre les signaux vers le cortex."
+],
+"ANC": [
+"Thalamus, noyaux antérieurs",
+"Partie d’un circuit de la mémoire qui relie l’hippocampe et le cortex cingulaire."
+],
+"LD": [
+"Thalamus, noyau latéral dorsal",
+"Lié à la mémoire et au sens de l’orientation."
+],
+"MD": [
+"Thalamus, noyau médiodorsal",
+"Le principal partenaire du cortex préfrontal. Soutient l’attention, la planification et la mémoire."
+],
+"Re": [
+"Thalamus, noyau reuniens",
+"Relie l’hippocampe au cortex préfrontal médian."
+],
+"LP": [
+"Thalamus, noyau latéral postérieur",
+"Travaille avec le lobe pariétal sur la vision et l’attention."
+],
+"Pul": [
+"Thalamus, pulvinar",
+"Le plus grand noyau du thalamus humain. Aide à diriger l’attention visuelle."
+],
+"VA": [
+"Thalamus, noyau ventral antérieur",
+"Relaie les signaux des ganglions de la base vers les aires qui planifient le mouvement."
+],
+"VL": [
+"Thalamus, noyau ventral latéral",
+"Relaie les signaux du cervelet et des ganglions de la base vers le cortex moteur."
+],
+"VPL": [
+"Thalamus, noyau ventral postérolatéral",
+"Relaie le toucher, la douleur et la température venant du corps."
+],
+"VPM": [
+"Thalamus, noyau ventral postéromédian",
+"Relaie le toucher, la douleur et la température venant du visage."
+],
+"DLG": [
+"Corps genouillé latéral",
+"Relaie les signaux des yeux vers le cortex visuel."
+],
+"MG": [
+"Corps genouillé médian",
+"Relaie les signaux sonores vers le cortex auditif."
+],
+"CM": [
+"Thalamus, noyau centre-médian",
+"Communique avec les ganglions de la base. Participe à la vigilance et au mouvement."
+],
+"Pf": [
+"Thalamus, noyau parafasciculaire",
+"Communique avec les ganglions de la base. Participe à l’attention et à la vigilance."
+],
+"MiN": [
+"Thalamus, noyaux de la ligne médiane",
+"De petits noyaux liés à l’éveil, à l’émotion et à la mémoire."
+],
+"HN": [
+"Habénula",
+"Signale la déception, par exemple quand une récompense attendue n’arrive pas. Influence la dopamine et la sérotonine."
+],
+"Pin": [
+"Glande pinéale",
+"Libère de la mélatonine la nuit, ce qui aide à régler l’heure du sommeil."
+],
+"ZI": [
+"Zona incerta",
+"Une fine zone sous le thalamus. Participe au mouvement et au traitement des sensations."
+],
+"STH": [
+"Noyau subthalamique",
+"Aide à arrêter ou ralentir les actions. Une cible de la stimulation cérébrale profonde dans la maladie de Parkinson."
+],
+"PTR": [
+"Région prétectale",
+"Contrôle la réaction des pupilles à la lumière."
+],
+"MTg": [
+"Tegmentum du mésencéphale",
+"Comprend des cellules à dopamine liées à la motivation, et des zones qui aident à contrôler la douleur et la vigilance."
+],
+"RN": [
+"Noyau rouge",
+"Aide à coordonner le mouvement, en lien avec le cervelet."
+],
+"SN": [
+"Substance noire",
+"Produit la dopamine, nécessaire à des mouvements fluides. Ces cellules disparaissent dans la maladie de Parkinson."
+],
+"SC": [
+"Colliculus supérieur",
+"Tourne les yeux et la tête vers ce qui attire notre attention."
+],
+"IC": [
+"Colliculus inférieur",
+"Un relais majeur du son."
+],
+"PnBa": [
+"Pont, partie avant",
+"Relaie les signaux du cortex vers le cervelet."
+],
+"PnTg": [
+"Pont, partie arrière",
+"Participe à la respiration, au sommeil, aux mouvements du visage et à la vigilance. Comprend la principale source de noradrénaline, libérée sous l’effet du stress."
+],
+"MoPy": [
+"Moelle allongée, pyramides",
+"Transporte les commandes de mouvement du cortex vers la moelle épinière. La plupart des fibres changent de côté ici."
+],
+"MoTg": [
+"Moelle allongée, partie arrière",
+"Contrôle des fonctions vitales comme la respiration, le rythme cardiaque et la pression artérielle."
+],
+"IO": [
+"Olive inférieure",
+"Envoie au cervelet des signaux qui nous aident à apprendre des mouvements."
+],
+"CBL": [
+"Cervelet, hémisphère externe",
+"Affine le mouvement et participe aussi à la pensée et au langage."
+],
+"CBPV": [
+"Cervelet, zone intermédiaire",
+"Aide à contrôler les bras et les jambes."
+],
+"CBV": [
+"Cervelet, vermis",
+"La ligne médiane du cervelet. Contrôle la posture et l’équilibre, et est lié à l’émotion."
+],
+"CbDN": [
+"Noyaux profonds du cervelet",
+"La principale sortie du cervelet."
+],
+"FWM": [
+"Substance blanche cérébrale",
+"Des faisceaux de fibres qui relient les aires du cerveau entre elles."
+],
+"cc": [
+"Corps calleux",
+"Le plus grand pont de fibres entre les deux moitiés du cerveau."
+],
+"ac": [
+"Commissure antérieure",
+"Un petit pont entre les deux moitiés, qui relie surtout les lobes temporaux et les aires de l’odorat."
+],
+"fx": [
+"Fornix",
+"La principale voie de sortie de l’hippocampe. Importante pour la mémoire."
+],
+"mtt": [
+"Faisceau mamillo-thalamique",
+"Relie l’hypothalamus au thalamus dans un circuit de la mémoire."
+],
+"olt": [
+"Tractus olfactif",
+"Transporte les signaux olfactifs du bulbe olfactif vers le cerveau."
+],
+"or": [
+"Radiations optiques",
+"Transportent les signaux visuels du thalamus vers le cortex visuel."
+],
+"ot": [
+"Tractus optique",
+"Transporte les signaux des yeux vers le thalamus."
+],
+"cpd": [
+"Pédoncule cérébral",
+"Transporte les signaux de mouvement du cortex vers le tronc cérébral et la moelle épinière."
+],
+"scp": [
+"Pédoncule cérébelleux supérieur",
+"La principale voie de sortie du cervelet."
+],
+"mcp": [
+"Pédoncule cérébelleux moyen",
+"La principale voie d’entrée du pont vers le cervelet."
+],
+"icp": [
+"Pédoncule cérébelleux inférieur",
+"Transporte vers le cervelet les signaux d’équilibre et de position du corps."
+],
+"HWM": [
+"Substance blanche du rhombencéphale",
+"Des faisceaux de fibres dans le cervelet et la partie basse du tronc cérébral."
+],
+"aLV": [
+"Ventricule latéral, corne frontale",
+"Un espace rempli de liquide cérébrospinal, qui amortit le cerveau et évacue les déchets."
+],
+"bLV": [
+"Ventricule latéral, corps",
+"Un espace rempli de liquide cérébrospinal, qui amortit le cerveau et évacue les déchets."
+],
+"xLV": [
+"Ventricule latéral, atrium",
+"La jonction où se rejoignent les parties du ventricule latéral. Rempli de liquide cérébrospinal."
+],
+"pLV": [
+"Ventricule latéral, corne occipitale",
+"Un espace rempli de liquide cérébrospinal qui s’étend dans le lobe occipital."
+],
+"iLV": [
+"Ventricule latéral, corne temporale",
+"Un espace rempli de liquide cérébrospinal qui s’étend dans le lobe temporal."
+],
+"3V": [
+"Troisième ventricule",
+"Un espace étroit rempli de liquide cérébrospinal, entre les deux moitiés du thalamus."
+],
+"Aq": [
+"Aqueduc du mésencéphale",
+"Le canal étroit qui relie le troisième et le quatrième ventricule."
+],
+"4V": [
+"Quatrième ventricule",
+"Un espace rempli de liquide cérébrospinal, entre le tronc cérébral et le cervelet."
+],
+"cec": [
+"Canal central",
+"Un fin canal qui prolonge le quatrième ventricule vers la moelle épinière."
+]
+},
+"notes": [
+"En moyenne, l’hippocampe est un peu plus petit chez les personnes dépressives, surtout chez celles qui ont des épisodes répétés.",
+"En moyenne, le cortex orbitofrontal est un peu plus mince chez les adultes dépressifs.",
+"En moyenne, le cingulum antérieur et le cingulum postérieur sont un peu plus minces chez les adultes dépressifs.",
+"En moyenne, l’insula est un peu plus mince chez les adultes dépressifs.",
+"En moyenne, le cortex du lobe temporal est un peu plus mince chez les adultes dépressifs.",
+"Les connexions au sein du réseau du mode par défaut, qui inclut cette région, sont en moyenne plus fortes chez les personnes dépressives.",
+"Testé comme cible de la stimulation cérébrale profonde dans la dépression sévère. Une petite étude initiale semblait prometteuse, mais un essai contrôlé ultérieur n’a trouvé aucun bénéfice significatif par rapport à une stimulation fictive.",
+"La partie externe de l’habénula a été associée à la dépression majeure et à la manière dont le cerveau gère les expériences négatives.",
+"Plus active, en moyenne, quand les personnes atteintes d’un trouble anxieux ou d’un TSPT traitent des émotions négatives. Observé plus souvent dans l’anxiété sociale et les phobies spécifiques que dans le TSPT.",
+"Plus active, en moyenne, quand les personnes atteintes d’un trouble anxieux ou d’un TSPT traitent des émotions négatives. Observé plus souvent dans l’anxiété sociale et les phobies spécifiques que dans le TSPT.",
+"En moyenne, plus petit chez les personnes atteintes de TSPT que chez celles qui ont aussi vécu un traumatisme sans développer de TSPT.",
+"Moins active, en moyenne, quand les personnes atteintes de TSPT traitent des émotions négatives.",
+"En moyenne, cette structure est plus petite chez les personnes atteintes de schizophrénie.",
+"En moyenne, le globus pallidus est plus grand chez les personnes atteintes de schizophrénie.",
+"En moyenne, le cervelet a moins de substance grise chez les personnes atteintes de schizophrénie.",
+"En moyenne, un peu plus petit chez les adultes atteints de trouble obsessionnel-compulsif. La différence était plus grande chez les personnes sous traitement médicamenteux.",
+"En moyenne, un peu plus grand chez les adultes atteints de trouble obsessionnel-compulsif. La différence était plus grande chez les personnes sous traitement médicamenteux.",
+"En moyenne, le thalamus est plus grand chez les enfants atteints de trouble obsessionnel-compulsif qui ne prennent pas de médicament.",
+"En moyenne, cette structure est un peu plus petite chez les personnes atteintes de TDAH. Les différences étaient plus nettes chez les enfants et non significatives chez les adultes.",
+"Le cortex préfrontal est très sensible au stress. Même un stress léger que nous ne pouvons pas contrôler peut vite affaiblir ses capacités.",
+"Dans une étude, les citadins avaient une réponse plus forte de l’amygdale au stress social. Dans une autre, l’activité de l’amygdale a baissé après une marche d’une heure en forêt, mais pas après une marche le long d’une rue animée.",
+"Dans une étude, le fait de grandir en ville était associé à une réponse différente au stress social dans l’avant du cingulum antérieur.",
+"Dans une étude, une marche de 90 minutes dans la nature a réduit les ruminations négatives et l’activité de cette zone. Une marche en ville, non.",
+"Partie du réseau central du cerveau qui maintient la température du corps stable.",
+"Chez des volontaires en bonne santé, une heure à 50 °C a modifié l’activité de cette zone et affaibli ses connexions avec plusieurs autres régions.",
+"Chez des hommes en bonne santé, une heure à 50 °C a modifié la coordination de l’activité dans cette zone, du côté gauche.",
+"Chez des hommes en bonne santé, une heure à 50 °C a réduit la coordination de l’activité dans cette zone, du côté gauche.",
+"Chez des volontaires en bonne santé, une heure à 50 °C a affaibli la connexion entre cette zone et le cingulum postérieur et le précunéus.",
+"Moins de substance grise dans cette zone a été observée dans six groupes de troubles : schizophrénie, trouble bipolaire, dépression, addiction, trouble obsessionnel-compulsif et anxiété.",
+"Dans une revue, la plupart des études ont trouvé un cortex plus mince chez les personnes plus exposées à la pollution de l’air, surtout dans les aires préfrontales, temporales et le précunéus."
+],
+"topics": {
+"heat": {
+"title": "Chaleur",
+"text": "Les fortes chaleurs sont associées à davantage de personnes ayant besoin de soins pour leur santé mentale.",
+"brain": "En rouge : régions impliquées dans le contrôle de la température du corps, ou qui ont changé dans de petites études en laboratoire chez des personnes en bonne santé exposées à la chaleur.",
+"findings": [
+"Dans une revue d’études, les consultations et hospitalisations pour maladie mentale étaient environ 10 % plus nombreuses pendant les canicules qu’à d’autres moments.",
+"À Berne, en Suisse, les hospitalisations pour maladie mentale augmentaient de 4 % pour chaque hausse de 10 °C de la température journalière. La hausse était plus forte pour la schizophrénie, de 10 %.",
+"Au Bangladesh, un temps plus chaud au cours des deux mois précédents était associé à plus d’anxiété."
+]
+},
+"floods": {
+"title": "Inondations",
+"text": "Les effets d’une inondation sur la santé mentale peuvent durer des années.",
+"findings": [
+"Dans une revue d’études, la probabilité de TSPT était environ trois fois plus élevée chez les personnes ayant vécu une inondation. Celle de dépression et d’anxiété était plus de deux fois plus élevée.",
+"Au Bangladesh, les personnes ayant vécu une inondation au cours de l’année précédente avaient plus de risques de dépression et d’anxiété."
+]
+},
+"storms": {
+"title": "Tempêtes",
+"text": "Les ouragans et les typhons peuvent être traumatisants, et les tempêtes plus fortes laissent souvent plus de personnes atteintes de TSPT.",
+"findings": [
+"Dans 39 études, environ 18 % des personnes ayant survécu à un ouragan ou à un typhon avaient un TSPT.",
+"Aux États-Unis, les ouragans et les inondations étaient associés à plus de dépression et de stress post-traumatique. Aucun lien clair n’a été trouvé pour l’anxiété."
+]
+},
+"wildfires": {
+"title": "Feux de forêt",
+"text": "Perdre son logement, ou craindre pour sa vie, peut affecter la santé mentale longtemps après l’extinction du feu.",
+"findings": [
+"Une revue de 63 études a trouvé des taux plus élevés de TSPT, de dépression et d’anxiété après des feux de forêt, chez les adultes comme chez les enfants. Certains effets ont duré des années.",
+"Six mois après un incendie meurtrier en Californie, les personnes directement exposées avaient un risque plus élevé, surtout de TSPT et de dépression."
+]
+},
+"drought": {
+"title": "Sécheresse",
+"text": "La sécheresse s’installe lentement. Elle touche souvent les gens par la perte de revenus et l’obligation de partir.",
+"findings": [
+"Des personnes vulnérables vivant une sécheresse ont décrit de l’inquiétude, du désespoir et de l’isolement.",
+"Une revue a trouvé le plus d’arguments pour des effets passant par les problèmes d’argent et la migration.",
+"En Australie rurale, une sécheresse plus longue était associée à plus de détresse chez les femmes de 40 à 54 ans, mais pas chez les femmes plus âgées ni chez les hommes."
+]
+},
+"air": {
+"title": "Pollution de l’air",
+"text": "La combustion des énergies fossiles et les feux de forêt polluent l’air. La pollution pourrait aussi affecter la santé mentale.",
+"brain": "En rouge : régions où plusieurs études d’imagerie cérébrale ont trouvé un cortex plus mince chez les personnes plus exposées à la pollution de l’air.",
+"findings": [
+"Dans une revue, la probabilité de dépression était environ 10 % plus élevée pour chaque hausse de 10 µg/m³ de particules fines (PM2,5) sur le long terme.",
+"Chez l’enfant, les études d’imagerie cérébrale sur la pollution de l’air ne concordent pas, il est donc trop tôt pour conclure."
+]
+},
+"winter": {
+"title": "Hivers sombres",
+"text": "Certaines personnes deviennent dépressives chaque hiver, quand les jours sont courts. C’est ce qu’on appelle la dépression saisonnière (trouble affectif saisonnier). Elle dépend de la lumière du jour et de la saison, pas du changement climatique.",
+"findings": [
+"Elle est plus fréquente loin de l’équateur. Dans 24 études utilisant un questionnaire, environ 5 % des personnes étaient touchées."
+]
+},
+"worry": {
+"title": "Inquiétude climatique",
+"text": "S’inquiéter du changement climatique est courant et compréhensible. Ce n’est pas une maladie mentale.",
+"findings": [
+"Dans une enquête auprès de jeunes de nombreux pays, 59 % étaient très ou extrêmement inquiets du changement climatique. Plus de 45 % disaient que cela affectait leur vie quotidienne.",
+"Au Royaume-Uni, l’inquiétude climatique était associée à une moins bonne santé mentale chez les jeunes adultes, mais beaucoup moins une fois pris en compte la solitude, les soucis d’argent et d’autres sources de stress."
+]
+},
+"depression": {
+"title": "Dépression",
+"of": "à la dépression",
+"text": "Régions qui diffèrent, en moyenne, entre les personnes avec et sans dépression."
+},
+"anxiety": {
+"title": "Anxiété",
+"of": "à l’anxiété",
+"text": "Régions qui réagissent plus fortement aux émotions négatives dans les troubles anxieux."
+},
+"ptsd": {
+"title": "TSPT",
+"of": "au TSPT",
+"text": "Régions qui diffèrent, en moyenne, dans le trouble de stress post-traumatique (TSPT)."
+},
+"schizophrenia": {
+"title": "Schizophrénie",
+"of": "à la schizophrénie",
+"text": "Régions dont la taille diffère, en moyenne."
+},
+"ocd": {
+"title": "TOC",
+"of": "au TOC",
+"text": "Régions qui diffèrent, en moyenne, dans le trouble obsessionnel-compulsif (TOC)."
+},
+"adhd": {
+"title": "TDAH",
+"of": "au TDAH",
+"text": "Régions dont la taille diffère, en moyenne, surtout chez l’enfant (trouble du déficit de l’attention avec ou sans hyperactivité)."
+},
+"across": {
+"title": "Entre troubles",
+"text": "Régions avec moins de substance grise dans plusieurs troubles mentaux."
+},
+"stress": {
+"title": "Stress",
+"text": "Comment le stress agit sur la partie du cerveau qui nous sert à planifier et à nous concentrer."
+},
+"nature": {
+"title": "Ville et nature",
+"text": "De petites études sur la manière dont les lieux où nous vivons et marchons peuvent influencer le cerveau."
+}
+}
+}

@@ -20,6 +20,8 @@
 .ba-panel h2 { margin:22px 0 8px; font-size:15px; }
 .ba-panel p { margin:0 0 12px; font-size:14px; }
 .ba-panel a { color:var(--link); }
+.ba-lang { display:flex; justify-content:flex-end; align-items:center; gap:.5rem; margin:-6px 0 10px; font-size:13px; color:var(--soft); }
+.ba-lang select { width:auto; padding:3px 6px; font:inherit; color:var(--ink); background:#fff; border:1px solid #b5bbbf; border-radius:4px; }
 .ba-panel input { width:100%; margin:0 0 .8rem; padding:7px 10px; font:inherit; border:1px solid #b5bbbf; border-radius:4px; box-shadow:none; box-sizing:border-box; }
 #ba-topic-info:not(:empty) { margin-top:18px; padding-top:2px; border-top:1px solid var(--line); }
 #ba-topic-info h2 { margin-top:14px; }

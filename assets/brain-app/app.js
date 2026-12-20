@@ -11,8 +11,98 @@ const layerOf = r => CORTEX.has(r.g) || r.g === 'cerebellum' ? 'cortex'
   : r.g === 'tracts' || r.g === 'ventricles' ? r.g : 'deep';
 
 const layers = { cortex: true, deep: true, tracts: false, ventricles: false };
-let leftOnly = false, selected = null, topic = null, via = null, data, draw = () => {}, focusView = () => {};
+let failed = false, leftOnly = false, selected = null, topic = null, via = null, data, draw = () => {}, focusView = () => {};
 const byCode = new Map(), meshes = [];
+
+/* ---------- languages ----------
+   English lives in data.json and the page itself. Other languages are in i18n/<code>.json. */
+const LANGS = ['en', 'pt', 'es', 'fr', 'sw'];
+const EN = {
+  noMatch: 'No region matches that. Try a shorter word.',
+  onBrain: 'On the brain',
+  notStudied: 'These studies did not look at the brain itself.',
+  noRegions: 'These studies did not look at the brain, so no regions are marked.',
+  regionsToShow: 'Regions to show',
+  direct: 'Studied directly',
+  linkedClimate: 'Weather and climate linked to it',
+  whole: 'Show the whole brain',
+  inRed: 'Regions in red ({n})',
+  back: 'Back to all regions',
+  atlas: 'Atlas name: {name} ({code})',
+  research: 'What research has found',
+  averages: 'These are averages across groups. They cannot tell you about any one person.',
+  noNotes: 'This app has no research notes for this region yet.',
+  no3d: 'The 3D brain could not load in this browser. You can still use the list of regions.',
+  noApp: 'The app could not load. Please reload the page.',
+  redStress: 'In red: regions that are sensitive to stress, whatever the cause.',
+  redNature: 'In red: regions studied in relation to cities and nature.',
+  redAcross: 'In red: regions linked to several mental health conditions.',
+  redLinked: 'In red: regions linked to {name}.',
+  redVia: 'In red: regions linked to {name} in other studies, whatever the cause.',
+};
+let lang = 'en', ui = EN;
+const tr = (k, vars = {}) => (ui[k] || EN[k]).replace(/\{(\w+)\}/g, (_, v) => vars[v]);
+const pageEN = {};                                   // the page's own English texts, read once
+for (const n of document.querySelectorAll('[data-i18n]')) pageEN[n.dataset.i18n] = n.textContent;
+for (const n of document.querySelectorAll('[data-i18n-html]')) pageEN[n.dataset.i18nHtml] = n.innerHTML;
+for (const n of document.querySelectorAll('[data-i18n-ph]')) pageEN[n.dataset.i18nPh] = n.placeholder;
+for (const n of document.querySelectorAll('[data-i18n-aria]')) pageEN[n.dataset.i18nAria] = n.getAttribute('aria-label');
+
+function pickLang() {
+  const ok = c => LANGS.includes(c) && c;
+  const q = new URLSearchParams(location.search).get('lang');
+  let saved = null;
+  try { saved = localStorage.getItem('ba-lang'); } catch (e) {}
+  return ok(q) || ok(saved) || ok((navigator.language || '').slice(0, 2).toLowerCase()) || 'en';
+}
+
+async function setLang(code) {
+  let t = {};
+  if (code !== 'en') {
+    const res = await fetch(new URL(`i18n/${code}.json?v=1`, base));
+    if (!res.ok) throw new Error(code + '.json ' + res.status);
+    t = await res.json();
+  }
+  lang = code;
+  ui = { ...EN, ...(t.ui || {}) };
+  const page = k => (t.ui && t.ui[k]) || pageEN[k];
+  document.documentElement.lang = code;
+  $('brain-app').lang = code;
+  $('ba-lang').value = code;
+  for (const n of document.querySelectorAll('[data-i18n]')) n.textContent = page(n.dataset.i18n);
+  for (const n of document.querySelectorAll('[data-i18n-html]')) n.innerHTML = page(n.dataset.i18nHtml);
+  for (const n of document.querySelectorAll('[data-i18n-ph]')) n.placeholder = page(n.dataset.i18nPh);
+  for (const n of document.querySelectorAll('[data-i18n-aria]')) n.setAttribute('aria-label', page(n.dataset.i18nAria));
+  for (const r of data.regions) {
+    const x = t.regions && t.regions[r.ac];
+    [r.title, r.text] = x || [r.en.title, r.en.text];
+  }
+  for (const g of data.groups) g.title = (t.groups && t.groups[g.id]) || g.en;
+  data.notes.forEach((n, i) => { n.text = (t.notes && t.notes[i]) || n.en; });
+  for (const tp of data.topics) {
+    const x = (t.topics && t.topics[tp.id]) || {};
+    tp.title = x.title || tp.en.title;
+    tp.text = x.text || tp.en.text;
+    tp.of = x.of || null;
+    if (tp.en.brain) tp.brain = x.brain || tp.en.brain;
+    (tp.findings || []).forEach((f, i) => { f.text = (x.findings && x.findings[i]) || tp.en.findings[i]; });
+  }
+}
+
+/* Keep the English texts so we can switch back. */
+function keepEnglish() {
+  for (const r of data.regions) r.en = { title: r.title, text: r.text };
+  for (const g of data.groups) g.en = g.title;
+  for (const n of data.notes) n.en = n.text;
+  for (const t of data.topics) t.en = { title: t.title, text: t.text, brain: t.brain, findings: (t.findings || []).map(f => f.text) };
+}
+
+function renderChips() {
+  $('ba-climate').replaceChildren(); $('ba-mind').replaceChildren();
+  for (const t of data.topics) {
+    $(t.group === 'climate' ? 'ba-climate' : 'ba-mind').append(chip(t.id, () => setTopic(t.id)));
+  }
+}
 
 const el = (tag, props = {}, ...kids) => {
   const n = Object.assign(document.createElement(tag), props);
@@ -33,11 +123,11 @@ function renderList() {
   const q = $('ba-search').value.trim().toLowerCase(), box = $('ba-list');
   box.replaceChildren();
   if (q) {
-    const hits = data.regions.filter(r => (r.title + ' ' + r.name + ' ' + r.ac + ' ' + r.text).toLowerCase().includes(q));
+    const hits = data.regions.filter(r => (r.title + ' ' + r.name + ' ' + r.ac + ' ' + r.text + ' ' + r.en.title).toLowerCase().includes(q));
     const inName = r => (r.title + ' ' + r.name).toLowerCase().includes(q) ? 0 : 1;
     hits.sort((a, b) => inName(a) - inName(b));
     box.append(hits.length ? el('ul', { className: 'ba-regions' }, ...hits.map(regionButton))
-      : el('p', { textContent: 'No region matches that. Try a shorter word.' }));
+      : el('p', { textContent: tr('noMatch') }));
     return;
   }
   for (const g of data.groups) {
@@ -69,10 +159,14 @@ function setTopic(id, link) {
   topic = topic === id && !link ? null : id;
   const t = topic && topicOf(topic);
   via = link || (t && !topicCodes(topic).size && t.via && t.via[0]) || null;
+  renderTopic();
+}
+
+function renderTopic() {
   for (const b of document.querySelectorAll('.ba-topics [data-topic]')) pressed(b, b.dataset.topic === topic);
   const box = $('ba-topic-info');
   box.replaceChildren();
-  if (t) showTopic(t, box);
+  if (topic) showTopic(topicOf(topic), box);
   paint();
 }
 
@@ -81,11 +175,11 @@ function redText() {
   if (!topic || !litCodes().size) return '';
   const t = topicOf(via || topic);
   if (t.brain) return t.brain;
-  if (t.id === 'stress') return 'In red: regions that are sensitive to stress, whatever the cause.';
-  if (t.id === 'nature') return 'In red: regions studied in relation to cities and nature.';
-  if (t.id === 'across') return 'In red: regions linked to several mental health conditions.';
-  const name = /^[A-Z]{2}/.test(t.title) ? t.title : t.title.toLowerCase();
-  return `In red: regions linked to ${name}${via ? ' in other studies, whatever the cause' : ''}.`;
+  if (t.id === 'stress') return tr('redStress');
+  if (t.id === 'nature') return tr('redNature');
+  if (t.id === 'across') return tr('redAcross');
+  const name = t.of || (/^[A-Z]{2}/.test(t.title) ? t.title : t.title.toLocaleLowerCase(lang));   // t.of: the name with its article, if the language needs one
+  return tr(via ? 'redVia' : 'redLinked', { name });
 }
 
 function showTopic(t, box) {
@@ -95,17 +189,17 @@ function showTopic(t, box) {
     box.append(el('div', { className: 'ba-note' }, el('p', { textContent: f.text }), refLinks(f.refs)));
   }
   if (t.group === 'climate') {
-    box.append(el('h3', { textContent: 'On the brain' }));
+    box.append(el('h3', { textContent: tr('onBrain') }));
     if (via) {
-      box.append(el('p', { textContent: (direct ? '' : 'These studies did not look at the brain itself. ') + redText() }));
+      box.append(el('p', { textContent: (direct ? '' : tr('notStudied') + ' ') + redText() }));
     } else {
-      box.append(el('p', { textContent: direct ? t.brain : 'These studies did not look at the brain, so no regions are marked.' }));
+      box.append(el('p', { textContent: direct ? t.brain : tr('noRegions') }));
     }
     if (t.via.length > (direct ? 0 : 1)) {
       const row = el('div', { className: 'ba-topics', role: 'group' });
-      row.setAttribute('aria-label', 'Regions to show');
+      row.setAttribute('aria-label', tr('regionsToShow'));
       if (direct) {
-        const b = el('button', { type: 'button', textContent: 'Studied directly' });
+        const b = el('button', { type: 'button', textContent: tr('direct') });
         pressed(b, !via);
         b.onclick = () => { setTopic(null); setTopic(t.id); };
         row.append(b);
@@ -121,16 +215,16 @@ function showTopic(t, box) {
   } else {
     const linked = data.topics.filter(c => (c.via || []).includes(t.id));
     if (linked.length) {
-      box.append(el('h3', { textContent: 'Weather and climate linked to it' }),
+      box.append(el('h3', { textContent: tr('linkedClimate') }),
         el('div', { className: 'ba-topics' }, ...linked.map(c => chip(c.id, () => setTopic(c.id, t.id)))));
     }
   }
-  const all = el('button', { type: 'button', className: 'ba-back', textContent: 'Show the whole brain' });
+  const all = el('button', { type: 'button', className: 'ba-back', textContent: tr('whole') });
   all.onclick = () => { setTopic(null); document.querySelector('.ba-topics button').focus(); };
   if (codes.size) {
     const rs = data.regions.filter(r => codes.has(r.ac));
     box.append(el('details', { className: 'ba-group', open: rs.length <= 8 },
-      el('summary', { textContent: `Regions in red (${rs.length})` }),
+      el('summary', { textContent: tr('inRed', { n: rs.length }) }),
       el('ul', { className: 'ba-regions' }, ...rs.map(regionButton))), all);
   }
 }
@@ -150,13 +244,13 @@ function select(code, scroll) {
   $('ba-home').hidden = !!r;
   box.hidden = !r;
   box.replaceChildren();
-  history.replaceState(null, '', r ? '#' + encodeURIComponent(code) : location.pathname);
+  history.replaceState(null, '', location.pathname + location.search + (r ? '#' + encodeURIComponent(code) : ''));
   if (r) {
-    const back = el('button', { type: 'button', className: 'ba-back', textContent: 'Back to all regions' });
+    const back = el('button', { type: 'button', className: 'ba-back', textContent: tr('back') });
     back.onclick = () => select(null);
     box.append(back, el('h1', { textContent: r.title }),
-      el('p', { className: 'ba-official', textContent: `Atlas name: ${r.name} (${r.ac})` }),
-      el('p', { textContent: r.text }), el('h2', { textContent: 'What research has found' }));
+      el('p', { className: 'ba-official', textContent: tr('atlas', { name: r.name, code: r.ac }) }),
+      el('p', { textContent: r.text }), el('h2', { textContent: tr('research') }));
     const notes = data.notes.filter(n => n.regions.includes(code))
       .sort((a, b) => [topic, via].includes(b.topic) - [topic, via].includes(a.topic));
     for (const n of notes) {
@@ -165,8 +259,7 @@ function select(code, scroll) {
         el('p', { textContent: n.text }), refLinks(n.refs)));
     }
     box.append(el('p', { className: 'ba-small', textContent: notes.length
-      ? 'These are averages across groups. They cannot tell you about any one person.'
-      : 'This app has no research notes for this region yet.' }));
+      ? tr('averages') : tr('noNotes') }));
     $('ba-panel').scrollTop = 0;
     if (scroll) {
       focusView(r);
@@ -318,13 +411,23 @@ async function build3D() {
 /* ---------- start ---------- */
 async function start() {
   if (EMBED) document.head.append(el('base', { target: '_blank' }));
-  const res = await fetch(new URL('data.json?v=5', base));
+  const res = await fetch(new URL('data.json?v=6', base));
   if (!res.ok) throw new Error('data.json ' + res.status);
   data = await res.json();
   data.regions.forEach(r => byCode.set(r.ac, r));
-  for (const t of data.topics) {
-    $(t.group === 'climate' ? 'ba-climate' : 'ba-mind').append(chip(t.id, () => setTopic(t.id)));
-  }
+  keepEnglish();
+  try { await setLang(pickLang()); } catch (err) { console.error(err); await setLang('en'); }
+  renderChips();
+  $('ba-lang').onchange = async e => {
+    const code = e.target.value;
+    try { await setLang(code); } catch (err) { console.error(err); return; }
+    try { localStorage.setItem('ba-lang', code); } catch (e) {}
+    const u = new URL(location.href);
+    if (u.searchParams.has('lang')) { u.searchParams.set('lang', code); history.replaceState(null, '', u); }
+    if (!$('ba-status').hidden && failed) $('ba-status').textContent = tr('no3d');
+    renderChips(); renderList(); renderTopic();
+    if (selected) select(selected);
+  };
   $('ba-search').oninput = renderList;
   renderList();
   for (const b of document.querySelectorAll('[data-layer]')) {
@@ -340,12 +443,13 @@ async function start() {
     $('ba-status').hidden = true;
   } catch (err) {
     console.error(err);
-    $('ba-status').textContent = 'The 3D brain could not load in this browser. You can still use the list of regions.';
+    failed = true;
+    $('ba-status').textContent = tr('no3d');
   }
   const code = decodeURIComponent(location.hash.slice(1));
   if (byCode.has(code)) select(code, true); else setTopic(START_TOPIC);
 }
 start().catch(err => {
   console.error(err);
-  $('ba-status').textContent = 'The app could not load. Please reload the page.';
+  $('ba-status').textContent = tr('noApp');
 });
