@@ -1,46 +1,47 @@
 /* Brain App. All rules start with .ba so nothing else on the site changes. */
 .ba { --ink:#33373b; --soft:#62696f; --line:#dfe2e4; --accent:#c8401f; --link:#1f6680;
-  display:grid; grid-template-columns:minmax(0,1fr) 23.5rem; height:calc(100vh - 5.2rem); min-height:34rem; margin-bottom:3rem; color:var(--ink); }
+  display:grid; grid-template-columns:minmax(0,1fr) 360px; height:calc(100vh - 5.2rem); min-height:34rem; margin-bottom:3rem; color:var(--ink); }
 .ba [hidden] { display:none !important; }
 .ba-stage { position:relative; min-width:0; background:#f4f5f5; overflow:hidden; }
 .ba-stage canvas { display:block; width:100%; height:100%; cursor:grab; touch-action:none; }
 .ba-stage canvas:active { cursor:grabbing; }
-.ba-tip { position:absolute; left:0; top:0; padding:.3rem .6rem; background:#fff; border:1px solid var(--line); border-radius:4px; font-size:.85rem; pointer-events:none; white-space:nowrap; }
+.ba-tip { position:absolute; left:0; top:0; padding:.3rem .6rem; background:#fff; border:1px solid var(--line); border-radius:4px; font-size:13px; pointer-events:none; white-space:nowrap; }
 .ba-status { position:absolute; inset:45% 1rem auto; margin:0; text-align:center; color:var(--soft); }
 .ba-tools { position:absolute; left:1rem; right:1rem; bottom:1rem; display:flex; flex-wrap:wrap; gap:.4rem; justify-content:center; pointer-events:none; }
 .ba button { font:inherit; color:inherit; cursor:pointer; }
-.ba-tools button, .ba-topics button { pointer-events:auto; padding:.4rem .75rem; font-size:.85rem; background:#fff; border:1px solid #c5cacd; border-radius:4px; }
+.ba-tools button, .ba-topics button { pointer-events:auto; padding:5px 10px; font-size:13px; background:#fff; border:1px solid #c5cacd; border-radius:4px; }
 .ba-tools button[aria-pressed=true] { background:#4a5157; border-color:#4a5157; color:#fff; }
 .ba-topics { display:flex; flex-wrap:wrap; gap:.4rem; }
 .ba-topics button[aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:#fff; }
 .ba button:focus-visible, .ba input:focus-visible, .ba a:focus-visible, .ba summary:focus-visible { outline:3px solid #2b7f9e; outline-offset:2px; }
-.ba-panel { overflow-y:auto; padding:1.5rem; border-left:1px solid var(--line); font-size:1rem; line-height:1.55; }
-.ba-panel h1 { margin:0 0 .6rem; font-size:1.5rem; }
-.ba-panel h2 { margin:1.6rem 0 .6rem; font-size:1.05rem; }
-.ba-panel p { margin:0 0 .8rem; font-size:1rem; }
+.ba-panel { overflow-y:auto; padding:22px; border-left:1px solid var(--line); font-size:14px; line-height:1.6; }
+.ba-panel h1 { margin:0 0 8px; font-size:21px; }
+.ba-panel h2 { margin:22px 0 8px; font-size:15px; }
+.ba-panel p { margin:0 0 12px; font-size:14px; }
 .ba-panel a { color:var(--link); }
-.ba-panel input { width:100%; margin:0 0 .8rem; padding:.55rem .7rem; font:inherit; border:1px solid #b5bbbf; border-radius:4px; box-shadow:none; box-sizing:border-box; }
+.ba-panel input { width:100%; margin:0 0 .8rem; padding:7px 10px; font:inherit; border:1px solid #b5bbbf; border-radius:4px; box-shadow:none; box-sizing:border-box; }
 #ba-topic-info { margin-top:.9rem; }
 .ba-group { margin:0; border-top:1px solid var(--line); }
-.ba-group summary, .ba-about summary { padding:.55rem 0; cursor:pointer; }
+.ba-group summary, .ba-about summary { padding:7px 0; font-size:14px; cursor:pointer; }
 .ba-regions { list-style:none; margin:0 0 .6rem; padding:0; }
-.ba-regions li { margin:0; }
-.ba-regions button { display:flex; gap:.6rem; align-items:baseline; width:100%; padding:.4rem .3rem; text-align:left; background:none; border:0; border-radius:4px; }
+.ba-regions li { margin:0; font-size:14px; }
+.ba-regions button { display:flex; gap:.6rem; align-items:baseline; width:100%; padding:5px 4px; text-align:left; background:none; border:0; border-radius:4px; }
 .ba-regions button:hover { background:#eef1f2; }
 .ba-dot { flex:none; width:.65rem; height:.65rem; border-radius:50%; }
 .ba-about { margin-top:1.4rem; border-top:1px solid var(--line); }
-.ba-about p { font-size:.9rem; overflow-wrap:anywhere; }
+.ba-about p { font-size:13px; overflow-wrap:anywhere; }
 .ba-back { padding:0; margin:0 0 1.1rem; background:none; border:0; color:var(--link) !important; text-decoration:underline; text-underline-offset:3px; }
 .ba-official { color:var(--soft); }
 .ba-note { margin:0 0 1.1rem; }
-.ba-note h3 { margin:0 0 .2rem; font-size:1rem; }
+.ba-note h3 { margin:0 0 2px; font-size:14px; }
 .ba-note p { margin:0; }
-.ba-note .ba-refs { margin-top:.25rem; font-size:.85rem; }
-.ba-small { font-size:.9rem !important; color:var(--soft); }
+.ba-note .ba-refs { margin-top:3px; font-size:13px; }
+.ba-small { font-size:13px !important; color:var(--soft); }
 @media (max-width:56rem) {
   .ba { display:block; height:auto; min-height:0; }
   .ba-stage { height:62vh; min-height:22rem; }
   .ba-panel { border-left:0; padding:1.25rem 1rem; overflow:visible; }
   .ba-tools { left:.5rem; right:.5rem; bottom:.5rem; gap:.3rem; }
-  .ba-tools button { padding:.4rem .55rem; font-size:.8rem; }
+  .ba-tools button { padding:6px 9px; }
+  .ba-panel input { font-size:16px; }  /* smaller text makes iPhones zoom in */
 }

@@ -4,30 +4,15 @@ main:
   - title: "About me"
     url: /about-me/
     
-  - title: "Publications"
-    url: https://scholar.google.com.br/citations?user=UhEVsTEAAAAJ&hl=pt-BR
-    
   - title: "#CC&H"
     url: /cc_health/
     
   - title: "Climate Clock"
     url: /climate-clock/    
     
-  - title: "#SciComm"
-    url: /sci-comm/
-
   - title: "Brain App"
     url: /brain-app/
 
-  - title: "ISPM"
-    url: https://www.ispm.unibe.ch/about_us/staff/dos_santos_ferreira_jonathan_vicente/index_eng.html
-    
-  - title: "OCCR"
-    url: https://www.oeschger.unibe.ch/about_us/people/personalpage/index_eng.html?id=864
-
-  - title: "CV-pt"
-    url: http://lattes.cnpq.br/3903769285894597
-    
   # - title: "Talks"
   #  url: /talks/    
   
