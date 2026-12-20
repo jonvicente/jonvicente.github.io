@@ -39,3 +39,8 @@
 @import "vendor/font-awesome/brands";
 @import "vendor/magnific-popup/magnific-popup";
 @import "print";
+
+/* Wider text on all pages: about 2.5 cm from the right edge on a laptop screen */
+@include breakpoint($large) {
+  article.page { padding-right: 70px; }
+}
