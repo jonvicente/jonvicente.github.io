@@ -37,10 +37,18 @@ Since July 2024, I have been a PhD student in Ana M Vicedo-Cabrera's research gr
 </p>
 <hr>
 <p style="font-size:14px; line-height:1.6; color:#444; text-align:justify;">
-<strong>Climate, mental health and the brain</strong> is an interactive 3D app. Explore how heat, floods, wildfires and other weather and climate conditions can affect mental health, and which brain regions are involved. <a href="/brain-app/">Open the Brain App</a>.
+<strong>Climate, mental health and the brain</strong> is an interactive 3D app. Explore how heat, floods, wildfires and other weather and climate conditions can affect mental health, and which brain regions are involved. Drag the brain to turn it, or pick a topic.
 </p>
 
-<p><a href="/brain-app/"><img src="/images/brain-app-preview.jpg" width="2000" height="1086" style="display:block; width:100%; height:auto; border:1px solid #dfe2e4;" alt="Preview of the Brain App: a colourful 3D brain beside a list of weather, climate and mental health topics"></a></p>
+<style>
+.brain-widget { display:block; width:100%; height:520px; margin:0 0 10px; border:1px solid #dfe2e4; }
+@media (max-width:600px) { .brain-widget { height:640px; } }
+</style>
+<iframe class="brain-widget" src="/brain-app/?embed=1" title="Climate, mental health and the brain: interactive 3D app" loading="lazy"></iframe>
+
+<p style="font-size:14px; line-height:1.6; color:#444;">
+<a href="/brain-app/">Open the full app</a>. By Jonathan Vicente dos Santos Ferreira and Lucy Temple. Texts and code were drafted with the help of AI (Claude, by Anthropic).
+</p>
 
 ------
 <p style="font-size:14px; line-height:1.6; color:#444;">

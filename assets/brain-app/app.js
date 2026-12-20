@@ -3,6 +3,7 @@ import * as T from './three.bundle.js';
 
 const $ = id => document.getElementById(id);
 const base = new URL('.', import.meta.url);
+const EMBED = document.documentElement.classList.contains('ba-embed');   // shown inside the homepage
 const START_TOPIC = null;                            // null = whole brain; or a topic id, such as 'heat'
 const ACCENT = 0xd9481f, GREY = 0xc9cccd;
 const CORTEX = new Set(['frontal', 'parietal', 'temporal', 'occipital', 'limbic']);
@@ -169,7 +170,7 @@ function select(code, scroll) {
     $('ba-panel').scrollTop = 0;
     if (scroll) {
       focusView(r);
-      if (matchMedia('(max-width:56rem)').matches) $('ba-stage').scrollIntoView({ block: 'start' });
+      if (!EMBED && matchMedia('(max-width:56rem)').matches) $('ba-stage').scrollIntoView({ block: 'start' });
     }
   }
   paint();
@@ -237,6 +238,10 @@ async function build3D() {
   const target = new T.Vector3(0, 2, 18);
   const controls = new T.OrbitControls(cam, canvas);
   controls.enablePan = false;
+  if (EMBED) {                                         // let the homepage scroll normally
+    controls.enableZoom = false;
+    canvas.style.touchAction = 'pan-y';
+  }
   controls.target.copy(target);
   let queued = false;
   draw = () => {
@@ -246,7 +251,7 @@ async function build3D() {
   };
   controls.addEventListener('change', draw);
 
-  const distance = () => cam.aspect < 1 ? 330 / Math.max(cam.aspect, .6) : 330;
+  const distance = () => 330 * Math.max(1, 1.15 / Math.max(cam.aspect, .6)) * (EMBED ? 1.12 : 1);
   const look = (x, y, z, zoom = 1) => {
     cam.position.copy(new T.Vector3(x, y, z).normalize().multiplyScalar(distance() / zoom).add(target));
     controls.minDistance = 110; controls.maxDistance = 800;
@@ -312,7 +317,8 @@ async function build3D() {
 
 /* ---------- start ---------- */
 async function start() {
-  const res = await fetch(new URL('data.json?v=3', base));
+  if (EMBED) document.head.append(el('base', { target: '_blank' }));
+  const res = await fetch(new URL('data.json?v=5', base));
   if (!res.ok) throw new Error('data.json ' + res.status);
   data = await res.json();
   data.regions.forEach(r => byCode.set(r.ac, r));
