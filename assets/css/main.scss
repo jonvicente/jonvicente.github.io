@@ -45,9 +45,46 @@
   article.page { padding-right: 70px; }
 }
 
-/* Square profile photo */
-.author__avatar img {
+/* Sidebar: photo, name, email button and one row of icons */
+.profile {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 14px 16px;
+  align-items: center;
+  max-width: 420px;
+  color: #494e52;
+}
+.sidebar .profile__photo {
+  display: block;
+  width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius: 0;
+}
+.sidebar .profile__name { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+.sidebar .profile__role { margin: 0; font-size: 13px; line-height: 1.6; color: #6b7379; }
+.profile__links { grid-column: 1 / -1; }
+.profile a { color: #494e52; text-decoration: none; }
+.profile__email {
+  display: block;
+  margin-bottom: 14px;
+  padding: 7px 0;
+  font-size: 13px;
+  text-align: center;
+  border: 1px solid #b9bfc3;
+  border-radius: 4px;
+  &:hover { color: #1f6680; border-color: #1f6680; }
+}
+.profile__icons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  i { font-size: 17px; color: #6b7379; }
+  a:hover i { color: #1f6680; }
+}
+@include breakpoint($large) {
+  .profile { display: block; width: 100%; max-width: 175px; }
+  .profile__text { margin: 14px 0 16px; }
+}
+@include breakpoint(max-width 924px) {
+  .profile__icons a { padding: 8px; }
 }
