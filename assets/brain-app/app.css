@@ -34,6 +34,7 @@
 .ba-regions button:hover { background:#eef1f2; }
 .ba-dot { flex:none; width:.65rem; height:.65rem; border-radius:50%; }
 .ba-about { margin-top:1.4rem; border-top:1px solid var(--line); }
+.ba-about h3 { margin:14px 0 2px; font-size:13px; }
 .ba-about p { font-size:13px; overflow-wrap:anywhere; }
 .ba-back { padding:0; margin:0 0 1.1rem; background:none; border:0; color:var(--link) !important; text-decoration:underline; text-underline-offset:3px; }
 .ba-official { color:var(--soft); }
