@@ -3,6 +3,7 @@ import * as T from './three.bundle.js';
 
 const $ = id => document.getElementById(id);
 const base = new URL('.', import.meta.url);
+const START_TOPIC = 'heat';                          // topic shown when the app opens
 const ACCENT = 0xd9481f, GREY = 0xc9cccd;
 const CORTEX = new Set(['frontal', 'parietal', 'temporal', 'occipital', 'limbic']);
 const layerOf = r => CORTEX.has(r.g) || r.g === 'cerebellum' ? 'cortex'
@@ -56,7 +57,9 @@ function setTopic(id) {
   box.replaceChildren();
   if (topic) {
     const codes = topicCodes(topic);
-    box.append(el('p', { textContent: data.topics.find(t => t.id === topic).text }),
+    const all = el('button', { type: 'button', className: 'ba-back', textContent: 'Show the whole brain' });
+    all.onclick = () => { setTopic(topic); $('ba-topics').querySelector('button').focus(); };
+    box.append(el('p', { textContent: data.topics.find(t => t.id === topic).text }), all,
       el('ul', { className: 'ba-regions' }, ...data.regions.filter(r => codes.has(r.ac)).map(regionButton)));
   }
   paint();
@@ -268,7 +271,7 @@ async function start() {
     $('ba-status').textContent = 'The 3D brain could not load in this browser. You can still use the list of regions.';
   }
   const code = decodeURIComponent(location.hash.slice(1));
-  if (byCode.has(code)) select(code, true); else paint();
+  if (byCode.has(code)) select(code, true); else setTopic(START_TOPIC);
 }
 start().catch(err => {
   console.error(err);
