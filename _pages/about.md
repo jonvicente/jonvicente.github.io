@@ -29,7 +29,7 @@ redirect_from:
 
 BMedSci | MSc - Mental Health and Climate Epidemiology
 ---
-<hr>
+
 <p style="font-size:14px; line-height:1.6; color:#444; text-align:justify;">
 I am a PhD candidate at the University of Bern, Switzerland. I study how climate change affects people's physical and mental health, combining <strong>Climate Epidemiology</strong> with <strong>Mental Health and Psychiatry</strong>.
 </p>
@@ -42,6 +42,9 @@ My PhD looks at the psychological effects of extreme weather and other climate-r
 </p>
 
 <style>
+.page__title { margin-bottom:12px; }
+.page__content > hr:first-of-type { margin:0 0 14px; }
+.page__content > h2 { margin:0 0 18px; padding-bottom:12px; }
 .brain-widget { display:block; width:100%; height:520px; margin:0 0 10px; border:1px solid #dfe2e4; }
 @media (max-width:600px) { .brain-widget { height:640px; } }
 </style>
