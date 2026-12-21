@@ -1,3 +1,14 @@
-<!-- start custom analytics snippet -->
-
+<!-- start custom analytics snippet: GoatCounter (no cookies, no personal data) -->
+{% if site.analytics.goatcounter %}
+<script>
+  // Don't count the Brain App when it is shown inside the homepage, or it would count each homepage visit twice.
+  if (!/[?&]embed/.test(location.search)) {
+    var gc = document.createElement('script');
+    gc.async = true;
+    gc.src = '//gc.zgo.at/count.js';
+    gc.setAttribute('data-goatcounter', 'https://{{ site.analytics.goatcounter }}.goatcounter.com/count');
+    document.head.appendChild(gc);
+  }
+</script>
+{% endif %}
 <!-- end custom analytics snippet -->
