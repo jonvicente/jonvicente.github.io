@@ -73,9 +73,10 @@ social:
 
 # Analytics
 analytics:
-  provider               :  "google-universal" # false (default), "google", "google-universal", "custom"
+  provider               :  "custom" # false (default), "google", "google-universal", "custom"
   google:
     tracking_id          : 
+  goatcounter            :  "jonvicente" # your GoatCounter code: the part before .goatcounter.com
 
 
 # Site Author

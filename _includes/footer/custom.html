@@ -1,3 +1,17 @@
 <!-- start custom footer snippets -->
 <a href="/sitemap/">Sitemap</a>
+{% if site.analytics.goatcounter %}
+<span id="gc-visits" style="margin-left:1em; font-size:.85em; opacity:.7;" hidden></span>
+<script>
+  fetch('https://{{ site.analytics.goatcounter }}.goatcounter.com/counter/TOTAL.json')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !d.count) return;
+      var n = document.getElementById('gc-visits');
+      n.textContent = '\u{1F441} ' + d.count + ' visits';
+      n.hidden = false;
+    })
+    .catch(function () {});
+</script>
+{% endif %}
 <!-- end custom footer snippets -->
