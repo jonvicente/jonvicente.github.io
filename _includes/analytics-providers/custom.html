@@ -1,7 +1,7 @@
 <!-- start custom analytics snippet: GoatCounter (no cookies, no personal data) -->
 {% if site.analytics.goatcounter %}
 <script>
-  // Don't count the Brain App when it is shown inside the homepage, or it would count each homepage visit twice.
+  /* Don't count the Brain App when it is shown inside the homepage, or it would count each homepage visit twice. */
   if (!/[?&]embed/.test(location.search)) {
     var gc = document.createElement('script');
     gc.async = true;
