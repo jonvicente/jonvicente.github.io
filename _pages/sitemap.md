@@ -1,9 +1,10 @@
 ---
-layout: archive
 title: "Sitemap"
 permalink: /sitemap/
 author_profile: true
 ---
+
+{% include page-text-style.html %}
 
 Everything on this site, in one place.
 
@@ -25,5 +26,5 @@ Everything on this site, in one place.
 
 ## Site information
 
-- [Terms and Privacy Policy]({{ site.baseurl }}/terms/)
+- [Privacy Policy]({{ site.baseurl }}/terms/)
 - [XML sitemap]({{ site.baseurl }}/sitemap.xml) for search engines
