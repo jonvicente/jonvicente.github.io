@@ -5,33 +5,25 @@ permalink: /sitemap/
 author_profile: true
 ---
 
-{% include base_path %}
+Everything on this site, in one place.
 
-A list of all the posts and pages found on the site. For you robots out there is an [XML version]({{ base_path }}/sitemap.xml) available for digesting as well.
+## About
 
-<h2>Pages</h2>
-{% for post in site.pages %}
-  {% include archive-single.html %}
-{% endfor %}
+- [Home]({{ site.baseurl }}/): who I am and what I research
+- [About me]({{ site.baseurl }}/about-me/): education, PhD project and memberships
+- [CV (PDF)]({{ site.baseurl }}/files/CV_Jonathan_Vicente_en.pdf)
 
-<h2>Posts</h2>
-{% for post in site.posts %}
-  {% include archive-single.html %}
-{% endfor %}
+## Brain App
 
-{% capture written_label %}'None'{% endcapture %}
+- [Climate, mental health and the brain]({{ site.baseurl }}/brain-app/): explore the brain in 3D, and what research says about weather, climate change and mental health
 
-{% for collection in site.collections %}
-{% unless collection.output == false or collection.label == "posts" %}
-  {% capture label %}{{ collection.label }}{% endcapture %}
-  {% if label != written_label %}
-  <h2>{{ label }}</h2>
-  {% capture written_label %}{{ label }}{% endcapture %}
-  {% endif %}
-{% endunless %}
-{% for post in collection.docs %}
-  {% unless collection.output == false or collection.label == "posts" %}
-  {% include archive-single.html %}
-  {% endunless %}
-{% endfor %}
-{% endfor %}
+## Climate and health
+
+- [Climate Change & Health]({{ site.baseurl }}/cc_health/): direct and indirect effects of climate change on health
+- [Climate Clock]({{ site.baseurl }}/climate-clock/): how long until global warming reaches 1.5°C
+- [Science Communication]({{ site.baseurl }}/sci-comm/): sharing research with the public and policymakers
+
+## Site information
+
+- [Terms and Privacy Policy]({{ site.baseurl }}/terms/)
+- [XML sitemap]({{ site.baseurl }}/sitemap.xml) for search engines
