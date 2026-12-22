@@ -148,6 +148,14 @@ exclude:
   - package.json
   - tmp
   - vendor
+  # Template samples, not published
+  - files/paper1.pdf
+  - files/paper2.pdf
+  - files/paper3.pdf
+  - markdown_generator
+  - talkmap
+  - talkmap.ipynb
+  - talkmap.py
 keep_files:
   - .git
   - .svn
@@ -193,6 +201,11 @@ collections:
 
 # Defaults
 defaults:
+  # Google verification file: keep it online but out of sitemap.xml
+  - scope:
+      path: "files/google2e1e5847ed2834df.html"
+    values:
+      sitemap: false
   # _posts
   - scope:
       path: ""
