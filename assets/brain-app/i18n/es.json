@@ -1,8 +1,39 @@
 {
 "ui": {
-"tourStart": "¿Qué le hace el calor al cerebro?",
-"tourSub": "Visita guiada en 5 pasos",
-"tourGo": "Hacer la visita guiada del calor",
+"tourHeat": "Calor",
+"tourAir": "Contaminación del aire",
+"tourNature": "Naturaleza",
+"tourDisaster": "Después de un desastre",
+"amygdala": "Amígdala",
+"hippocampus": "Hipocampo",
+"n1": "La vida en la ciudad y el estrés",
+"n2": "Una hora en el bosque",
+"n3": "Un paseo más largo por la naturaleza",
+"n4": "Lo que aún no sabemos",
+"nx1": "En un estudio, las personas que vivían en ciudades tenían una respuesta más fuerte de la amígdala al estrés social.",
+"nx2": "En otro estudio, la actividad de la amígdala bajó tras un paseo de una hora por un bosque, pero no tras un paseo por una calle concurrida.",
+"nx3": "En un estudio, un paseo de 90 minutos por la naturaleza redujo el pensamiento negativo repetitivo y la actividad en esta zona. Un paseo por la ciudad no lo hizo.",
+"nx4": "Son estudios únicos y pequeños. No pueden decirnos si pasar tiempo en la naturaleza previene las enfermedades mentales.",
+"d1": "Tras una inundación, el TEPT es más frecuente",
+"d2": "También tras tormentas e incendios forestales",
+"d3": "El hipocampo",
+"d4": "El cíngulo anterior",
+"d5": "Lo que aún no sabemos",
+"dx1": "En una revisión de estudios, la probabilidad de TEPT era unas tres veces mayor en las personas que habían vivido una inundación.",
+"dx2": "En 39 estudios, alrededor del 18% de las personas que sobrevivieron a un huracán o un tifón tenían TEPT. Una revisión de 63 estudios también encontró tasas más altas de TEPT tras los incendios forestales.",
+"dx3": "De media, es más pequeño en personas con TEPT que en personas que también vivieron un trauma pero no desarrollaron TEPT.",
+"dx4": "De media, está menos activo cuando las personas con TEPT procesan emociones negativas.",
+"dx5": "Estos estudios del cerebro examinaron el TEPT en general, no específicamente a supervivientes de inundaciones, tormentas o incendios. La mayoría de las personas que viven fenómenos meteorológicos extremos no desarrollan una enfermedad mental.",
+"tours": "Visitas guiadas",
+"tourGo": "Hacer la visita guiada",
+"a1": "El aire contaminado se asocia con la depresión",
+"a2": "Una corteza más delgada",
+"a3": "También en la cara interna del cerebro",
+"a4": "Lo que aún no sabemos",
+"ax1": "En una revisión, la probabilidad de depresión era alrededor de un 10% mayor por cada 10 µg/m³ adicionales de partículas finas (PM2,5) a largo plazo.",
+"ax2": "En una revisión, la mayoría de los estudios encontraron una corteza más delgada en las personas expuestas a más contaminación del aire, sobre todo en zonas delanteras y laterales del cerebro.",
+"ax3": "La revisión también señala el precúneo. Esta zona participa en los recuerdos personales y la reflexión sobre uno mismo.",
+"ax4": "En niños, los estudios de imagen cerebral no coinciden entre sí. Estos estudios muestran asociaciones. No demuestran que el aire haya causado los cambios.",
 "next": "Siguiente",
 "prev": "Atrás",
 "finish": "Explorar la app",
@@ -60,7 +91,7 @@
 "direct": "Estudiadas directamente",
 "linkedClimate": "Tiempo y clima relacionados",
 "whole": "Mostrar el cerebro entero",
-"inRed": "Regiones en rojo ({n})",
+"inRed": "Regiones destacadas ({n})",
 "back": "Volver a todas las regiones",
 "atlas": "Nombre en el atlas: {name} ({code})",
 "research": "Lo que ha encontrado la investigación",
@@ -68,11 +99,11 @@
 "noNotes": "Esta app aún no tiene notas de investigación sobre esta región.",
 "no3d": "El cerebro 3D no se pudo cargar en este navegador. Aún puedes usar la lista de regiones.",
 "noApp": "No se pudo cargar la app. Vuelve a cargar la página.",
-"redStress": "En rojo: regiones sensibles al estrés, sea cual sea su causa.",
-"redNature": "En rojo: regiones estudiadas en relación con las ciudades y la naturaleza.",
-"redAcross": "En rojo: regiones asociadas a varios trastornos mentales.",
-"redLinked": "En rojo: regiones asociadas {name}.",
-"redVia": "En rojo: regiones asociadas {name} en otros estudios, sea cual sea su causa."
+"redStress": "Destacadas: regiones sensibles al estrés, sea cual sea su causa.",
+"redNature": "Destacadas: regiones estudiadas en relación con las ciudades y la naturaleza.",
+"redAcross": "Destacadas: regiones asociadas a varios trastornos mentales.",
+"redLinked": "Destacadas: regiones asociadas {name}.",
+"redVia": "Destacadas: regiones asociadas {name} en otros estudios, sea cual sea su causa."
 },
 "groups": {
 "frontal": "Lóbulo frontal",
@@ -264,7 +295,7 @@
 "En una revisión, la mayoría de los estudios encontraron una corteza más delgada en las personas expuestas a más contaminación del aire, sobre todo en áreas prefrontales, temporales y del precúneo."
 ],
 "topics": {
-"heat": {"title": "Calor", "text": "El tiempo caluroso se asocia con más personas que necesitan atención por su salud mental.", "brain": "En rojo: regiones que participan en el control de la temperatura del cuerpo, o que cambiaron en pequeños estudios de laboratorio con personas sanas expuestas al calor.", "findings": [
+"heat": {"title": "Calor", "text": "El tiempo caluroso se asocia con más personas que necesitan atención por su salud mental.", "brain": "Destacadas: regiones que participan en el control de la temperatura del cuerpo, o que cambiaron en pequeños estudios de laboratorio con personas sanas expuestas al calor.", "findings": [
 "En una revisión de estudios, las visitas e ingresos hospitalarios por enfermedad mental fueron alrededor de un 10% más altos durante las olas de calor que en otros momentos.",
 "En Berna (Suiza), los ingresos hospitalarios por enfermedad mental aumentaron un 4% por cada 10 °C de subida de la temperatura diaria. El aumento fue mayor en la esquizofrenia, de un 10%.",
 "En Bangladés, un tiempo más cálido en los dos meses anteriores se asoció con más ansiedad."]},
@@ -281,7 +312,7 @@
 "Personas vulnerables que vivían una sequía describieron preocupación, desesperanza y aislamiento.",
 "Una revisión encontró el mayor respaldo para efectos a través de los problemas económicos y la migración.",
 "En la Australia rural, una sequía más larga se asoció con más malestar en mujeres de 40 a 54 años, pero no en mujeres mayores ni en hombres."]},
-"air": {"title": "Contaminación del aire", "text": "Quemar combustibles fósiles y los incendios forestales contaminan el aire. La contaminación también puede afectar a la salud mental.", "brain": "En rojo: regiones en las que varios estudios de imagen cerebral encontraron una corteza más delgada en personas expuestas a más contaminación del aire.", "findings": [
+"air": {"title": "Contaminación del aire", "text": "Quemar combustibles fósiles y los incendios forestales contaminan el aire. La contaminación también puede afectar a la salud mental.", "brain": "Destacadas: regiones en las que varios estudios de imagen cerebral encontraron una corteza más delgada en personas expuestas a más contaminación del aire.", "findings": [
 "En una revisión, la probabilidad de depresión era alrededor de un 10% mayor por cada 10 µg/m³ adicionales de partículas finas (PM2,5) a largo plazo.",
 "En niños, los estudios de imagen cerebral sobre la contaminación del aire no coinciden entre sí, así que es pronto para sacar conclusiones firmes."]},
 "winter": {"title": "Inviernos oscuros", "text": "Algunas personas se deprimen cada invierno, cuando los días son cortos. Se llama trastorno afectivo estacional. Depende de la luz del día y de la estación, no del cambio climático.", "findings": [

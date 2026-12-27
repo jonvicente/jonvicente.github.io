@@ -1,8 +1,39 @@
 {
 "ui": {
-"tourStart": "Joto kali hufanya nini kwa ubongo?",
-"tourSub": "Ziara ya mwongozo katika hatua 5",
-"tourGo": "Fanya ziara ya joto kali",
+"tourHeat": "Joto kali",
+"tourAir": "Uchafuzi wa hewa",
+"tourNature": "Mazingira asilia",
+"tourDisaster": "Baada ya janga",
+"amygdala": "Amigdala",
+"hippocampus": "Hipokampasi",
+"n1": "Maisha ya mjini na msongo wa mawazo",
+"n2": "Saa moja msituni",
+"n3": "Matembezi marefu zaidi katika mazingira asilia",
+"n4": "Tusichokijua bado",
+"nx1": "Katika utafiti mmoja, watu wanaoishi mijini walikuwa na mwitikio mkubwa zaidi wa amigdala kwa msongo wa kijamii.",
+"nx2": "Katika utafiti mwingine, shughuli ya amigdala ilipungua baada ya kutembea kwa saa moja msituni, lakini si baada ya kutembea kando ya barabara yenye shughuli nyingi.",
+"nx3": "Katika utafiti mmoja, kutembea kwa dakika 90 katika mazingira asilia kulipunguza mawazo hasi yanayojirudia na shughuli katika eneo hili. Kutembea mjini hakukufanya hivyo.",
+"nx4": "Hizi ni tafiti moja moja na ndogo. Haziwezi kutuambia kama muda katika mazingira asilia unazuia magonjwa ya akili.",
+"d1": "Baada ya mafuriko, PTSD hutokea zaidi",
+"d2": "Pia baada ya dhoruba na moto wa nyika",
+"d3": "Hipokampasi",
+"d4": "Singulamu ya mbele",
+"d5": "Tusichokijua bado",
+"dx1": "Katika mapitio ya tafiti, uwezekano wa PTSD ulikuwa takriban mara tatu zaidi kwa watu waliopitia mafuriko.",
+"dx2": "Katika tafiti 39, takriban 18% ya watu walionusurika kimbunga (hurricane au typhoon) walikuwa na PTSD. Mapitio ya tafiti 63 pia yalipata viwango vya juu zaidi vya PTSD baada ya moto wa nyika.",
+"dx3": "Kwa wastani, ni ndogo zaidi kwa watu wenye PTSD kuliko kwa watu waliopitia kiwewe pia lakini hawakupata PTSD.",
+"dx4": "Kwa wastani, huwa hai kidogo watu wenye PTSD wanapochakata hisia hasi.",
+"dx5": "Tafiti hizi za ubongo ziliangalia PTSD kwa ujumla, si hasa walionusurika mafuriko, dhoruba au moto wa nyika. Watu wengi wanaopitia hali mbaya sana ya hewa hawapati ugonjwa wa akili.",
+"tours": "Ziara za mwongozo",
+"tourGo": "Fanya ziara ya mwongozo",
+"a1": "Hewa chafu inahusishwa na sonona",
+"a2": "Gamba jembamba zaidi",
+"a3": "Pia upande wa ndani wa ubongo",
+"a4": "Tusichokijua bado",
+"ax1": "Katika mapitio, uwezekano wa sonona ulikuwa juu kwa takriban 10% kwa kila ongezeko la 10 µg/m³ la chembe ndogo (PM2.5) kwa muda mrefu.",
+"ax2": "Katika mapitio, tafiti nyingi zilipata gamba jembamba zaidi kwa watu walioathiriwa zaidi na uchafuzi wa hewa, hasa katika maeneo ya mbele na ya kando ya ubongo.",
+"ax3": "Mapitio pia yanaonyesha prekuneasi. Eneo hili linahusika katika kumbukumbu binafsi na kujitafakari.",
+"ax4": "Kwa watoto, tafiti za picha za ubongo hazikubaliani. Tafiti hizi zinaonyesha uhusiano. Hazithibitishi kwamba hewa ilisababisha mabadiliko.",
 "next": "Endelea",
 "prev": "Rudi nyuma",
 "finish": "Chunguza programu",
@@ -60,7 +91,7 @@
 "direct": "Yaliyochunguzwa moja kwa moja",
 "linkedClimate": "Hali ya hewa na tabianchi zinazohusiana nalo",
 "whole": "Onyesha ubongo wote",
-"inRed": "Maeneo kwa rangi nyekundu ({n})",
+"inRed": "Maeneo yaliyoangaziwa ({n})",
 "back": "Rudi kwenye maeneo yote",
 "atlas": "Jina kwenye atlasi: {name} ({code})",
 "research": "Utafiti umegundua nini",
@@ -68,11 +99,11 @@
 "noNotes": "Programu hii bado haina madokezo ya utafiti kuhusu eneo hili.",
 "no3d": "Ubongo wa 3D haukuweza kupakiwa kwenye kivinjari hiki. Bado unaweza kutumia orodha ya maeneo.",
 "noApp": "Programu haikuweza kupakiwa. Tafadhali pakia ukurasa upya.",
-"redStress": "Kwa rangi nyekundu: maeneo yanayoathiriwa na msongo wa mawazo, chanzo chake kiwe chochote.",
-"redNature": "Kwa rangi nyekundu: maeneo yaliyochunguzwa kuhusiana na miji na mazingira asilia.",
-"redAcross": "Kwa rangi nyekundu: maeneo yanayohusishwa na matatizo kadhaa ya afya ya akili.",
-"redLinked": "Kwa rangi nyekundu: maeneo yanayohusishwa na {name}.",
-"redVia": "Kwa rangi nyekundu: maeneo yanayohusishwa na {name} katika tafiti nyingine, chanzo chake kiwe chochote."
+"redStress": "Yaliyoangaziwa: maeneo yanayoathiriwa na msongo wa mawazo, chanzo chake kiwe chochote.",
+"redNature": "Yaliyoangaziwa: maeneo yaliyochunguzwa kuhusiana na miji na mazingira asilia.",
+"redAcross": "Yaliyoangaziwa: maeneo yanayohusishwa na matatizo kadhaa ya afya ya akili.",
+"redLinked": "Yaliyoangaziwa: maeneo yanayohusishwa na {name}.",
+"redVia": "Yaliyoangaziwa: maeneo yanayohusishwa na {name} katika tafiti nyingine, chanzo chake kiwe chochote."
 },
 "groups": {
 "frontal": "Lobu ya mbele",
@@ -264,7 +295,7 @@
 "Katika mapitio, tafiti nyingi zilipata gamba jembamba zaidi kwa watu walioathiriwa zaidi na uchafuzi wa hewa, hasa katika maeneo ya mbele (prefrontal), ya kando na prekuneasi."
 ],
 "topics": {
-"heat": {"title": "Joto kali", "text": "Hali ya hewa ya joto inahusishwa na watu wengi zaidi kuhitaji huduma ya afya ya akili.", "brain": "Kwa rangi nyekundu: maeneo yanayohusika katika kudhibiti joto la mwili, au yaliyobadilika katika tafiti ndogo za maabara za watu wenye afya waliowekwa kwenye joto.", "findings": [
+"heat": {"title": "Joto kali", "text": "Hali ya hewa ya joto inahusishwa na watu wengi zaidi kuhitaji huduma ya afya ya akili.", "brain": "Yaliyoangaziwa: maeneo yanayohusika katika kudhibiti joto la mwili, au yaliyobadilika katika tafiti ndogo za maabara za watu wenye afya waliowekwa kwenye joto.", "findings": [
 "Katika mapitio ya tafiti, ziara na kulazwa hospitalini kwa ugonjwa wa akili vilikuwa juu kwa takriban 10% wakati wa mawimbi ya joto kuliko nyakati nyingine.",
 "Huko Bern, Uswisi, kulazwa hospitalini kwa ugonjwa wa akili kuliongezeka kwa 4% kwa kila ongezeko la 10 °C la joto la siku. Ongezeko lilikuwa kubwa zaidi kwa skizofrenia, 10%.",
 "Huko Bangladesh, hali ya hewa ya joto zaidi katika miezi miwili iliyotangulia ilihusishwa na wasiwasi zaidi."]},
@@ -281,7 +312,7 @@
 "Watu walio hatarini waliopitia ukame walieleza wasiwasi, kukata tamaa na upweke.",
 "Mapitio yalipata ushahidi mkubwa zaidi wa athari kupitia matatizo ya fedha na uhamaji.",
 "Katika maeneo ya vijijini ya Australia, ukame wa muda mrefu zaidi ulihusishwa na dhiki zaidi kwa wanawake wa miaka 40 hadi 54, lakini si kwa wanawake wazee au kwa wanaume."]},
-"air": {"title": "Uchafuzi wa hewa", "text": "Kuchoma nishati ya visukuku na moto wa nyika huchafua hewa. Uchafuzi unaweza pia kuathiri afya ya akili.", "brain": "Kwa rangi nyekundu: maeneo ambapo tafiti kadhaa za picha za ubongo zilipata gamba jembamba zaidi kwa watu walioathiriwa zaidi na uchafuzi wa hewa.", "findings": [
+"air": {"title": "Uchafuzi wa hewa", "text": "Kuchoma nishati ya visukuku na moto wa nyika huchafua hewa. Uchafuzi unaweza pia kuathiri afya ya akili.", "brain": "Yaliyoangaziwa: maeneo ambapo tafiti kadhaa za picha za ubongo zilipata gamba jembamba zaidi kwa watu walioathiriwa zaidi na uchafuzi wa hewa.", "findings": [
 "Katika mapitio, uwezekano wa sonona ulikuwa juu kwa takriban 10% kwa kila ongezeko la 10 µg/m³ la chembe ndogo (PM2.5) kwa muda mrefu.",
 "Kwa watoto, tafiti za picha za ubongo kuhusu uchafuzi wa hewa hazikubaliani, kwa hiyo ni mapema mno kufikia hitimisho thabiti."]},
 "winter": {"title": "Majira ya baridi yenye giza", "text": "Baadhi ya watu hupata sonona kila majira ya baridi, siku zinapokuwa fupi. Hii huitwa sonona ya msimu (seasonal affective disorder). Inategemea mwanga wa mchana na msimu, si mabadiliko ya tabianchi.", "findings": [

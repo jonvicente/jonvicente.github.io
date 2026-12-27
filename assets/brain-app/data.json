@@ -2153,7 +2153,7 @@
      ]
     }
    ],
-   "brain": "In red: regions involved in controlling body temperature, or that changed in small lab studies of healthy people exposed to heat.",
+   "brain": "Highlighted: regions involved in controlling body temperature, or that changed in small lab studies of healthy people exposed to heat.",
    "group": "climate",
    "stat": "+10%"
   },
@@ -2283,7 +2283,7 @@
      ]
     }
    ],
-   "brain": "In red: regions where several brain imaging studies found a thinner cortex in people exposed to more air pollution.",
+   "brain": "Highlighted: regions where several brain imaging studies found a thinner cortex in people exposed to more air pollution.",
    "group": "climate",
    "stat": "+10%"
   },

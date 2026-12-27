@@ -16,13 +16,50 @@ const byCode = new Map(), meshes = [];
 const KIND = { control: 0xb3261e, lab: 0xf2a62b };      // two kinds of evidence, two colours
 const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let tour = null, fly = () => {}, stopSpin = () => {}, frameTour = () => {}, setHalf = () => {}, startAnim = () => {};
-const TOUR = [
+/* One colour per topic. */
+const TOPIC = {
+  heat: 0xb3261e, floods: 0x1f6fb2, storms: 0x3f4fa8, wildfires: 0xc2410c, drought: 0x8a5a14,
+  air: 0x7a4f9a, winter: 0x0f6e84, worry: 0xa8326e, nature: 0x2e7d32, depression: 0x2f5d9b,
+  anxiety: 0xb0480f, ptsd: 0x8c2f39, schizophrenia: 0x6a3fa0, ocd: 0x00695c, adhd: 0x8a6100,
+  across: 0x37628a, stress: 0xc02a4b,
+};
+const colourOf = id => TOPIC[id] || ACCENT;
+const TOURS = {};
+let TOUR;
+const AMYGDALA = ['AMY', 'AAA', 'CEN', 'La', 'BL', 'BM', 'CoA', 'CoP', 'Me', 'AHA'], HIPPOCAMPUS = ['HiH', 'HiB', 'HiT'];
+/* tag: one shared name for a group of regions, as [region the line points to, text] */
+TOURS.nature = [
+  { t: 'n1', x: 'nx1', refs: ['lederbogen11'], codes: AMYGDALA, tag: [['La', 'amygdala']], view: [-1, .1, -.45, .9] },
+  { t: 'n2', x: 'nx2', refs: ['sudimac22'], codes: AMYGDALA, tag: [['La', 'amygdala']], view: [-.55, .15, -1, .9] },
+  { t: 'n3', x: 'nx3', refs: ['bratman15'], codes: ['SCG'], half: true, view: [1, .05, -.3, .8] },
+  { t: 'n4', x: 'nx4', refs: [], codes: [...AMYGDALA, 'SCG'], tag: [['La', 'amygdala'], ['SCG']], view: [-1, .2, -.6, .8] },
+];
+TOURS.disaster = [
+  { t: 'd1', x: 'dx1', big: '3×', refs: ['yakubu26'], codes: [], view: [-1, .3, -.75, .74] },
+  { t: 'd2', x: 'dx2', big: '18%', refs: ['wang19', 'to21'], codes: [], view: [-1, .3, .2, .74] },
+  { t: 'd3', x: 'dx3', refs: ['logue18'], codes: HIPPOCAMPUS, tag: [['HiB', 'hippocampus']], view: [-1, .15, -.35, .9] },
+  { t: 'd4', x: 'dx4', refs: ['etkin07'], codes: ['CgGr'], half: true, view: [1, .15, -.2, .8] },
+  { t: 'd5', x: 'dx5', refs: [], codes: [...HIPPOCAMPUS, 'CgGr'], tag: [['HiB', 'hippocampus'], ['CgGr']], view: [-1, .3, -.6, .8] },
+];
+TOURS.air = [
+  { t: 'a1', x: 'ax1', big: '+10%', refs: ['braithwaite19'], codes: [], view: [-1, .3, -.75, .74] },
+  { t: 'a2', x: 'ax2', refs: ['yuan24'], codes: ['SFG', 'MFG', 'STG', 'MTG', 'ITG'], view: [-1, .15, -.45, .74] },
+  { t: 'a3', x: 'ax3', refs: ['yuan24'], codes: ['PrCun'], half: true, view: [1, .2, .1, .8] },
+  { t: 'a4', x: 'ax4', refs: ['morrel25'], codes: ['SFG', 'MFG', 'STG', 'MTG', 'ITG', 'PrCun'], view: [-1, .6, .35, .74] },
+];
+TOURS.heat = [
   { t: 't1', x: 'x1', big: '+10%', refs: ['thompson23'], codes: [], view: [-1, .3, -.75, .74] },
   { t: 't2', x: 'x2', refs: ['morrison19'], codes: ['HTHpo'], view: [-1, .2, -.5, 1] },
   { t: 't3', x: 'x3', refs: ['sun13', 'han18'], codes: ['PrCun', 'CgGc', 'MOrG'], half: true, view: [1, -.42, -.3, .8] },
   { t: 't4', x: 'x4', refs: ['han18'], codes: ['SFG', 'MFG', 'IFGop'], half: true, view: [-1, .3, -.6, .78] },
   { t: 't5', x: 'x5', refs: [], all: true, codes: ['HTHpo', 'PrCun', 'CgGc', 'MOrG', 'SFG', 'MFG', 'IFGop'], view: [-1, .35, -.8, .72] },
 ];
+/* Buttons, in order: tour, its name, and the topics it belongs to (the first one opens with it). */
+const TOUR_LIST = [
+  ['heat', 'tourHeat', ['heat']], ['air', 'tourAir', ['air']], ['nature', 'tourNature', ['nature']],
+  ['disaster', 'tourDisaster', ['floods', 'storms', 'wildfires']],
+];
+const tourOf = id => TOUR_LIST.find(t => t[2].includes(id));
 const kindOf = code => (data.notes.find(n => n.kind && n.regions.includes(code)) || {}).kind;
 const twoColours = () => !via && topic && data.notes.some(n => n.topic === topic && n.kind);
 const hex = n => '#' + n.toString(16).padStart(6, '0');
@@ -31,7 +68,23 @@ const hex = n => '#' + n.toString(16).padStart(6, '0');
    English lives in data.json and the page itself. Other languages are in i18n/<code>.json. */
 const LANGS = ['en', 'pt', 'es', 'fr', 'sw'];
 const EN = {
-  tourStart: 'What does heat do to the brain?', tourSub: 'Guided tour in 5 steps', tourGo: 'Take the heat tour',
+  tours: 'Guided tours', tourHeat: 'Heat', tourAir: 'Air pollution', tourNature: 'Nature', tourDisaster: 'After a disaster', amygdala: 'Amygdala', hippocampus: 'Hippocampus', tourGo: 'Take the guided tour',
+  n1: 'City life and stress', n2: 'An hour in the forest', n3: 'A longer walk in nature', n4: 'What we do not know yet',
+  nx1: 'In one study, people living in cities had a stronger amygdala response to social stress.',
+  nx2: 'In another study, amygdala activity fell after a one-hour walk in a forest, but not after a walk along a busy street.',
+  nx3: 'In one study, a 90-minute walk in nature reduced repetitive negative thinking and activity in this area. A walk in the city did not.',
+  nx4: 'These are single, small studies. They cannot tell us whether time in nature prevents mental illness.',
+  d1: 'After a flood, PTSD is more common', d2: 'After storms and wildfires too', d3: 'The hippocampus', d4: 'The anterior cingulate', d5: 'What we do not know yet',
+  dx1: 'In a review of studies, the odds of PTSD were about three times as high in people who had been through a flood.',
+  dx2: 'Across 39 studies, about 18% of people who survived a hurricane or typhoon had PTSD. A review of 63 studies also found higher rates of PTSD after wildfires.',
+  dx3: 'On average, it is smaller in people with PTSD than in people who also went through trauma but did not develop PTSD.',
+  dx4: 'On average, it is less active when people with PTSD process negative emotion.',
+  dx5: 'These brain studies looked at PTSD in general, not specifically at survivors of floods, storms or wildfires. Most people who live through extreme weather do not develop a mental illness.',
+  a1: 'Polluted air is linked to depression', a2: 'A thinner cortex', a3: 'On the inner side of the brain too', a4: 'What we do not know yet',
+  ax1: 'In a review, the odds of depression were about 10% higher for each extra 10 µg/m³ of fine particles (PM2.5) over the long term.',
+  ax2: 'In a review, most studies found a thinner cortex in people exposed to more air pollution, mainly in areas at the front and side of the brain.',
+  ax3: 'The review also points to the precuneus. This area takes part in personal memories and self-reflection.',
+  ax4: 'In children, brain imaging studies do not agree with each other. These studies show links. They do not prove that the air caused the changes.',
   next: 'Next', prev: 'Back', finish: 'Explore the app', close: 'Close the tour', step: 'Step {i} of {n}',
   allTopics: 'All topics', backTo: 'Back to {name}',
   control: 'Controls body temperature', lab: 'Changed in lab studies of heat',
@@ -50,7 +103,7 @@ const EN = {
   direct: 'Studied directly',
   linkedClimate: 'Weather and climate linked to it',
   whole: 'Show the whole brain',
-  inRed: 'Regions in red ({n})',
+  inRed: 'Highlighted regions ({n})',
   back: 'Back to all regions',
   atlas: 'Atlas name: {name} ({code})',
   research: 'What research has found',
@@ -58,11 +111,11 @@ const EN = {
   noNotes: 'This app has no research notes for this region yet.',
   no3d: 'The 3D brain could not load in this browser. You can still use the list of regions.',
   noApp: 'The app could not load. Please reload the page.',
-  redStress: 'In red: regions that are sensitive to stress, whatever the cause.',
-  redNature: 'In red: regions studied in relation to cities and nature.',
-  redAcross: 'In red: regions linked to several mental health conditions.',
-  redLinked: 'In red: regions linked to {name}.',
-  redVia: 'In red: regions linked to {name} in other studies, whatever the cause.',
+  redStress: 'Highlighted: regions that are sensitive to stress, whatever the cause.',
+  redNature: 'Highlighted: regions studied in relation to cities and nature.',
+  redAcross: 'Highlighted: regions linked to several mental health conditions.',
+  redLinked: 'Highlighted: regions linked to {name}.',
+  redVia: 'Highlighted: regions linked to {name} in other studies, whatever the cause.',
 };
 let lang = 'en', ui = EN;
 const tr = (k, vars = {}) => (ui[k] || EN[k]).replace(/\{(\w+)\}/g, (_, v) => vars[v]);
@@ -83,7 +136,7 @@ function pickLang() {
 async function setLang(code) {
   let t = {};
   if (code !== 'en') {
-    const res = await fetch(new URL(`i18n/${code}.json?v=3`, base));
+    const res = await fetch(new URL(`i18n/${code}.json?v=4`, base));
     if (!res.ok) throw new Error(code + '.json ' + res.status);
     t = await res.json();
   }
@@ -171,6 +224,7 @@ const pressed = (b, on) => b.setAttribute('aria-pressed', on);
 function chip(id, onclick) {
   const b = el('button', { type: 'button', textContent: topicOf(id).title });
   b.dataset.topic = id;
+  b.style.setProperty('--c', hex(colourOf(id)));
   pressed(b, false);
   b.onclick = onclick;
   return b;
@@ -195,6 +249,7 @@ function renderTopic() {
   const box = $('ba-topic-info');
   box.replaceChildren();
   $('ba-home').classList.toggle('ba-has-topic', !!topic);
+  $('brain-app').style.setProperty('--c', hex(topic ? colourOf(topic) : 0xb3261e));
   if (topic) showTopic(topicOf(topic), box);
   paint();
 }
@@ -214,16 +269,16 @@ function redText() {
 function showTopic(t, box) {
   const direct = topicCodes(t.id).size > 0, codes = litCodes();
   const allBtn = el('button', { type: 'button', className: 'ba-back', textContent: '← ' + tr('allTopics') });
-  allBtn.onclick = () => { setTopic(null); $('ba-tour-start').focus({ preventScroll: true }); };
+  allBtn.onclick = () => { setTopic(null); $('ba-tours').firstChild.focus({ preventScroll: true }); };
   box.append(allBtn, el('h1', { textContent: t.title }), el('p', { textContent: t.text }));
   (t.findings || []).forEach((f, i) => {
     const note = el('div', { className: 'ba-note' }, el('p', { textContent: f.text }), refLinks(f.refs));
     if (!i && t.stat) { note.classList.add('ba-lead'); note.prepend(el('strong', { className: 'ba-stat', textContent: t.stat })); }
     box.append(note);
   });
-  if (t.id === 'heat') {
+  if (tourOf(t.id)) {
     const go = el('button', { type: 'button', className: 'ba-go', textContent: tr('tourGo') });
-    go.onclick = startTour;
+    go.onclick = () => startTour(tourOf(t.id)[0]);
     box.append(go);
   }
   if (t.group === 'climate') {
@@ -247,6 +302,7 @@ function showTopic(t, box) {
         const b = chip(v, () => setTopic(t.id, v));
         b.removeAttribute('data-topic');
         pressed(b, via === v);
+        if (via === v) b.style.setProperty('--c', hex(colourOf(t.id)));   // same colour as on the brain
         row.append(b);
       }
       box.append(row);
@@ -265,7 +321,7 @@ function showTopic(t, box) {
     if (twoColours()) for (const k of ['control', 'lab']) {
       const list = rs.filter(r => kindOf(r.ac) === k);
       box.append(group(`${tr(k)} (${list.length})`, list, hex(KIND[k])));
-    } else box.append(group(tr('inRed', { n: rs.length }), rs));
+    } else box.append(group(tr('inRed', { n: rs.length }), rs, hex(colourOf(t.id))));
   }
 }
 
@@ -278,9 +334,11 @@ function legend() {
 }
 
 /* ---------- guided tour ---------- */
-function startTour() {
+function startTour(id) {
   if (selected) select(null);
-  if (topic !== 'heat' || via) { setTopic(null); setTopic('heat'); }
+  const topics = TOUR_LIST.find(t => t[0] === id)[2], open = topics.includes(topic) ? topic : topics[0];
+  setTopic(null); setTopic(open);
+  TOUR = TOURS[id];
   stopSpin();
   tour = 0;
   $('ba-stage').classList.add('ba-touring');
@@ -322,6 +380,15 @@ function showStep() {
   frameTour(true);
   fly(...s.view);
   paint();
+}
+
+function renderTours() {
+  $('ba-tours').replaceChildren(...TOUR_LIST.map(([id, name, topics]) => {
+    const b = el('button', { type: 'button', className: 'ba-cta', textContent: tr(name) });
+    b.style.setProperty('--c', hex(colourOf(topics[0])));
+    b.onclick = () => startTour(id);
+    return b;
+  }));
 }
 
 function refLinks(keys) {
@@ -377,7 +444,7 @@ function paint() {
     const r = m.userData.r, on = marked && marked.has(r.ac), mat = m.material, layer = layerOf(r);
     m.visible = (on || (step ? layer === 'cortex' || layer === 'deep' : layers[layer])) && !(leftOnly && m.userData.right);
     const ghost = inside && !on && (layer === 'cortex' || r.ac === 'FWM' || r.ac === 'HWM');
-    const colour = new T.Color(on ? ((step || (twoColours() && !selected)) && KIND[kindOf(r.ac)]) || ACCENT : marked ? GREY : r.color);
+    const colour = new T.Color(on ? ((step || (twoColours() && !selected)) && topic === 'heat' && KIND[kindOf(r.ac)]) || (topic ? colourOf(topic) : ACCENT) : marked ? GREY : r.color);
     if (marked && !on && !ghost) colour.lerp(new T.Color(r.color), .25);
     const op = ghost ? .07 : inside && !on ? .16 : 1;
     const see = !!inside;                              // marked regions are drawn last, on top of the ghosts
@@ -389,7 +456,7 @@ function paint() {
     m.renderOrder = see && on ? 2 : 0;
     u.ghost = op < 1;
   }
-  setLabels(step ? step.codes : selected ? [selected] : marked && marked.size <= 8 ? [...marked] : []);
+  setLabels(step ? step.tag || step.codes : selected ? [selected] : marked && marked.size <= 8 ? [...marked] : []);
   startAnim();
   draw();
 }
@@ -399,8 +466,8 @@ let labels = [];
 function setLabels(codes) {
   const box = $('ba-labels');
   box.replaceChildren();
-  labels = codes.map(c => {
-    const r = byCode.get(c), b = el('button', { type: 'button', textContent: r.title, tabIndex: -1 });
+  labels = codes.map(item => {
+    const [c, name] = [].concat(item), r = byCode.get(c), b = el('button', { type: 'button', textContent: name ? tr(name) : r.title, tabIndex: -1 });
     b.onclick = () => { if (tour === null) select(c); };
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     box.append(b);
@@ -617,13 +684,14 @@ async function build3D() {
 /* ---------- start ---------- */
 async function start() {
   if (EMBED) document.head.append(el('base', { target: '_blank' }));
-  const res = await fetch(new URL('data.json?v=8', base));
+  const res = await fetch(new URL('data.json?v=9', base));
   if (!res.ok) throw new Error('data.json ' + res.status);
   data = await res.json();
   data.regions.forEach(r => byCode.set(r.ac, r));
   keepEnglish();
   try { await setLang(pickLang()); } catch (err) { console.error(err); await setLang('en'); }
   renderChips();
+  renderTours();
   $('ba-lang').onchange = async e => {
     const code = e.target.value;
     try { await setLang(code); } catch (err) { console.error(err); return; }
@@ -633,10 +701,10 @@ async function start() {
     if (!$('ba-status').hidden && failed) $('ba-status').textContent = tr('no3d');
     renderChips(); renderList(); renderTopic();
     if (selected) select(selected);
+    renderTours();
     if (tour !== null) showStep();
   };
   $('ba-search').oninput = renderList;
-  $('ba-tour-start').onclick = startTour;
   $('ba-tour').addEventListener('keydown', e => {
     if (e.key === 'Escape') endTour();
     if (e.key === 'ArrowRight' && tour < TOUR.length - 1) { tour++; showStep(); }
