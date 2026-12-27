@@ -83,7 +83,7 @@ function pickLang() {
 async function setLang(code) {
   let t = {};
   if (code !== 'en') {
-    const res = await fetch(new URL(`i18n/${code}.json?v=2`, base));
+    const res = await fetch(new URL(`i18n/${code}.json?v=3`, base));
     if (!res.ok) throw new Error(code + '.json ' + res.status);
     t = await res.json();
   }
@@ -232,7 +232,7 @@ function showTopic(t, box) {
       box.append(el('p', { textContent: (direct ? '' : tr('notStudied') + ' ') + redText() }));
     } else {
       if (twoColours()) box.append(legend(), el('p', { textContent: tr('labNote') }));
-      else box.append(el('p', { textContent: direct ? t.brain : tr('noRegions') }));
+      else box.append(el('p', { textContent: direct ? redText() : tr('noRegions') }));
     }
     if (t.via.length > (direct ? 0 : 1)) {
       const row = el('div', { className: 'ba-topics', role: 'group' });
@@ -617,7 +617,7 @@ async function build3D() {
 /* ---------- start ---------- */
 async function start() {
   if (EMBED) document.head.append(el('base', { target: '_blank' }));
-  const res = await fetch(new URL('data.json?v=7', base));
+  const res = await fetch(new URL('data.json?v=8', base));
   if (!res.ok) throw new Error('data.json ' + res.status);
   data = await res.json();
   data.regions.forEach(r => byCode.set(r.ac, r));

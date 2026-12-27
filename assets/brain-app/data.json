@@ -2328,6 +2328,13 @@
    "stat": "59%"
   },
   {
+   "id": "nature",
+   "title": "Cities and nature",
+   "text": "Small studies on how the places where we live and walk may affect the brain.",
+   "group": "climate",
+   "via": []
+  },
+  {
    "id": "depression",
    "title": "Depression",
    "text": "Regions that differ, on average, between people with and without depression.",
@@ -2373,12 +2380,6 @@
    "id": "stress",
    "title": "Stress",
    "text": "How stress affects the part of the brain we use to plan and focus.",
-   "group": "mind"
-  },
-  {
-   "id": "nature",
-   "title": "Cities and nature",
-   "text": "Small studies on how the places where we live and walk may affect the brain.",
    "group": "mind"
   }
  ],
