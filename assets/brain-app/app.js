@@ -465,6 +465,7 @@ function paint() {
 let labels = [];
 function setLabels(codes) {
   const box = $('ba-labels');
+  box.hidden = false;                                  // hidden names have no width to measure
   box.replaceChildren();
   labels = codes.map(item => {
     const [c, name] = [].concat(item), r = byCode.get(c), b = el('button', { type: 'button', textContent: name ? tr(name) : r.title, tabIndex: -1 });
