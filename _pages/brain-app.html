@@ -11,13 +11,16 @@ Author: Jonathan Vicente dos Santos Ferreira. Co-author: Lucy Temple.
 Texts and code drafted with the help of AI (Claude, by Anthropic). The authors are responsible for the content.
 {% endcomment %}
 <script>if (/[?&]embed/.test(location.search)) document.documentElement.className += ' ba-embed';</script>
-<link rel="stylesheet" href="/assets/brain-app/app.css?v=6">
+<link rel="stylesheet" href="/assets/brain-app/app.css?v=7">
 
 <main class="ba" id="brain-app">
   <div class="ba-stage" id="ba-stage">
     <canvas id="ba-canvas" data-i18n-aria="canvas" aria-label="3D model of the human brain. Every region is also in the list."></canvas>
     <div class="ba-tip" id="ba-tip" hidden></div>
-    <p class="ba-key" id="ba-key"></p>
+    <svg class="ba-lines" id="ba-lines" aria-hidden="true"></svg>
+    <div class="ba-labels" id="ba-labels" aria-hidden="true"></div>
+    <div class="ba-key" id="ba-key"></div>
+    <div class="ba-tour" id="ba-tour" aria-live="polite" hidden></div>
     <p class="ba-status" id="ba-status" role="status" data-i18n="loading">Loading the brain…</p>
     <div class="ba-tools" role="group" data-i18n-aria="tools" aria-label="What to show">
       <button type="button" data-layer="cortex" aria-pressed="true" data-i18n="cortex">Surface</button>
@@ -41,6 +44,7 @@ Texts and code drafted with the help of AI (Claude, by Anthropic). The authors a
     <section id="ba-home">
       <h1 data-i18n="title">Climate, mental health and the brain</h1>
       <p data-i18n="intro">See how weather and climate can affect mental health, and which brain regions are involved. Drag to turn the brain, and select a region to learn what it does.</p>
+      <button type="button" class="ba-cta" id="ba-tour-start"><b data-i18n="tourStart">What does heat do to the brain?</b><span data-i18n="tourSub">Guided tour in 5 steps</span></button>
       <h2 id="ba-climate-title" data-i18n="climate">Weather and climate</h2>
       <div class="ba-topics" id="ba-climate" role="group" aria-labelledby="ba-climate-title"></div>
       <h2 id="ba-mind-title" data-i18n="mind">Mental health</h2>
@@ -69,4 +73,4 @@ Texts and code drafted with the help of AI (Claude, by Anthropic). The authors a
   </div>
 </main>
 
-<script type="module" src="/assets/brain-app/app.js?v=6"></script>
+<script type="module" src="/assets/brain-app/app.js?v=7"></script>

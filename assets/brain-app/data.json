@@ -2046,7 +2046,8 @@
    "text": "Part of the core brain network that keeps body temperature stable.",
    "refs": [
     "morrison19"
-   ]
+   ],
+   "kind": "control"
   },
   {
    "topic": "heat",
@@ -2058,7 +2059,8 @@
    "refs": [
     "sun13",
     "han18"
-   ]
+   ],
+   "kind": "lab"
   },
   {
    "topic": "heat",
@@ -2069,7 +2071,8 @@
    "text": "In healthy men, one hour at 50 °C changed how activity was coordinated in this area, on the left side.",
    "refs": [
     "han18"
-   ]
+   ],
+   "kind": "lab"
   },
   {
    "topic": "heat",
@@ -2079,7 +2082,8 @@
    "text": "In healthy men, one hour at 50 °C reduced how well activity was coordinated in this area, on the left side.",
    "refs": [
     "han18"
-   ]
+   ],
+   "kind": "lab"
   },
   {
    "topic": "heat",
@@ -2089,7 +2093,8 @@
    "text": "In healthy volunteers, one hour at 50 °C weakened the connection between this area and the posterior cingulate and precuneus.",
    "refs": [
     "sun13"
-   ]
+   ],
+   "kind": "lab"
   },
   {
    "topic": "across",
@@ -2149,7 +2154,8 @@
     }
    ],
    "brain": "In red: regions involved in controlling body temperature, or that changed in small lab studies of healthy people exposed to heat.",
-   "group": "climate"
+   "group": "climate",
+   "stat": "+10%"
   },
   {
    "id": "floods",
@@ -2174,7 +2180,8 @@
      ]
     }
    ],
-   "group": "climate"
+   "group": "climate",
+   "stat": "3×"
   },
   {
    "id": "storms",
@@ -2198,7 +2205,8 @@
      ]
     }
    ],
-   "group": "climate"
+   "group": "climate",
+   "stat": "18%"
   },
   {
    "id": "wildfires",
@@ -2276,7 +2284,8 @@
     }
    ],
    "brain": "In red: regions where several brain imaging studies found a thinner cortex in people exposed to more air pollution.",
-   "group": "climate"
+   "group": "climate",
+   "stat": "+10%"
   },
   {
    "id": "winter",
@@ -2293,7 +2302,8 @@
      ]
     }
    ],
-   "group": "climate"
+   "group": "climate",
+   "stat": "5%"
   },
   {
    "id": "worry",
@@ -2314,7 +2324,8 @@
      ]
     }
    ],
-   "group": "climate"
+   "group": "climate",
+   "stat": "59%"
   },
   {
    "id": "depression",

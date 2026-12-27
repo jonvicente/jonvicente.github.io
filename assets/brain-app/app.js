@@ -13,11 +13,35 @@ const layerOf = r => CORTEX.has(r.g) || r.g === 'cerebellum' ? 'cortex'
 const layers = { cortex: true, deep: true, tracts: false, ventricles: false };
 let failed = false, leftOnly = false, selected = null, topic = null, via = null, data, draw = () => {}, focusView = () => {};
 const byCode = new Map(), meshes = [];
+const KIND = { control: 0xb3261e, lab: 0xf2a62b };      // two kinds of evidence, two colours
+const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tour = null, fly = () => {}, stopSpin = () => {}, frameTour = () => {}, setHalf = () => {}, startAnim = () => {};
+const TOUR = [
+  { t: 't1', x: 'x1', big: '+10%', refs: ['thompson23'], codes: [], view: [-1, .3, -.75, .74] },
+  { t: 't2', x: 'x2', refs: ['morrison19'], codes: ['HTHpo'], view: [-1, .2, -.5, 1] },
+  { t: 't3', x: 'x3', refs: ['sun13', 'han18'], codes: ['PrCun', 'CgGc', 'MOrG'], half: true, view: [1, -.42, -.3, .8] },
+  { t: 't4', x: 'x4', refs: ['han18'], codes: ['SFG', 'MFG', 'IFGop'], half: true, view: [-1, .3, -.6, .78] },
+  { t: 't5', x: 'x5', refs: [], all: true, codes: ['HTHpo', 'PrCun', 'CgGc', 'MOrG', 'SFG', 'MFG', 'IFGop'], view: [-1, .35, -.8, .72] },
+];
+const kindOf = code => (data.notes.find(n => n.kind && n.regions.includes(code)) || {}).kind;
+const twoColours = () => !via && topic && data.notes.some(n => n.topic === topic && n.kind);
+const hex = n => '#' + n.toString(16).padStart(6, '0');
 
 /* ---------- languages ----------
    English lives in data.json and the page itself. Other languages are in i18n/<code>.json. */
 const LANGS = ['en', 'pt', 'es', 'fr', 'sw'];
 const EN = {
+  tourStart: 'What does heat do to the brain?', tourSub: 'Guided tour in 5 steps', tourGo: 'Take the heat tour',
+  next: 'Next', prev: 'Back', finish: 'Explore the app', close: 'Close the tour', step: 'Step {i} of {n}',
+  allTopics: 'All topics', backTo: 'Back to {name}',
+  control: 'Controls body temperature', lab: 'Changed in lab studies of heat',
+  labNote: 'The lab studies were small and done with healthy people.',
+  t1: 'In the heat, more people need care', t2: "The brain's thermostat", t3: 'One hour at 50 °C', t4: 'The front of the brain changes too', t5: 'What we do not know yet',
+  x1: 'During heatwaves, hospital visits and admissions for mental illness were about 10% higher than at other times.',
+  x2: 'The preoptic region of the hypothalamus is part of the network that keeps body temperature stable.',
+  x3: 'In healthy volunteers, heat changed activity in the precuneus and posterior cingulate. Their connection with the medial orbital gyrus became weaker.',
+  x4: 'In healthy men, one hour at 50 °C changed how activity was coordinated in three frontal areas, on the left side.',
+  x5: 'The brain studies were small and done with healthy people. They do not show that these changes explain the rise in hospital visits.',
   noMatch: 'No region matches that. Try a shorter word.',
   onBrain: 'On the brain',
   notStudied: 'These studies did not look at the brain itself.',
@@ -59,7 +83,7 @@ function pickLang() {
 async function setLang(code) {
   let t = {};
   if (code !== 'en') {
-    const res = await fetch(new URL(`i18n/${code}.json?v=1`, base));
+    const res = await fetch(new URL(`i18n/${code}.json?v=2`, base));
     if (!res.ok) throw new Error(code + '.json ' + res.status);
     t = await res.json();
   }
@@ -111,9 +135,9 @@ const el = (tag, props = {}, ...kids) => {
 };
 
 /* ---------- text panel ---------- */
-function regionButton(r) {
+function regionButton(r, colour) {
   const dot = el('span', { className: 'ba-dot' });
-  dot.style.background = r.color;
+  dot.style.background = typeof colour === 'string' ? colour : r.color;
   const b = el('button', { type: 'button' }, dot, r.title);
   b.onclick = () => select(r.ac, true);
   return el('li', {}, b);
@@ -156,16 +180,21 @@ function chip(id, onclick) {
 const litCodes = () => topicCodes(via || topic);
 
 function setTopic(id, link) {
+  stopSpin();
+  if (tour !== null) endTour();
+  const before = topic;
   topic = topic === id && !link ? null : id;
   const t = topic && topicOf(topic);
   via = link || (t && !topicCodes(topic).size && t.via && t.via[0]) || null;
   renderTopic();
+  if (topic !== before) $('ba-panel').scrollTop = 0;
 }
 
 function renderTopic() {
   for (const b of document.querySelectorAll('.ba-topics [data-topic]')) pressed(b, b.dataset.topic === topic);
   const box = $('ba-topic-info');
   box.replaceChildren();
+  $('ba-home').classList.toggle('ba-has-topic', !!topic);
   if (topic) showTopic(topicOf(topic), box);
   paint();
 }
@@ -184,16 +213,26 @@ function redText() {
 
 function showTopic(t, box) {
   const direct = topicCodes(t.id).size > 0, codes = litCodes();
-  box.append(el('h2', { textContent: t.title }), el('p', { textContent: t.text }));
-  for (const f of t.findings || []) {
-    box.append(el('div', { className: 'ba-note' }, el('p', { textContent: f.text }), refLinks(f.refs)));
+  const allBtn = el('button', { type: 'button', className: 'ba-back', textContent: '← ' + tr('allTopics') });
+  allBtn.onclick = () => { setTopic(null); $('ba-tour-start').focus({ preventScroll: true }); };
+  box.append(allBtn, el('h1', { textContent: t.title }), el('p', { textContent: t.text }));
+  (t.findings || []).forEach((f, i) => {
+    const note = el('div', { className: 'ba-note' }, el('p', { textContent: f.text }), refLinks(f.refs));
+    if (!i && t.stat) { note.classList.add('ba-lead'); note.prepend(el('strong', { className: 'ba-stat', textContent: t.stat })); }
+    box.append(note);
+  });
+  if (t.id === 'heat') {
+    const go = el('button', { type: 'button', className: 'ba-go', textContent: tr('tourGo') });
+    go.onclick = startTour;
+    box.append(go);
   }
   if (t.group === 'climate') {
     box.append(el('h3', { textContent: tr('onBrain') }));
     if (via) {
       box.append(el('p', { textContent: (direct ? '' : tr('notStudied') + ' ') + redText() }));
     } else {
-      box.append(el('p', { textContent: direct ? t.brain : tr('noRegions') }));
+      if (twoColours()) box.append(legend(), el('p', { textContent: tr('labNote') }));
+      else box.append(el('p', { textContent: direct ? t.brain : tr('noRegions') }));
     }
     if (t.via.length > (direct ? 0 : 1)) {
       const row = el('div', { className: 'ba-topics', role: 'group' });
@@ -219,14 +258,70 @@ function showTopic(t, box) {
         el('div', { className: 'ba-topics' }, ...linked.map(c => chip(c.id, () => setTopic(c.id, t.id)))));
     }
   }
-  const all = el('button', { type: 'button', className: 'ba-back', textContent: tr('whole') });
-  all.onclick = () => { setTopic(null); document.querySelector('.ba-topics button').focus(); };
   if (codes.size) {
     const rs = data.regions.filter(r => codes.has(r.ac));
-    box.append(el('details', { className: 'ba-group', open: rs.length <= 8 },
-      el('summary', { textContent: tr('inRed', { n: rs.length }) }),
-      el('ul', { className: 'ba-regions' }, ...rs.map(regionButton))), all);
+    const group = (title, list, colour) => el('details', { className: 'ba-group', open: list.length <= 8 },
+      el('summary', { textContent: title }), el('ul', { className: 'ba-regions' }, ...list.map(r => regionButton(r, colour))));
+    if (twoColours()) for (const k of ['control', 'lab']) {
+      const list = rs.filter(r => kindOf(r.ac) === k);
+      box.append(group(`${tr(k)} (${list.length})`, list, hex(KIND[k])));
+    } else box.append(group(tr('inRed', { n: rs.length }), rs));
   }
+}
+
+function legend() {
+  return el('ul', { className: 'ba-legend' }, ...['control', 'lab'].map(k => {
+    const dot = el('span', { className: 'ba-dot' });
+    dot.style.background = hex(KIND[k]);
+    return el('li', {}, dot, tr(k));
+  }));
+}
+
+/* ---------- guided tour ---------- */
+function startTour() {
+  if (selected) select(null);
+  if (topic !== 'heat' || via) { setTopic(null); setTopic('heat'); }
+  stopSpin();
+  tour = 0;
+  $('ba-stage').classList.add('ba-touring');
+  if (!EMBED && matchMedia('(max-width:56rem)').matches) $('ba-stage').scrollIntoView({ block: 'start' });
+  showStep();
+  $('ba-tour').querySelector('.ba-next').focus({ preventScroll: true });
+}
+
+function endTour() {
+  tour = null;
+  $('ba-stage').classList.remove('ba-touring');
+  $('ba-tour').hidden = true;
+  frameTour(false);
+  setHalf(false);
+  fly(-1, .35, -.95);
+  paint();
+}
+
+function showStep() {
+  const s = TOUR[tour], card = $('ba-tour'), last = tour === TOUR.length - 1;
+  const had = document.activeElement && document.activeElement.className;
+  const btn = (cls, text, fn) => { const b = el('button', { type: 'button', className: cls, textContent: text }); b.onclick = fn; return b; };
+  const x = btn('ba-x', '×', endTour);
+  x.setAttribute('aria-label', tr('close'));
+  const dots = el('span', { className: 'ba-steps' }, ...TOUR.map((_, i) => el('i', { className: i <= tour ? 'on' : '' })));
+  dots.setAttribute('aria-hidden', 'true');
+  const nav = el('div', { className: 'ba-nav' }, dots);
+  if (tour) nav.append(btn('ba-prev', tr('prev'), () => { tour--; showStep(); }));
+  nav.append(btn('ba-next', last ? tr('finish') : tr('next'), () => { if (last) endTour(); else { tour++; showStep(); } }));
+  const text = el('div', { className: 'ba-say' }, el('h2', { textContent: tr(s.t) }), el('p', { textContent: tr(s.x) }));
+  if (s.refs.length) text.append(refLinks(s.refs));
+  const body = el('div', { className: 'ba-body' });
+  if (s.big) body.append(el('strong', { className: 'ba-stat', textContent: s.big }));
+  body.append(text);
+  card.replaceChildren(el('span', { className: 'ba-count', textContent: tr('step', { i: tour + 1, n: TOUR.length }) }), x, body, nav);
+  card.hidden = false;
+  if (had === 'ba-prev' || had === 'ba-next') (card.querySelector('.' + had) || card.querySelector('.ba-next')).focus({ preventScroll: true });
+  setHalf(!!s.half);
+  frameTour(true);
+  fly(...s.view);
+  paint();
 }
 
 function refLinks(keys) {
@@ -239,6 +334,8 @@ function refLinks(keys) {
 }
 
 function select(code, scroll) {
+  stopSpin();
+  if (tour !== null) endTour();
   selected = code;
   const box = $('ba-region'), r = byCode.get(code);
   $('ba-home').hidden = !!r;
@@ -246,7 +343,7 @@ function select(code, scroll) {
   box.replaceChildren();
   history.replaceState(null, '', location.pathname + location.search + (r ? '#' + encodeURIComponent(code) : ''));
   if (r) {
-    const back = el('button', { type: 'button', className: 'ba-back', textContent: tr('back') });
+    const back = el('button', { type: 'button', className: 'ba-back', textContent: '← ' + (topic ? tr('backTo', { name: topicOf(topic).title }) : tr('back')) });
     back.onclick = () => select(null);
     box.append(back, el('h1', { textContent: r.title }),
       el('p', { className: 'ba-official', textContent: tr('atlas', { name: r.name, code: r.ac }) }),
@@ -272,24 +369,70 @@ function select(code, scroll) {
 /* ---------- 3D colours and visibility ---------- */
 function paint() {
   if (!data) return;
-  $('ba-key').textContent = selected ? '' : redText();
-  const marked = selected ? new Set([selected]) : topic && litCodes().size ? litCodes() : null;
+  const step = tour === null ? null : TOUR[tour];
+  $('ba-key').replaceChildren(...(step ? (step.all ? [legend()] : []) : selected ? [] : twoColours() ? [legend()] : [redText()]));
+  const marked = step ? (step.codes.length ? new Set(step.codes) : null) : selected ? new Set([selected]) : topic && litCodes().size ? litCodes() : null;
   const inside = marked && [...marked].some(c => layerOf(byCode.get(c)) !== 'cortex');
   for (const m of meshes) {
     const r = m.userData.r, on = marked && marked.has(r.ac), mat = m.material, layer = layerOf(r);
-    m.visible = (on || layers[layer]) && !(leftOnly && m.userData.right);
+    m.visible = (on || (step ? layer === 'cortex' || layer === 'deep' : layers[layer])) && !(leftOnly && m.userData.right);
     const ghost = inside && !on && (layer === 'cortex' || r.ac === 'FWM' || r.ac === 'HWM');
-    mat.color.set(on ? ACCENT : marked ? GREY : r.color);
-    if (marked && !on && !ghost) mat.color.lerp(new T.Color(r.color), .25);
+    const colour = new T.Color(on ? ((step || (twoColours() && !selected)) && KIND[kindOf(r.ac)]) || ACCENT : marked ? GREY : r.color);
+    if (marked && !on && !ghost) colour.lerp(new T.Color(r.color), .25);
     const op = ghost ? .07 : inside && !on ? .16 : 1;
     const see = !!inside;                              // marked regions are drawn last, on top of the ghosts
-    if (mat.transparent !== see) { mat.transparent = see; mat.needsUpdate = true; }
-    mat.opacity = op;
+    const u = m.userData;
+    u.from = { c: mat.color.clone(), o: mat.opacity }; u.to = { c: colour, o: op, see };
+    const t = see || mat.opacity < 1;
+    if (mat.transparent !== t) { mat.transparent = t; mat.needsUpdate = true; }
     mat.depthWrite = op === 1;
     m.renderOrder = see && on ? 2 : 0;
-    m.userData.ghost = op < 1;
+    u.ghost = op < 1;
   }
+  setLabels(step ? step.codes : selected ? [selected] : marked && marked.size <= 8 ? [...marked] : []);
+  startAnim();
   draw();
+}
+
+/* ---------- names on the brain ---------- */
+let labels = [];
+function setLabels(codes) {
+  const box = $('ba-labels');
+  box.replaceChildren();
+  labels = codes.map(c => {
+    const r = byCode.get(c), b = el('button', { type: 'button', textContent: r.title, tabIndex: -1 });
+    b.onclick = () => { if (tour === null) select(c); };
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    box.append(b);
+    return { r, b, line, w: b.offsetWidth, h: b.offsetHeight };
+  });
+  $('ba-lines').replaceChildren(...labels.map(l => l.line));
+}
+/* Put each name in the left or right margin, in order of height, with a line to its region. */
+function placeLabels(cam, T3) {
+  if (!labels.length) return;
+  const w = $('ba-stage').clientWidth, h = $('ba-stage').clientHeight, small = w < 600;
+  const hide = small && labels.length > 3;
+  $('ba-labels').hidden = hide; $('ba-lines').style.display = hide ? 'none' : '';
+  if (hide) return;
+  const card = tour === null ? 70 : $('ba-tour').offsetHeight + 26;
+  for (const l of labels) {
+    const [x, y, z] = l.r.mark, L = new T3.Vector3(x, y, z), R = new T3.Vector3(-x, y, z);
+    const p = (leftOnly || L.distanceTo(cam.position) <= R.distanceTo(cam.position) ? L : R).project(cam);
+    l.x = (p.x + 1) / 2 * w; l.y = (1 - p.y) / 2 * h;
+  }
+  for (const right of [false, true]) {
+    const side = labels.filter(l => (l.x > w / 2) === right).sort((a, b) => a.y - b.y);
+    let y = 44;
+    for (const l of side) { l.ly = Math.max(y, l.y - l.h / 2); y = l.ly + l.h + 8; }
+    let max = h - card;
+    for (const l of side.slice().reverse()) { l.ly = Math.min(l.ly, max - l.h); max = l.ly - 8; }
+    for (const l of side) {
+      const pad = small ? 8 : 16, lx = right ? w - pad - l.w : pad, ex = right ? lx : lx + l.w, ey = l.ly + l.h / 2;
+      l.b.style.transform = `translate(${lx}px,${l.ly}px)`;
+      l.line.setAttribute('d', `M${ex} ${ey}L${ex + (right ? -14 : 14)} ${ey}L${l.x} ${l.y}m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0`);
+    }
+  }
 }
 
 /* ---------- 3D scene ---------- */
@@ -315,6 +458,11 @@ async function build3D() {
       c[0] += pos[i]; c[1] += pos[i + 1]; c[2] += pos[i + 2];
     }
     r.centre = c.map(v => v / r.nv);
+    let near = 1e9;                                    // a point that is really on the region, for its name line
+    for (let i = 0; i < pos.length; i += 3) {
+      const e = Math.hypot(pos[i] - r.centre[0], pos[i + 1] - r.centre[1], pos[i + 2] - r.centre[2]);
+      if (e < near) { near = e; r.mark = [pos[i], pos[i + 1], pos[i + 2]]; }
+    }
     const geo = new T.BufferGeometry();
     geo.setAttribute('position', new T.BufferAttribute(pos, 3));
     geo.setIndex(new T.BufferAttribute(new Uint16Array(buf, r.o + r.nv * 6, r.nf * 3), 1));
@@ -336,20 +484,76 @@ async function build3D() {
     canvas.style.touchAction = 'pan-y';
   }
   controls.target.copy(target);
+  /* motion: colours fade, the camera glides, and the brain turns slowly until someone touches it */
+  let fade = null, glide = null, spin = CALM ? null : { left: Math.PI * 2, last: 0 };
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2;
+  const polar = v => [v.length(), Math.atan2(v.x, v.z), Math.acos(Math.max(-1, Math.min(1, v.y / v.length())))];
+  const place = ([r, a, p]) => {
+    cam.position.set(r * Math.sin(p) * Math.sin(a), r * Math.cos(p), r * Math.sin(p) * Math.cos(a)).add(target);
+    controls.update();
+  };
+  startAnim = () => { fade = { t0: 0 }; draw(); };
+  stopSpin = () => { spin = null; };
+  function tick(now) {
+    if (fade) {
+      fade.t0 ||= now;
+      const k = CALM ? 1 : Math.min(1, (now - fade.t0) / 450);
+      for (const m of meshes) {
+        const { from, to } = m.userData, mat = m.material;
+        if (!to) continue;
+        mat.color.copy(from.c).lerp(to.c, k);
+        mat.opacity = from.o + (to.o - from.o) * k;
+        if (k === 1 && mat.transparent !== to.see) { mat.transparent = to.see; mat.needsUpdate = true; }
+      }
+      if (k === 1) fade = null;
+    }
+    if (glide) {
+      glide.t0 ||= now;
+      const k = Math.min(1, (now - glide.t0) / 1100), e = ease(k), g = glide;
+      if (k === 1) glide = null;
+      place(g.a.map((v, i) => v + (g.b[i] - v) * e));
+    } else if (spin) {
+      const step = Math.min(50, now - (spin.last || now)) / 1000 * .22;
+      spin.last = now; spin.left -= step;
+      const q = polar(cam.position.clone().sub(target)); q[1] += step; place(q);
+      if (spin.left <= 0) spin = null;
+    }
+    return !!(fade || glide || spin);
+  }
   let queued = false;
   draw = () => {
     if (queued) return;
     queued = true;
-    requestAnimationFrame(() => { queued = false; renderer.render(scene, cam); });
+    requestAnimationFrame(now => {
+      queued = false;
+      const more = tick(now);
+      renderer.render(scene, cam);
+      placeLabels(cam, T);
+      if (more) draw();
+    });
   };
   controls.addEventListener('change', draw);
 
   const distance = () => 330 * Math.max(1, 1.15 / Math.max(cam.aspect, .6)) * (EMBED ? 1.12 : 1);
+  let shown = false;
   const look = (x, y, z, zoom = 1) => {
-    cam.position.copy(new T.Vector3(x, y, z).normalize().multiplyScalar(distance() / zoom).add(target));
     controls.minDistance = 110; controls.maxDistance = 800;
-    controls.update(); draw();
+    const b = polar(new T.Vector3(x, y, z).normalize().multiplyScalar(distance() / zoom));
+    if (CALM || !shown) { shown = true; glide = null; place(b); draw(); return; }
+    const a = polar(cam.position.clone().sub(target));
+    a[1] = b[1] + Math.atan2(Math.sin(a[1] - b[1]), Math.cos(a[1] - b[1]));   // the short way round
+    glide = { a, b, t0: 0 };
+    draw();
   };
+  fly = look;
+  let raised = false;
+  const raise = () => {                                // lift the brain above the tour card
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (raised) cam.setViewOffset(w, h, 0, ($('ba-tour').offsetHeight || 180) * .5, w, h); else cam.clearViewOffset();
+    draw();
+  };
+  frameTour = on => { raised = on; raise(); };
+  setHalf = on => { leftOnly = on; $('ba-half').setAttribute('aria-pressed', on); };
   const home = () => look(-1, .35, -.55);
   focusView = r => {                                   // turn the chosen region towards the viewer
     const [x, y, z] = r.centre, d = new T.Vector3(x, y - 2, z - 18);
@@ -363,8 +567,8 @@ async function build3D() {
     if (on) look(1, .2, -.25);
     paint();
   };
-  $('ba-half').onclick = () => { leftOnlyView(!leftOnly); if (!leftOnly) home(); };
-  $('ba-reset').onclick = () => { leftOnlyView(false); home(); };
+  $('ba-half').onclick = () => { stopSpin(); leftOnlyView(!leftOnly); if (!leftOnly) home(); };
+  $('ba-reset').onclick = () => { stopSpin(); leftOnlyView(false); home(); };
 
   new ResizeObserver(() => {
     const w = stage.clientWidth, h = stage.clientHeight;
@@ -372,7 +576,7 @@ async function build3D() {
     renderer.setSize(w, h, false);
     cam.aspect = w / h;
     cam.updateProjectionMatrix();
-    draw();
+    raise();
   }).observe(stage);
   cam.aspect = stage.clientWidth / stage.clientHeight;
   home();
@@ -385,10 +589,11 @@ async function build3D() {
     return (hits.find(h => !h.object.userData.ghost) || hits[0])?.object.userData.r;
   };
   let down = null, hover = 0;
-  canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; tip.hidden = true; });
+  canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; tip.hidden = true; spin = glide = null; });
   canvas.addEventListener('pointerup', e => {
     if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) {
       const r = pick(e);
+      if (tour !== null) return void (down = null);
       if (r) select(r.ac); else if (selected) select(null);
     }
     down = null;
@@ -405,13 +610,14 @@ async function build3D() {
       tip.style.transform = `translate(${x}px,${Math.max(e.clientY - b.top - 34, 4)}px)`;
     }
   });
+  if (!EMBED) canvas.addEventListener('wheel', () => { spin = glide = null; }, { passive: true });
   canvas.addEventListener('pointerleave', () => { tip.hidden = true; });
 }
 
 /* ---------- start ---------- */
 async function start() {
   if (EMBED) document.head.append(el('base', { target: '_blank' }));
-  const res = await fetch(new URL('data.json?v=6', base));
+  const res = await fetch(new URL('data.json?v=7', base));
   if (!res.ok) throw new Error('data.json ' + res.status);
   data = await res.json();
   data.regions.forEach(r => byCode.set(r.ac, r));
@@ -427,8 +633,15 @@ async function start() {
     if (!$('ba-status').hidden && failed) $('ba-status').textContent = tr('no3d');
     renderChips(); renderList(); renderTopic();
     if (selected) select(selected);
+    if (tour !== null) showStep();
   };
   $('ba-search').oninput = renderList;
+  $('ba-tour-start').onclick = startTour;
+  $('ba-tour').addEventListener('keydown', e => {
+    if (e.key === 'Escape') endTour();
+    if (e.key === 'ArrowRight' && tour < TOUR.length - 1) { tour++; showStep(); }
+    if (e.key === 'ArrowLeft' && tour > 0) { tour--; showStep(); }
+  });
   renderList();
   for (const b of document.querySelectorAll('[data-layer]')) {
     b.onclick = () => {
@@ -447,7 +660,7 @@ async function start() {
     $('ba-status').textContent = tr('no3d');
   }
   const code = decodeURIComponent(location.hash.slice(1));
-  if (byCode.has(code)) select(code, true); else setTopic(START_TOPIC);
+  if (byCode.has(code)) select(code, true); else if (START_TOPIC) setTopic(START_TOPIC); else paint();
 }
 start().catch(err => {
   console.error(err);
