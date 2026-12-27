@@ -1,6 +1,6 @@
 /* Brain App. All rules start with .ba so nothing else on the site changes. */
 .ba { --ink:#33373b; --soft:#62696f; --line:#dfe2e4; --accent:#c8401f; --link:#1f6680;
-  display:grid; grid-template-columns:minmax(0,1fr) 360px; height:calc(100vh - 5.2rem); min-height:34rem; margin-bottom:3rem; color:var(--ink); }
+  display:grid; grid-template-columns:minmax(0,1fr) 460px; height:calc(100vh - 5.2rem); min-height:34rem; margin-bottom:3rem; color:var(--ink); }
 .ba [hidden] { display:none !important; }
 .ba-stage { position:relative; min-width:0; background:#f4f5f5; overflow:hidden; }
 .ba-stage canvas { display:block; width:100%; height:100%; cursor:grab; touch-action:none; }
